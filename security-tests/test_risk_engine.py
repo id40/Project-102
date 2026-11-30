@@ -128,13 +128,14 @@ class TestRiskEngineAcceptanceAndSecurity(unittest.TestCase):
             self.assertTrue(verify_sha256(p, good))
             self.assertFalse(verify_sha256(p, "0" * 64))
 
-    def test_heldout_metrics_meet_hackathon_targets_rules_and_prototype(self) -> None:
+    def test_heldout_and_adversarial_metrics_meet_hackathon_targets(self) -> None:
         proto = LocalPrototypeSemanticScorer.from_jsonl(ROOT / "dataset" / "train.jsonl")
-        for scorer in (None, proto):
-            report = evaluate_dataset(ROOT / "dataset" / "heldout.jsonl", semantic_scorer=scorer)
-            self.assertGreaterEqual(report["recall"], 0.90)
-            self.assertLessEqual(report["fpr"], 0.10)
-            self.assertLess(report["p95_latency_ms"], 5000.0)
+        for ds in ("heldout.jsonl", "adversarial.jsonl"):
+            for scorer in (None, proto):
+                report = evaluate_dataset(ROOT / "dataset" / ds, semantic_scorer=scorer)
+                self.assertGreaterEqual(report["recall"], 0.90, msg=f"Failed recall on {ds}")
+                self.assertLessEqual(report["fpr"], 0.10, msg=f"Failed FPR on {ds}")
+                self.assertLess(report["p95_latency_ms"], 5000.0)
 
 
 if __name__ == "__main__":
