@@ -224,7 +224,7 @@ class OfflineAudioEngine(
                 }
                 if (read > 0 && !alertPlaybackActive.get()) {
                     val rms = silenceGate.computeRms(readBuffer.copyOf(read))
-                    _micLevelPercent.value = ((rms / 3000.0) * 100.0).toInt().coerceIn(0, 100)
+                    _micLevelPercent.value = ((rms / 600.0) * 100.0).toInt().coerceIn(0, 100)
                     val dropped = ringBuffer.write(readBuffer, read)
                     if (dropped > 0) {
                         _status.value = AudioStatus.CoverageGap(
@@ -263,10 +263,12 @@ class OfflineAudioEngine(
                     continue
                 }
 
+                val chunkRms = silenceGate.computeRms(chunk)
                 if (!silenceGate.hasSpeechEnergy(chunk)) {
-                    Log.d("OfflineAudioEngine", "Chunk skipped by SilenceGate (rms=${silenceGate.computeRms(chunk)})")
+                    Log.d("OfflineAudioEngine", "Chunk skipped by SilenceGate (rms=$chunkRms)")
                     continue
                 }
+                Log.d("OfflineAudioEngine", "Transcribing chunk (rms=$chunkRms)")
 
                 if (!whisperBridge.isLoaded()) {
                     Log.w("OfflineAudioEngine", "Skipping chunk: Whisper model not loaded")

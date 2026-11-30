@@ -46,7 +46,7 @@ class AudioEngineUnitTests {
     @Test
     fun `silence gate rejects near-zero noise and accepts speech energy`() {
         val gate = SilenceGate()
-        val silence = ShortArray(16_000) { 15 }
+        val silence = ShortArray(16_000) { 5 }
         val speech = ShortArray(16_000) { if (it % 2 == 0) 2500 else -2500 }
 
         assertFalse(gate.hasSpeechEnergy(silence))

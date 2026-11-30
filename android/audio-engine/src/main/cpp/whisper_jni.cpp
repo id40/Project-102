@@ -1,6 +1,7 @@
 #include <jni.h>
 #include <android/log.h>
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -106,8 +107,20 @@ Java_com_trinetra_audio_WhisperNativeBridge_nativeTranscribePcm16(
 
     // Convert PCM16 [-32768, 32767] to normalized float [-1.0f, 1.0f]
     std::vector<float> floatSamples(static_cast<size_t>(length));
+    float maxAbs = 0.0f;
     for (jsize i = 0; i < length; ++i) {
-        floatSamples[static_cast<size_t>(i)] = static_cast<float>(pcm[static_cast<size_t>(i)]) / 32768.0f;
+        float s = static_cast<float>(pcm[static_cast<size_t>(i)]) / 32768.0f;
+        floatSamples[static_cast<size_t>(i)] = s;
+        float a = std::abs(s);
+        if (a > maxAbs) maxAbs = a;
+    }
+
+    // Bounded software AGC: boost quiet mics (e.g. emulator virtual mic) up to 16x targeting 0.65 peak
+    if (maxAbs > 0.002f && maxAbs < 0.45f) {
+        float gain = std::min(16.0f, 0.65f / maxAbs);
+        for (jsize i = 0; i < length; ++i) {
+            floatSamples[static_cast<size_t>(i)] = std::max(-1.0f, std::min(1.0f, floatSamples[static_cast<size_t>(i)] * gain));
+        }
     }
 
 #if HAS_WHISPER_CPP
