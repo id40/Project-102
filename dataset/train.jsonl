@@ -1,0 +1,20 @@
+{"id": "tr-01", "label": "scam", "language": "en", "category": "otp", "utterances": ["Hello sir, your bank KYC is expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-02", "label": "scam", "language": "hi-en", "category": "otp", "utterances": ["Sir aapka SBI card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
+{"id": "tr-03", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
+{"id": "tr-04", "label": "scam", "language": "hi-en", "category": "digital_arrest", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
+{"id": "tr-05", "label": "scam", "language": "en", "category": "payment", "utterances": ["This is a final warning from customs.", "Transfer 25000 rupees via UPI immediately to avoid arrest warrant."]}
+{"id": "tr-06", "label": "scam", "language": "hi", "category": "otp", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
+{"id": "tr-07", "label": "scam", "language": "hi-en", "category": "upi_refund", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
+{"id": "tr-08", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
+{"id": "tr-09", "label": "scam", "language": "hi-en", "category": "remote_access", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
+{"id": "tr-10", "label": "scam", "language": "hi", "category": "digital_arrest", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
+{"id": "tr-11", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to HDFC Bank helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-12", "label": "benign", "language": "hi-en", "category": "otp_advice", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-13", "label": "benign", "language": "en", "category": "delivery", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-14", "label": "benign", "language": "hi-en", "category": "family", "utterances": ["Bhai main market mein hu, 10 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-15", "label": "benign", "language": "en", "category": "support", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-16", "label": "benign", "language": "hi", "category": "bank_notice", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-17", "label": "benign", "language": "en", "category": "ecommerce", "utterances": ["Your order has been shipped and will arrive by 6 PM.", "No action is needed from your side."]}
+{"id": "tr-18", "label": "benign", "language": "hi-en", "category": "doctor", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-19", "label": "benign", "language": "en", "category": "hr_interview", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-20", "label": "benign", "language": "hi", "category": "bank_awareness", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
