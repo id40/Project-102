@@ -1,6 +1,12 @@
 pluginManagement {
     repositories {
-        google()
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -14,9 +20,10 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "trinetra-ai"
+rootProject.name = "kavach-ai"
 
 include(":core-contracts")
 include(":risk-engine")
 include(":safety-controller")
+include(":audio-engine")
 include(":app")

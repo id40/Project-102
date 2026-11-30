@@ -1,4 +1,4 @@
-#Trinetra — Contextual Scam Detection & Risk Engine
+# Kavach AI / Trinetra — Contextual Scam Detection & Risk Engine
 
 Offline, explainable, bounded risk-assessment engine for real-time call transcripts in **English**, **Hindi**, and **Hinglish**.
 

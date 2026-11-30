@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TRINETRA (KAVACH AI)</string>
+    <string name="start_simulated_call">Start Simulated Call (Live Mic)</string>
+    <string name="stop_call">End Call</string>
+    <string name="run_demo_audio">Run Prerecorded Scam Demo</string>
+    <string name="auto_disconnect_label">Allow Safety Controller Auto-Disconnect (High Risk)</string>
+    <string name="status_idle">Status: Idle (No audio captured)</string>
+</resources>

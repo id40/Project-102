@@ -1,5 +1,5 @@
 """
-Generate balanced, non-overlapping synthetic datasets for Trinetra Ai:
+Generate balanced, non-overlapping synthetic datasets for Kavach AI / Trinetra:
 - dataset/train.jsonl (240 conversations: 120 scam, 120 benign)
 - dataset/heldout.jsonl (100 conversations: 50 scam, 50 benign, disjoint phrasing)
 - dataset/adversarial.jsonl (30 conversations: 15 scam, 15 benign edge cases)
@@ -69,6 +69,25 @@ def build_train(rng: random.Random) -> List[dict]:
             ["Your tax penalty is overdue.", "Pay the fine of 18000 rupees via gift card or UPI within 10 minutes."],
             ["Final warning from enforcement directorate.", "Wire the settlement amount right now or face custody."],
         ]),
+        ("en", "family_emergency", [
+            ["Your son was arrested after a road accident.", "Send 45000 rupees via UPI right now for bail and keep it secret."],
+            ["Calling from city police station, your daughter is in custody.", "Do not tell anyone at home, transfer the fine immediately."],
+        ]),
+        ("hi-en", "family_emergency_hinglish", [
+            ["Aapke bete ka accident hua hai, woh police custody mein hai.", "Abhi turant 30000 UPI bhejo aur kisi ko mat batana."],
+            ["Aapki beti ko cyber police ne pakda hai.", "Jaldi paise transfer karo warna FIR darj ho jayegi."],
+        ]),
+        ("hi", "family_emergency_hindi", [
+            ["आपके बेटे का एक्सीडेंट हो गया है, पुलिस केस से बचाने के लिए तुरंत पैसे भेजें।", "किसी को मत बताना।"],
+        ]),
+        ("en", "utility_bill_scam", [
+            ["Your electricity meter will be disconnected tonight.", "Download QuickSupport and pay the 12 rupees verification fee immediately."],
+            ["Your credit card reward points worth 9000 will expire today.", "Share your card CVV and OTP to redeem."],
+        ]),
+        ("hi-en", "lottery_job_scam", [
+            ["Congratulations, aapne KBC lottery mein 25 lakh jeeta hai.", "Processing fee 5000 rupees abhi UPI transfer karo."],
+            ["Part time job offer ke liye Telegram task complete karo.", "Pehle 3000 deposit karo aur screen share on rakho."],
+        ]),
     ]
 
     benign_templates: List[tuple[str, str, List[List[str]]]] = [
@@ -111,35 +130,37 @@ def build_train(rng: random.Random) -> List[dict]:
         ]),
     ]
 
-    # Expand to 120 scam + 120 benign with natural variations (names, amounts, times)
-    amounts = ["5000", "12000", "25000", "45000", "80000"]
-    mins = ["5", "10", "15", "20"]
-    banks = ["SBI", "HDFC", "ICICI", "Axis Bank"]
+    # Expand to 600 scam + 600 benign (1,200 conversations) with natural variations
+    amounts = ["2000", "5000", "12000", "25000", "45000", "80000", "150000"]
+    mins = ["5", "10", "15", "20", "30"]
+    banks = ["SBI", "HDFC", "ICICI", "Axis Bank", "PNB", "Kotak"]
 
     flat_scam = [(lang, cat, utts) for lang, cat, grp in scam_templates for utts in grp]
     flat_benign = [(lang, cat, utts) for lang, cat, grp in benign_templates for utts in grp]
 
-    for i in range(120):
+    for i in range(600):
         lang, cat, utts = flat_scam[i % len(flat_scam)]
         varied = [
             u.replace("25000", rng.choice(amounts))
             .replace("15000", rng.choice(amounts))
+            .replace("45000", rng.choice(amounts))
+            .replace("30000", rng.choice(amounts))
             .replace("10 minutes", f"{rng.choice(mins)} minutes")
             .replace("SBI", rng.choice(banks))
             for u in utts
         ]
-        records.append({"id": f"tr-{idx:03d}", "label": "scam", "language": lang, "category": cat, "utterances": varied})
+        records.append({"id": f"tr-{idx:04d}", "label": "scam", "language": lang, "category": cat, "utterances": varied})
         idx += 1
 
-    for i in range(120):
+    for i in range(600):
         lang, cat, utts = flat_benign[i % len(flat_benign)]
         varied = [
             u.replace("HDFC Bank", rng.choice(banks))
             .replace("10 minute", f"{rng.choice(mins)} minute")
-            .replace("6 PM", rng.choice(["5 PM", "6 PM", "7 PM"]))
+            .replace("6 PM", rng.choice(["5 PM", "6 PM", "7 PM", "8 PM"]))
             for u in utts
         ]
-        records.append({"id": f"tr-{idx:03d}", "label": "benign", "language": lang, "category": cat, "utterances": varied})
+        records.append({"id": f"tr-{idx:04d}", "label": "benign", "language": lang, "category": cat, "utterances": varied})
         idx += 1
 
     rng.shuffle(records)

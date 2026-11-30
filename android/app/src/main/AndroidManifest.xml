@@ -7,19 +7,25 @@
         android:name="android.permission.INTERNET"
         tools:node="remove" />
 
-    <!-- Only microphone permission for foreground live simulation -->
+    <!-- Only microphone & vibration for explicit foreground simulated call session -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="true" />
 
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:label="Trinetra Ai"
-        android:supportsRtl="true">
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Trinetra">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.trinetra.app.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,7 +35,7 @@
 
         <!-- Internal components must remain non-exported -->
         <service
-            android:name=".audio.SimulatedAudioService"
+            android:name="com.trinetra.app.CallSessionForegroundService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
     </application>
