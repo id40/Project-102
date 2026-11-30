@@ -7,7 +7,7 @@ import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.MaterialTheme
+import ai.kavach.app.ui.theme.KavachTheme
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import ai.kavach.app.call.CallViewModel
@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
         val viewModel = createCallViewModel(applicationContext)
 
         setContent {
-            MaterialTheme {
+            KavachTheme {
                 SimulatedCallScreen(viewModel = viewModel)
             }
         }
