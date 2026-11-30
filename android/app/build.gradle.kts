@@ -35,13 +35,19 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    // ⚠️ TEAM NOTE (Member 3): DO NOT add any tasks.withType<KotlinCompile> { exclude(...) } block here.
+    // The ai/kavach/app/** sources (CallViewModel, SimulatedCallScreen, KavachSecurity, Theme)
+    // are Member 3 deliverables and MUST be compiled. Excluding them silently drops
+    // the entire safety UI and privacy logger from the build. — @shantanu7410
 }
 
 dependencies {
-    implementation(project(":core-contracts"))
-    implementation(project(":audio-engine"))
-    implementation(project(":risk-engine"))
-    implementation(project(":safety-controller"))
+    // ⚠️ TEAM NOTE: All four modules are required. Do not remove any of these.
+    implementation(project(":core-contracts"))   // Member 3: contracts, mocks
+    implementation(project(":audio-engine"))     // Member 1/2: Whisper offline engine
+    implementation(project(":risk-engine"))      // Member 2: DeterministicRiskEngine
+    implementation(project(":safety-controller")) // Member 3: SafetyController
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
