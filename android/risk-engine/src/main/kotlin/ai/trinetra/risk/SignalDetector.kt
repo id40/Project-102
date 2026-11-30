@@ -1,0 +1,109 @@
+package ai.trinetra.risk
+
+import ai.trinetra.contracts.ScamSignal
+
+/**
+ * Deterministic multilingual (English, Hindi, Hinglish) signal detector.
+ * Evaluates clauses independently and filters protective/advisory statements
+ * (e.g. "never share your OTP") so benign warnings do not trigger false positives.
+ */
+object SignalDetector {
+
+    private val ADVISORY_GUARD_REGEX = Regex(
+        "\\b(?:" +
+            "never\\s+share|do\\s+not\\s+share|don't\\s+share|dont\\s+share|" +
+            "never\\s+tell|do\\s+not\\s+tell|don't\\s+tell|" +
+            "never\\s+give|do\\s+not\\s+give|don't\\s+give|" +
+            "never\\s+disclose|never\\s+install|do\\s+not\\s+install|don't\\s+install|" +
+            "do\\s+not\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
+            "don't\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
+            "no\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
+            "never\\s+asks?\\s+for|won't\\s+ask\\s+for|does\\s+not\\s+ask\\s+for|" +
+            "kabhi\\s+(?:bhi\\s+)?(?:otp|pin|cvv|password)\\s+nahi\\s+(?:maangta|poochta|leta)|" +
+            "(?:otp|pin|cvv|code)\\s+(?:kisi\\s+ko\\s+)?(?:share\\s+)?mat\\s+(?:karo|karna|batao|batana|dena|dijiye)|" +
+            "mat\\s+share\\s+karo|mat\\s+batao|mat\\s+dena|install\\s+mat\\s+karna|" +
+            "share\\s+nahi\\s+karna|batana\\s+nahi" +
+            ")\\b|" +
+            "(?:कभी\\s+(?:ओटीपी|पिन)\\s+नहीं\\s+मांगता|किसी\\s+को\\s+(?:भी\\s+)?(?:ओटीपी|पिन|सीवीवी|कोड)\\s+मत\\s+(?:बताएं|बताना|दें|देना|शेयर\\s+करें))"
+    )
+
+    private val OTP_PATTERNS = listOf(
+        Regex("\\b(?:share|tell|give|read|send|enter|forward|verify|confirm|batao|bata\\s+do|batayein|bhejo|do|dijiye|likho)\\b.{0,40}\\b(?:otp|one\\s+time\\s+password|pin|cvv|mpin|upi\\s+pin|verification\\s+code|security\\s+code|6[-\\s]?digit\\s+code)\\b"),
+        Regex("\\b(?:otp|one\\s+time\\s+password|pin|cvv|mpin|upi\\s+pin|verification\\s+code|6[-\\s]?digit\\s+code)\\b.{0,40}\\b(?:batao|bata\\s+do|batayein|bhejo|share\\s+karo|de\\s+do|dijiye|tell\\s+me|read\\s+out|send\\s+me|give\\s+me)\\b"),
+        Regex("(?:ओटीपी|पिन|सीवीवी|कोड).{0,30}(?:बताओ|बताएं|बताइए|भेजो|शेयर\\s+करो|दो|दीजिए)"),
+        Regex("(?:बताओ|बताएं|भेजो|शेयर\\s+करो).{0,30}(?:ओटीपी|पिन|सीवीवी|कोड)")
+    )
+
+    private val REMOTE_ACCESS_PATTERNS = listOf(
+        Regex("\\b(?:anydesk|teamviewer|quicksupport|quick\\s+support|rustdesk|ultraviewer|airdroid|screen\\s*share|share\\s+your\\s+screen|remote\\s+access|remote\\s+desktop)\\b"),
+        Regex("\\b(?:install|download|open)\\b.{0,30}\\b(?:support\\s+app|remote\\s+app|apk)\\b"),
+        Regex("(?:एनीडेस्क|टीमव्यूअर|स्क्रीन\\s*शेयर|रिमोट\\s*एक्सेस)")
+    )
+
+    private val MONEY_PATTERNS = listOf(
+        Regex("\\b(?:send|transfer|pay|deposit|wire)\\b.{0,35}\\b(?:money|amount|rupees|rs|inr|rs\\.?\\s*\\d+|funds|fine|penalty|bail|fee|processing\\s+fee)\\b"),
+        Regex("\\b(?:upi|qr\\s+code|scan\\s+the\\s+qr|scan\\s+qr|gift\\s+card|google\\s+play\\s+card|apple\\s+card|crypto|bitcoin|usdt)\\b.{0,35}\\b(?:pay|send|scan|transfer|karo|kijiye|bhejo|karna)\\b"),
+        Regex("\\b(?:paise|rupaye|payment|upi|qr)\\b.{0,30}\\b(?:bhejo|transfer\\s+karo|pay\\s+karo|scan\\s+karo|daalo|dalna)\\b"),
+        Regex("(?:पैसे|रुपये|पेमेंट|यूपीआई|क्यूआर).{0,30}(?:भेजो|भेजें|ट्रांसफर|स्कैन|करो|करें)")
+    )
+
+    private val THREAT_PATTERNS = listOf(
+        Regex("\\b(?:digital\\s+arrest|arrest\\s+warrant|non[-\\s]?bailable\\s+warrant|police\\s+case|fir\\s+registered|fir\\s+file|money\\s+laundering|narcotics|drugs\\s+parcel)\\b"),
+        Regex("\\b(?:account|sim|number|card|kyc|aadhaar|pan)\\b.{0,30}\\b(?:blocked|suspended|frozen|deactivated|closed|disconnected|band\\s+ho\\s+jayega|block\\s+ho\\s+jayega|freeze\\s+ho\\s+jayega)\\b"),
+        Regex("\\b(?:legal\\s+action|court\\s+notice|jail|custody|giraftari|kanooni\\s+karwai|warrant\\s+jaari)\\b"),
+        Regex("(?:डिजिटल\\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\\s+हो\\s+जाएगा|बंद\\s+हो\\s+जाएगा|कानूनी\\s+कार्रवाई)")
+    )
+
+    private val IMPERSONATION_PATTERNS = listOf(
+        Regex("\\b(?:calling\\s+from|speaking\\s+from|officer\\s+from|inspector\\s+from|ki\\s+taraf\\s+se)\\b.{0,40}\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|bank\\s+manager|customer\\s+care)\\b"),
+        Regex("\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|bank\\s+manager|customer\\s+care)\\b.{0,30}\\b(?:se\\s+bol\\s+raha\\s+hu|se\\s+bol\\s+rahi\\s+hu|se\\s+inspector|ki\\s+taraf\\s+se)\\b"),
+        Regex("\\b(?:i\\s+am|this\\s+is)\\b.{0,25}\\b(?:inspector|officer|sub\\s+inspector|cbi|ed|trai|customs|bank\\s+official|verification\\s+officer)\\b"),
+        Regex("(?:सीबीआई|पुलिस|साइबर\\s+सेल|ट्राई|आरबीआई|कस्टम्स|बैंक)\\s*(?:से)?\\s*.{0,25}(?:बोल\\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)")
+    )
+
+    private val URGENCY_PATTERNS = listOf(
+        Regex("\\b(?:right\\s+now|immediately|urgent(?:ly)?|within\\s+\\d+\\s+(?:minutes?|mins?|seconds?|hours?)|last\\s+chance|final\\s+warning|before\\s+it\\s+expires|abhi\\s+turant|turant\\s+karo|jaldi\\s+karo|fauran)\\b"),
+        Regex("(?:तुरंत|अभी\\s+के\\s+अभी|जल्दी\\s+करो|आखिरी\\s+चेतावनी)")
+    )
+
+    private val SECRECY_PATTERNS = listOf(
+        Regex("\\b(?:don't\\s+tell\\s+anyone|do\\s+not\\s+tell\\s+anyone|keep\\s+this\\s+(?:secret|confidential)|don't\\s+disconnect|do\\s+not\\s+cut\\s+the\\s+call|stay\\s+on\\s+(?:the\\s+)?(?:video\\s+)?call|don't\\s+talk\\s+to\\s+(?:anyone|family|police))\\b"),
+        Regex("\\b(?:kisi\\s+ko\\s+mat\\s+batana|kisi\\s+se\\s+baat\\s+mat\\s+karna|call\\s+(?:mat|nahi)\\s+kaatna|video\\s+call\\s+pe\\s+(?:raho|bane\\s+raho)|confidential\\s+hai)\\b"),
+        Regex("(?:किसी\\s+को\\s+मत\\s+बता(?:ना|एं)|कॉल\\s+मत\\s+काट(?:ना|ें)|वीडियो\\s+कॉल\\s+पर\\s+रहें)")
+    )
+
+    fun detect(normalizedText: String): Set<ScamSignal> {
+        if (normalizedText.isBlank()) return emptySet()
+
+        val found = LinkedHashSet<ScamSignal>()
+        val clauses = TextNormalizer.splitClauses(normalizedText)
+
+        for (clause in clauses) {
+            val isAdvisory = ADVISORY_GUARD_REGEX.containsMatchIn(clause)
+
+            if (!isAdvisory && OTP_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.OTP_REQUEST)
+            }
+            if (!isAdvisory && REMOTE_ACCESS_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.REMOTE_ACCESS)
+            }
+            if (!isAdvisory && MONEY_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.MONEY_REQUEST)
+            }
+            if (THREAT_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.THREAT)
+            }
+            if (IMPERSONATION_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.IMPERSONATION)
+            }
+            if (URGENCY_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.URGENCY)
+            }
+            if (!isAdvisory && SECRECY_PATTERNS.any { it.containsMatchIn(clause) }) {
+                found.add(ScamSignal.SECRECY)
+            }
+        }
+
+        return found
+    }
+}

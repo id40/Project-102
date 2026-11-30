@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="ai.kavach.app">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Strictly offline: block INTERNET even if a dependency declares it -->
     <uses-permission
@@ -16,7 +15,7 @@
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:label="Kavach AI"
+        android:label="Trinetra Ai"
         android:supportsRtl="true">
 
         <activity

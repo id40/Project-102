@@ -122,10 +122,10 @@ class TestRiskEngineAcceptanceAndSecurity(unittest.TestCase):
     def test_sha256_digest_verification(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "dummy.onnx"
-            p.write_bytes(b"kavach-test-bytes")
+            p.write_bytes(b"trinetra-test-bytes")
             import hashlib
 
-            good = hashlib.sha256(b"kavach-test-bytes").hexdigest()
+            good = hashlib.sha256(b"trinetra-test-bytes").hexdigest()
             self.assertTrue(verify_sha256(p, good))
             self.assertFalse(verify_sha256(p, "0" * 64))
 

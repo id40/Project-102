@@ -1,5 +1,5 @@
 """
-Generate balanced, non-overlapping synthetic datasets for Kavach AI / Trinetra:
+Generate balanced, non-overlapping synthetic datasets for Trinetra Ai:
 - dataset/train.jsonl (240 conversations: 120 scam, 120 benign)
 - dataset/heldout.jsonl (100 conversations: 50 scam, 50 benign, disjoint phrasing)
 - dataset/adversarial.jsonl (30 conversations: 15 scam, 15 benign edge cases)

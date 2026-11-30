@@ -1,4 +1,4 @@
-# Trinetra / Kavach AI — Refined Architecture & Risk Engine Spec
+# Trinetra Ai — Refined Architecture & Risk Engine Spec
 
 ## 1. Core Principle
 Turn untrusted, real-time conversation transcripts (English, Hindi, Hinglish) into **explainable, bounded, fail-safe risk assessments**.

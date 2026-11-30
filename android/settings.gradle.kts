@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "kavach-ai"
+rootProject.name = "trinetra-ai"
 
 include(":core-contracts")
 include(":risk-engine")

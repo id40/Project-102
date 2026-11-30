@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "ai.kavach.app"
+    namespace = "ai.trinetra.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ai.kavach.app"
+        applicationId = "ai.trinetra.app"
         minSdk = 29
         targetSdk = 35
         versionCode = 1
