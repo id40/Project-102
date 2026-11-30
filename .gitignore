@@ -1,0 +1,28 @@
+# Android / Gradle
+*.iml
+.gradle/
+**/build/
+**/.cxx/
+local.properties
+.idea/
+captures/
+.navigation/
+output.json
+
+# Signing keys & local env (Team Integration Rules: never commit)
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# Model binaries & third-party clones (never commit)
+models/whisper/*.bin
+models/whisper/*.gguf
+third_party/
+
+# Private recordings & OS files
+*.pcm
+*.raw
+.DS_Store
+Thumbs.db
