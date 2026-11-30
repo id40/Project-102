@@ -48,7 +48,7 @@ def load_dataset(path: Path) -> List[Tuple[int, str]]:
 
 
 def build_vocab_and_idf(
-    samples: List[Tuple[int, str]], min_df: int = 2, max_features: int = 2500
+    samples: List[Tuple[int, str]], min_df: int = 2, max_features: int = 4000
 ) -> Tuple[Dict[str, int], List[float]]:
     df: Counter[str] = Counter()
     for _, text in samples:
