@@ -1,0 +1,71 @@
+package ai.kavach.app
+
+import android.Manifest
+import android.content.Context
+import android.os.Bundle
+import android.os.SystemClock
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.MaterialTheme
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import ai.kavach.app.call.CallViewModel
+import ai.kavach.app.call.KavachTtsAlert
+import ai.kavach.app.ui.SimulatedCallScreen
+import ai.kavach.contracts.MockAudioEngine
+import ai.kavach.contracts.MockCallController
+import ai.kavach.risk.DeterministicRiskEngine
+import ai.kavach.safety.SafetyController
+
+class MainActivity : ComponentActivity() {
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { _ ->
+        // Demo Scenarios work offline without mic; Live Mic checks permission before capture.
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        requestPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+
+        val viewModel = createCallViewModel(applicationContext)
+
+        setContent {
+            MaterialTheme {
+                SimulatedCallScreen(viewModel = viewModel)
+            }
+        }
+    }
+
+    private fun createCallViewModel(appContext: Context): CallViewModel {
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(CallViewModel::class.java)) {
+                    val monotonicClock = { SystemClock.elapsedRealtime() }
+                    val audioEngine = MockAudioEngine(clockMs = monotonicClock)
+                    val riskEngine = DeterministicRiskEngine(clockMs = monotonicClock)
+                    val callController = MockCallController()
+                    val safetyController = SafetyController(
+                        callController = callController,
+                        clockMs = monotonicClock
+                    )
+                    val ttsAlert = KavachTtsAlert(appContext)
+
+                    return CallViewModel(
+                        audioEngine = audioEngine,
+                        riskEngine = riskEngine,
+                        callController = callController,
+                        safetyController = safetyController,
+                        ttsAlert = ttsAlert
+                    ) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+            }
+        }
+        return ViewModelProvider(this, factory)[CallViewModel::class.java]
+    }
+}
