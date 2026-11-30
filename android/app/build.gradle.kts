@@ -37,6 +37,10 @@ android {
     }
 }
 
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    exclude("**/ai/kavach/app/**")
+}
+
 dependencies {
     implementation(project(":core-contracts"))
     implementation(project(":audio-engine"))

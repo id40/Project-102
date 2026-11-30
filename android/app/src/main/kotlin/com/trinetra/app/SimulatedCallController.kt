@@ -1,6 +1,6 @@
 package com.trinetra.app
 
-import com.trinetra.contracts.CallController
+import ai.kavach.contracts.CallController
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

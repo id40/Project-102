@@ -15,13 +15,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import ai.kavach.contracts.AgentAction
+import ai.kavach.contracts.RiskLevel
+import ai.kavach.risk.DeterministicRiskEngine
 import com.trinetra.audio.AlertAudioPlayer
+import com.trinetra.audio.AudioStatus
 import com.trinetra.audio.OfflineAudioEngine
 import com.trinetra.audio.WhisperNativeBridge
-import com.trinetra.contracts.AgentAction
-import com.trinetra.contracts.AudioStatus
-import com.trinetra.contracts.RiskLevel
-import com.trinetra.risk.LocalRiskEngine
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.io.File
@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var endCallButton: Button
 
     private val callController = SimulatedCallController()
-    private val riskEngine = LocalRiskEngine()
+    private val riskEngine = DeterministicRiskEngine()
     private val whisperBridge = WhisperNativeBridge()
     private lateinit var audioEngine: OfflineAudioEngine
     private lateinit var alertPlayer: AlertAudioPlayer

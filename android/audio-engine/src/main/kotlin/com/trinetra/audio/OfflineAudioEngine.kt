@@ -8,9 +8,8 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.SystemClock
 import androidx.core.content.ContextCompat
-import com.trinetra.contracts.AudioEngine
-import com.trinetra.contracts.AudioStatus
-import com.trinetra.contracts.TranscriptEvent
+import ai.kavach.contracts.AudioEngine
+import ai.kavach.contracts.TranscriptEvent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +55,7 @@ class OfflineAudioEngine(
     override val transcripts: Flow<TranscriptEvent> = _transcripts.asSharedFlow()
 
     private val _status = MutableStateFlow<AudioStatus>(AudioStatus.Idle)
-    override val status: StateFlow<AudioStatus> = _status.asStateFlow()
+    val status: StateFlow<AudioStatus> = _status.asStateFlow()
 
     private val isRunning = AtomicBoolean(false)
     private val alertPlaybackActive = AtomicBoolean(false)

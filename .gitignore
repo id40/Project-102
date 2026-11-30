@@ -9,7 +9,7 @@ captures/
 .navigation/
 output.json
 
-# Signing keys & local env (Team Integration Rules: never commit)
+# Signing keys & local env
 *.jks
 *.keystore
 *.p12
@@ -21,8 +21,11 @@ models/whisper/*.bin
 models/whisper/*.gguf
 third_party/
 
-# Private recordings & OS files
+# Private recordings & Python/OS artifacts
 *.pcm
 *.raw
+__pycache__/
+*.pyc
+.pytest_cache/
 .DS_Store
 Thumbs.db

@@ -16,6 +16,12 @@ kotlin {
 dependencies {
     implementation(project(":core-contracts"))
     implementation(libs.kotlinx.coroutines.core)
-    testImplementation(libs.junit)
+
+    testImplementation(kotlin("test"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

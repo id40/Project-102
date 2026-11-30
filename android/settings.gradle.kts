@@ -20,9 +20,10 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TRINETRA-KAVACH-AI"
+rootProject.name = "kavach-ai"
 
 include(":core-contracts")
-include(":audio-engine")
 include(":risk-engine")
+include(":safety-controller")
+include(":audio-engine")
 include(":app")
