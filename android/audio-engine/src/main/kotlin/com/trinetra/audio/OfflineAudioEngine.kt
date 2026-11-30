@@ -306,7 +306,7 @@ class OfflineAudioEngine(
 
     companion object {
         const val SAMPLE_RATE_HZ = 16_000
-        const val CHUNK_SAMPLES = SAMPLE_RATE_HZ * 3 // 3-second inference chunks (2-4s spec)
+        const val CHUNK_SAMPLES = (SAMPLE_RATE_HZ * 5) / 2 // 2.5-second inference chunks (2-4s spec) for faster detection
         const val READ_FRAME_SAMPLES = 1_600 // 100 ms read frames
     }
 }

@@ -45,6 +45,7 @@ dependencies {
     implementation(project(":core-contracts"))
     implementation(project(":audio-engine"))
     implementation(project(":risk-engine"))
+    implementation(project(":safety-controller"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

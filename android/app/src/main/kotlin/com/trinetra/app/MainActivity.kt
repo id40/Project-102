@@ -15,9 +15,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import ai.kavach.contracts.AgentAction
 import ai.kavach.contracts.RiskLevel
 import ai.kavach.risk.DeterministicRiskEngine
+import ai.kavach.risk.NoOpSemanticScorer
+import ai.kavach.risk.SemanticScorer
+import ai.kavach.risk.TrainedJsonSemanticScorer
+import ai.kavach.safety.ActionType
+import ai.kavach.safety.SafetyController
 import com.trinetra.audio.AlertAudioPlayer
 import com.trinetra.audio.AudioStatus
 import com.trinetra.audio.OfflineAudioEngine
@@ -44,7 +48,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var endCallButton: Button
 
     private val callController = SimulatedCallController()
-    private val riskEngine = DeterministicRiskEngine()
+    private val safetyController = SafetyController(
+        callController = callController,
+        stalenessThresholdMs = 5000L,
+        initialAutoDisconnectOptIn = false
+    )
+    private lateinit var riskEngine: DeterministicRiskEngine
     private val whisperBridge = WhisperNativeBridge()
     private lateinit var audioEngine: OfflineAudioEngine
     private lateinit var alertPlayer: AlertAudioPlayer
@@ -76,11 +85,20 @@ class MainActivity : AppCompatActivity() {
         demoPlaybackButton = findViewById(R.id.demoPlaybackButton)
         endCallButton = findViewById(R.id.endCallButton)
 
+        riskEngine = DeterministicRiskEngine(
+            semanticScorer = loadSemanticScorerFromAssets(),
+            clockMs = { System.nanoTime() / 1_000_000L }
+        )
+
         audioEngine = OfflineAudioEngine(applicationContext, whisperBridge)
         alertPlayer = AlertAudioPlayer(applicationContext) { playing, reason ->
             audioEngine.setAlertPlaybackActive(playing, reason)
         }
         alertPlayer.initialize()
+
+        autoDisconnectSwitch.setOnCheckedChangeListener { _, isChecked ->
+            safetyController.setAutoDisconnectOptIn(isChecked)
+        }
 
         loadVerifiedWhisperModelIfPresent()
         observeAudioStatus()
@@ -102,6 +120,21 @@ class MainActivity : AppCompatActivity() {
 
         endCallButton.setOnClickListener {
             lifecycleScope.launch { endCurrentSession() }
+        }
+    }
+
+    private fun loadSemanticScorerFromAssets(): SemanticScorer {
+        return try {
+            val semDir = File(filesDir, "models/semantic").apply { mkdirs() }
+            for (name in listOf("manifest.json", "trained_semantic_model.json")) {
+                val dest = File(semDir, name)
+                assets.open("semantic/$name").use { input ->
+                    dest.outputStream().use { output -> input.copyTo(output) }
+                }
+            }
+            TrainedJsonSemanticScorer(semDir)
+        } catch (_: Throwable) {
+            NoOpSemanticScorer
         }
     }
 
@@ -207,20 +240,18 @@ class MainActivity : AppCompatActivity() {
                 val assessment = riskEngine.assess(event)
                 updateRiskUi(assessment.level, assessment.score, assessment.reasonCode)
 
-                if (assessment.recommendedAction == AgentAction.WARN ||
-                    assessment.recommendedAction == AgentAction.REQUEST_DISCONNECT
+                val safetyResult = safetyController.evaluateRisk(assessment)
+                if (safetyResult.actionType == ActionType.WARN ||
+                    safetyResult.actionType == ActionType.DISCONNECT
                 ) {
                     triggerVibrationWarning()
                     val lang = if (hindiAlertSwitch.isChecked) "hi" else event.language
                     alertPlayer.playWarning(lang)
                 }
 
-                // Independent safety controller: auto-disconnect ONLY if user opted in
-                if (assessment.recommendedAction == AgentAction.REQUEST_DISCONNECT &&
-                    autoDisconnectSwitch.isChecked
-                ) {
+                if (safetyResult.shouldDisconnect) {
                     endCurrentSession()
-                    transcriptText.append("\n[SAFETY CONTROLLER] Call automatically terminated.")
+                    transcriptText.append("\n[SAFETY CONTROLLER] Call automatically terminated (${safetyResult.reasonCode}).")
                 }
             }
         }
