@@ -142,8 +142,7 @@ _SIGNAL_PATTERNS: Dict[ScamSignal, List[re.Pattern[str]]] = {
         re.compile(r"(?:डिजिटल\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\s+हो\s+जाएगा|बंद\s+हो\s+जाएगा|कानूनी\s+कार्रवाई)"),
     ],
     ScamSignal.IMPERSONATION: [
-        re.compile(r"\b(?:calling\s+from|speaking\s+from|officer\s+from|inspector\s+from|ki\s+taraf\s+se)\b.{0,40}\b(?:cbi|ed|enforcement\s+directorate|ncb|trai|cyber\s+cell|cyber\s+crime|police|customs|rbi|reserve\s+bank|income\s+tax|sbi|hdfc|icici|axis\s+bank|bank\s+manager|customer\s+care)\b"),
-        re.compile(r"\b(?:cbi|ed|enforcement\s+directorate|ncb|trai|cyber\s+cell|cyber\s+crime|police|customs|rbi|reserve\s+bank|income\s+tax|sbi|hdfc|icici|axis\s+bank|bank\s+manager|customer\s+care)\b.{0,30}\b(?:se\s+bol\s+raha\s+hu|se\s+bol\s+rahi\s+hu|se\s+inspector|ki\s+taraf\s+se)\b"),
+        re.compile(r"\b(?:calling\s+from|speaking\s+from|officer\s+from|inspector\s+from|se\s+bol\s+raha\s+hu|se\s+bol\s+rahi\s+hu|ki\s+taraf\s+se)\b.{0,40}\b(?:cbi|ed|enforcement\s+directorate|ncb|trai|cyber\s+cell|cyber\s+crime|police|customs|rbi|reserve\s+bank|income\s+tax|sbi|hdfc|icici|axis\s+bank|bank\s+manager|customer\s+care)\b"),
         re.compile(r"\b(?:i\s+am|this\s+is)\b.{0,25}\b(?:inspector|officer|sub\s+inspector|cbi|ed|trai|customs|bank\s+official|verification\s+officer)\b"),
         re.compile(r"(?:सीबीआई|पुलिस|साइबर\s+सेल|ट्राई|आरबीआई|कस्टम्स|बैंक)\s*(?:से)?\s*.{0,25}(?:बोल\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)"),
     ],

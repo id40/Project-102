@@ -1,0 +1,12 @@
+{
+  "model_id": "whisper-tiny-q5_1",
+  "filename": "ggml-tiny-q5_1.bin",
+  "family": "whisper.cpp",
+  "quantization": "q5_1",
+  "multilingual": true,
+  "languages": ["en", "hi"],
+  "upstream_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin",
+  "min_size_bytes": 30000000,
+  "sha256_pinned": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+  "notes": "Verify SHA-256 locally with sha256sum / CertUtil before pushing to device. Never commit model binaries to git."
+}

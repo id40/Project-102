@@ -1,28 +1,31 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-
-# Gradle / Android
-android/.gradle/
-android/**/build/
-android/local.properties
+# Android / Gradle
+*.iml
+.gradle/
+**/build/
+**/.cxx/
+local.properties
 .idea/
-android/.idea/
-*.keystore
+captures/
+.navigation/
+output.json
+
+# Signing keys & local env
 *.jks
-
-# Model binaries & private audio (commit manifests/digests only, never binaries)
-models/**/*.onnx
-models/**/*.bin
-models/**/*.safetensors
-models/**/*.pt
-demo-audio/**/*.wav
-demo-audio/**/*.mp3
-demo-audio/**/*.m4a
-
-# Local env
+*.keystore
+*.p12
 .env
 .env.*
+
+# Model binaries & third-party clones (never commit)
+models/whisper/*.bin
+models/whisper/*.gguf
+third_party/
+
+# Private recordings & Python/OS artifacts
+*.pcm
+*.raw
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
