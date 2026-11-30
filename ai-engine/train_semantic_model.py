@@ -129,6 +129,30 @@ def sha256_file(path: Path) -> str:
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     train_samples = load_dataset(root / "dataset" / "train.jsonl")
+    reddit_path = root / "dataset" / "reddit_scam_corpus.jsonl"
+    reddit_samples: List[Tuple[int, str]] = []
+    if reddit_path.exists():
+        reddit_samples = load_dataset(reddit_path)
+        train_samples = train_samples + reddit_samples * 2
+
+    open_path = root / "dataset" / "open_scam_corpus.jsonl"
+    open_samples: List[Tuple[int, str]] = []
+    if open_path.exists():
+        open_samples = load_dataset(open_path)
+        train_samples = train_samples + open_samples
+
+    user_multi_path = root / "dataset" / "user_multilingual_scam.jsonl"
+    user_multi_samples: List[Tuple[int, str]] = []
+    if user_multi_path.exists():
+        user_multi_samples = load_dataset(user_multi_path)
+        train_samples = train_samples + user_multi_samples * 2
+
+    corpus_75_path = root / "dataset" / "scam_corpus_75.jsonl"
+    corpus_75_samples: List[Tuple[int, str]] = []
+    if corpus_75_path.exists():
+        corpus_75_samples = load_dataset(corpus_75_path)
+        train_samples = train_samples + corpus_75_samples
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
@@ -161,6 +185,14 @@ def main() -> int:
         return rec, fpr
 
     eval_split("train", train_samples)
+    if reddit_samples:
+        eval_split("reddit_corpus", reddit_samples)
+    if open_samples:
+        eval_split("open_corpus", open_samples)
+    if user_multi_samples:
+        eval_split("user_multilingual", user_multi_samples)
+    if corpus_75_samples:
+        eval_split("scam_corpus_75", corpus_75_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 
@@ -188,6 +220,17 @@ def main() -> int:
         "threshold": threshold,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+    android_assets_dir = root / "android" / "app" / "src" / "main" / "assets" / "semantic"
+    if android_assets_dir.exists():
+        (android_assets_dir / "trained_semantic_model.json").write_text(
+            model_path.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+        (android_assets_dir / "manifest.json").write_text(
+            (out_dir / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8"
+        )
+        print(f"Synced model + manifest to {android_assets_dir}")
+
     print(f"Saved {model_path} (vocab={len(vocab)}, sha256={digest[:16]}...)")
     return 0
 

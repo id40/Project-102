@@ -119,14 +119,16 @@ _ADVISORY_GUARD_RE = re.compile(
 
 _SIGNAL_PATTERNS: Dict[ScamSignal, List[re.Pattern[str]]] = {
     ScamSignal.OTP_REQUEST: [
-        re.compile(r"\b(?:share|tell|give|read|send|enter|forward|verify|confirm|batao|bata\s+do|batayein|bhejo|do|dijiye|likho)\b.{0,40}\b(?:otp|one\s+time\s+password|pin|cvv|mpin|upi\s+pin|verification\s+code|security\s+code|6[-\s]?digit\s+code)\b"),
-        re.compile(r"\b(?:otp|one\s+time\s+password|pin|cvv|mpin|upi\s+pin|verification\s+code|6[-\s]?digit\s+code)\b.{0,40}\b(?:batao|bata\s+do|batayein|bhejo|share\s+karo|de\s+do|dijiye|tell\s+me|read\s+out|send\s+me|give\s+me)\b"),
+        re.compile(r"\b(?:share|tell|give|read|send|enter|forward|verify|confirm|provide|type|input|submit|batao|bata\s+do|batayein|bhejo|do|dijiye|likho)\b.{0,45}\b(?:otp|one\s+time\s+password|pin|cvv(?:\s+number)?|mpin|upi\s+pin|verification\s+code|security\s+code|6[-\s]?digit\s+code|credit\s+card\s+details|aadha?a?r\s+number|pan\s+card\s+number)\b"),
+        re.compile(r"\b(?:otp|one\s+time\s+password|pin|cvv(?:\s+number)?|mpin|upi\s+pin|verification\s+code|6[-\s]?digit\s+code)\b.{0,40}\b(?:batao|bata\s+do|batayein|bhejo|share\s+karo|de\s+do|dijiye|tell\s+me|read\s+out|read\s+me|send\s+me|give\s+me)\b"),
         re.compile(r"(?:ओटीपी|पिन|सीवीवी|कोड).{0,30}(?:बताओ|बताएं|बताइए|भेजो|शेयर\s+करो|दो|दीजिए)"),
         re.compile(r"(?:बताओ|बताएं|भेजो|शेयर\s+करो).{0,30}(?:ओटीपी|पिन|सीवीवी|कोड)"),
     ],
     ScamSignal.REMOTE_ACCESS: [
         re.compile(r"\b(?:anydesk|teamviewer|quicksupport|quick\s+support|rustdesk|ultraviewer|airdroid|screen\s*share|share\s+your\s+screen|remote\s+access|remote\s+desktop)\b"),
-        re.compile(r"\b(?:install|download|open)\b.{0,30}\b(?:support\s+app|remote\s+app|apk)\b"),
+        re.compile(r"\b(?:install|download|open)\b.{0,30}\b(?:support\s+app|remote\s+app|apk|the\s+file\s+that\s+i\s+sent)\b"),
+        re.compile(r"\b(?:click\s+on\s+the\s+link\s+(?:i\s+just\s+sent\s+you)?|open\s+this\s+e-?mail|accessibility\s+permissions|[a-z0-9_-]+\.apk)\b"),
+        re.compile(r"\b(?:add\s+(?:it|that|this|me|another\s+account)\s+to\s+your\s+(?:microsoft\s+|google\s+|apple\s+)?family|create\s+a\s+(?:second|new)\s+(?:email|account)|remove\s+the\s+restrictions|grant\s+yourself\s+the\s+rights|accessed\s+and\s+checked\s+your\s+id)\b"),
         re.compile(r"(?:एनीडेस्क|टीमव्यूअर|स्क्रीन\s*शेयर|रिमोट\s*एक्सेस)"),
     ],
     ScamSignal.MONEY_REQUEST: [
@@ -138,12 +140,14 @@ _SIGNAL_PATTERNS: Dict[ScamSignal, List[re.Pattern[str]]] = {
     ScamSignal.THREAT: [
         re.compile(r"\b(?:digital\s+arrest|arrest\s+warrant|non[-\s]?bailable\s+warrant|police\s+case|fir\s+registered|fir\s+file|money\s+laundering|narcotics|drugs\s+parcel)\b"),
         re.compile(r"\b(?:account|sim|number|card|kyc|aadhaar|pan)\b.{0,30}\b(?:blocked|suspended|frozen|deactivated|closed|disconnected|band\s+ho\s+jayega|block\s+ho\s+jayega|freeze\s+ho\s+jayega)\b"),
-        re.compile(r"\b(?:legal\s+action|court\s+notice|jail|custody|giraftari|kanooni\s+karwai|warrant\s+jaari)\b"),
+        re.compile(r"\b(?:legal\s+action|court\s+notice|jail|custody|giraftari|kanooni\s+karwai|warrant\s+jaari|non-?bailable\s+arrest|asset\s+freeze|disconnection|permanent\s+deactivation|seizure\s+docket|storage\s+drive\s+will\s+be\s+wiped)\b"),
         re.compile(r"(?:डिजिटल\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\s+हो\s+जाएगा|बंद\s+हो\s+जाएगा|कानूनी\s+कार्रवाई)"),
     ],
     ScamSignal.IMPERSONATION: [
-        re.compile(r"\b(?:calling\s+from|speaking\s+from|officer\s+from|inspector\s+from|se\s+bol\s+raha\s+hu|se\s+bol\s+rahi\s+hu|ki\s+taraf\s+se)\b.{0,40}\b(?:cbi|ed|enforcement\s+directorate|ncb|trai|cyber\s+cell|cyber\s+crime|police|customs|rbi|reserve\s+bank|income\s+tax|sbi|hdfc|icici|axis\s+bank|bank\s+manager|customer\s+care)\b"),
+        re.compile(r"\b(?:calling\s+from|speaking\s+from|officer\s+from|inspector\s+from|se\s+bol\s+raha\s+hu|se\s+bol\s+rahi\s+hu|ki\s+taraf\s+se)\b.{0,45}\b(?:cbi|ed|enforcement\s+directorate|ncb|trai|dot|department\s+of\s+telecommunications|cyber\s+cell|cyber\s+crime|crime\s+branch|police|customs|rbi|reserve\s+bank|income\s+tax|electricity\s+board|epfo|provident\s+fund|sbi|hdfc|icici|axis\s+bank|bank\s+manager|customer\s+care)\b"),
         re.compile(r"\b(?:i\s+am|this\s+is)\b.{0,25}\b(?:inspector|officer|sub\s+inspector|cbi|ed|trai|customs|bank\s+official|verification\s+officer)\b"),
+        re.compile(r"\b(?:i\s+am|i'm|this\s+is|calling\s+from|speaking\s+from)\b.{0,30}\b(?:microsoft(?:\s+office|\s+support)?|apple\s+support|google\s+support|amazon\s+support|tech\s+support|technical\s+support)\b"),
+        re.compile(r"\b(?:microsoft|apple|google)\s+(?:office|support|video\s+call|family)\b"),
         re.compile(r"(?:सीबीआई|पुलिस|साइबर\s+सेल|ट्राई|आरबीआई|कस्टम्स|बैंक)\s*(?:से)?\s*.{0,25}(?:बोल\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)"),
     ],
     ScamSignal.URGENCY: [

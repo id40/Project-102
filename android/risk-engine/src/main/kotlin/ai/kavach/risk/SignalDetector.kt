@@ -31,16 +31,18 @@ object SignalDetector {
     )
 
     private val OTP_PATTERNS = listOf(
-        Regex("\\b(?:share|tell|give|read|send|enter|forward|verify|confirm|batao|bata\\s+do|batayein|bhejo|do|dijiye|likho)\\b.{0,40}\\b(?:otp|one\\s+time\\s+password|pin|cvv|mpin|upi\\s+pin|verification\\s+code|security\\s+code|6[-\\s]?digit\\s+code)\\b"),
-        Regex("\\b(?:otp|one\\s+time\\s+password|pin|cvv|mpin|upi\\s+pin|verification\\s+code|6[-\\s]?digit\\s+code)\\b.{0,40}\\b(?:batao|bata\\s+do|batayein|bhejo|share\\s+karo|de\\s+do|dijiye|tell\\s+me|read\\s+out|send\\s+me|give\\s+me)\\b"),
+        Regex("\\b(?:share|tell|give|read|send|enter|forward|verify|confirm|provide|type|input|submit|batao|bata\\s+do|batayein|bhejo|do|dijiye|likho)\\b.{0,45}\\b(?:otp|one\\s+time\\s+password|pin|cvv(?:\\s+number)?|mpin|upi\\s+pin|verification\\s+code|security\\s+code|6[-\\s]?digit\\s+code|credit\\s+card\\s+details|aadha?a?r\\s+number|pan\\s+card\\s+number)\\b"),
+        Regex("\\b(?:otp|one\\s+time\\s+password|pin|cvv(?:\\s+number)?|mpin|upi\\s+pin|verification\\s+code|6[-\\s]?digit\\s+code)\\b.{0,40}\\b(?:batao|bata\\s+do|batayein|bhejo|share\\s+karo|de\\s+do|dijiye|tell\\s+me|read\\s+out|read\\s+me|send\\s+me|give\\s+me)\\b"),
         Regex("(?:ओटीपी|पिन|सीवीवी|कोड).{0,30}(?:बताओ|बताएं|बताइए|भेजो|शेयर\\s+करो|दो|दीजिए)"),
         Regex("(?:बताओ|बताएं|भेजो|शेयर\\s+करो).{0,30}(?:ओटीपी|पिन|सीवीवी|कोड)")
     )
 
     private val REMOTE_ACCESS_PATTERNS = listOf(
         Regex("\\b(?:anydesk|teamviewer|quicksupport|quick\\s+support|rustdesk|ultraviewer|airdroid|screen\\s*share|share\\s+your\\s+screen|remote\\s+access|remote\\s+desktop)\\b"),
-        Regex("\\b(?:install|download|open|send|click)\\b.{0,40}\\b(?:support\\s+app|remote\\s+app|apk|file\\s+ending\\s+in\\s+apk|link|application)\\b"),
-        Regex("\\b(?:accessibility\\s+permission|accessibility\\s+access|device\\s+permission|allow\\s+permission|allow\\s+access)\\b"),
+        Regex("\\b(?:install|download|open|send|click)\\b.{0,40}\\b(?:support\\s+app|remote\\s+app|apk|file\\s+ending\\s+in\\s+apk|the\\s+file\\s+that\\s+i\\s+sent|link|application)\\b"),
+        Regex("\\b(?:accessibility\\s+permissions?|accessibility\\s+access|device\\s+permission|allow\\s+permission|allow\\s+access)\\b"),
+        Regex("\\b(?:click\\s+on\\s+the\\s+link\\s+(?:i\\s+just\\s+sent\\s+you)?|open\\s+this\\s+e-?mail|[a-z0-9_-]+\\.apk)\\b"),
+        Regex("\\b(?:add\\s+(?:it|that|this|me|another\\s+account)\\s+to\\s+your\\s+(?:microsoft\\s+|google\\s+|apple\\s+)?family|create\\s+a\\s+(?:second|new)\\s+(?:email|account)|remove\\s+the\\s+restrictions|grant\\s+yourself\\s+the\\s+rights|accessed\\s+and\\s+checked\\s+your\\s+id)\\b"),
         Regex("(?:एनीडेस्क|टीमव्यूअर|स्क्रीन\\s*शेयर|रिमोट\\s*एक्सेस|एपीके|एप्लिकेशन\\s*डाउनलोड)")
     )
 
@@ -55,14 +57,16 @@ object SignalDetector {
         Regex("\\b(?:digital\\s+arrest|arrest\\s+warrant|non[-\\s]?bailable\\s+warrant|police\\s+case|fir\\s+registered|fir\\s+file|money\\s+laundering|narcotics|drugs\\s+parcel|mdma|contraband|illegal\\s+sim)\\b"),
         Regex("\\b(?:fedex|dhl|customs|parcel|courier)\\b.{0,35}\\b(?:intercepted|seized|illegal|taiwan|thailand|drugs|passport|narcotics)\\b"),
         Regex("\\b(?:account|sim|number|card|kyc|aadhaar|pan|electricity|power\\s+supply|bijli)\\b.{0,35}\\b(?:blocked|suspended|frozen|deactivated|closed|disconnected|cutoff|tonight|band\\s+ho\\s+jayega|block\\s+ho\\s+jayega|freeze\\s+ho\\s+jayega|kaat\\s+di\\s+jayegi)\\b"),
-        Regex("\\b(?:legal\\s+action|court\\s+notice|jail|custody|giraftari|kanooni\\s+karwai|warrant\\s+jaari|supreme\\s+court|high\\s+court)\\b"),
+        Regex("\\b(?:legal\\s+action|court\\s+notice|jail|custody|giraftari|kanooni\\s+karwai|warrant\\s+jaari|supreme\\s+court|high\\s+court|non-?bailable\\s+arrest|asset\\s+freeze|disconnection|permanent\\s+deactivation|seizure\\s+docket|storage\\s+drive\\s+will\\s+be\\s+wiped)\\b"),
         Regex("(?:डिजिटल\\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\\s+हो\\s+जाएगा|बंद\\s+हो\\s+जाएगा|कानूनी\\s+कार्रवाई|बिजली\\s+कट|पार्सल\\s+जब्त)")
     )
 
     private val IMPERSONATION_PATTERNS = listOf(
-        Regex("\\b(?:calling\\s+from|speaking\\s+from|officer\\s+from|inspector\\s+from|se\\s+bol\\s+raha\\s+hu|se\\s+bol\\s+rahi\\s+hu|ki\\s+taraf\\s+se)\\b.{0,45}\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|mumbai\\s+police|delhi\\s+police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|electricity\\s+department|power\\s+board|fedex|dhl|customer\\s+care)\\b"),
+        Regex("\\b(?:calling\\s+from|speaking\\s+from|officer\\s+from|inspector\\s+from|se\\s+bol\\s+raha\\s+hu|se\\s+bol\\s+rahi\\s+hu|ki\\s+taraf\\s+se)\\b.{0,45}\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|dot|department\\s+of\\s+telecommunications|cyber\\s+cell|cyber\\s+crime|crime\\s+branch|police|mumbai\\s+police|delhi\\s+police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|electricity\\s+department|electricity\\s+board|power\\s+board|epfo|provident\\s+fund|fedex|dhl|bank\\s+manager|customer\\s+care)\\b"),
         Regex("\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|electricity\\s+department|power\\s+corporation|bank)\\b.{0,40}\\b(?:se\\s+bol\\s+raha|se\\s+bol\\s+rahi|ki\\s+taraf\\s+se|calling|speaking|officer|headquarters)\\b"),
         Regex("\\b(?:i\\s+am|this\\s+is)\\b.{0,30}\\b(?:inspector|officer|sub\\s+inspector|cbi|ed|trai|customs|bank\\s+official|verification\\s+officer|cyber\\s+cell\\s+incharge)\\b"),
+        Regex("\\b(?:i\\s+am|i'm|this\\s+is|calling\\s+from|speaking\\s+from)\\b.{0,30}\\b(?:microsoft(?:\\s+office|\\s+support)?|apple\\s+support|google\\s+support|amazon\\s+support|tech\\s+support|technical\\s+support)\\b"),
+        Regex("\\b(?:microsoft|apple|google)\\s+(?:office|support|video\\s+call|family)\\b"),
         Regex("(?:सीबीआई|पुलिस|साइबर\\s+सेल|ट्राई|आरबीआई|कस्टम्स|बिजली\\s+विभाग|बैंक)\\s*(?:से)?\\s*.{0,25}(?:बोल\\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)")
     )
 

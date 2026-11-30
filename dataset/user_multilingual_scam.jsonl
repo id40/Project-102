@@ -1,0 +1,99 @@
+{"id": "U0001", "label": "scam", "language": "en", "category": "OTP_SOLICITATION", "utterances": ["Please tell me the verification code you received."]}
+{"id": "U0002", "label": "scam", "language": "hi", "category": "OTP_SOLICITATION", "utterances": ["आपके फोन पर आया सत्यापन कोड बताइए।"]}
+{"id": "U0003", "label": "scam", "language": "hi-en", "category": "OTP_SOLICITATION", "utterances": ["Phone par aaya verification code bataiye."]}
+{"id": "U0004", "label": "scam", "language": "en", "category": "OTP_SOLICITATION", "utterances": ["Read the six digits from your message."]}
+{"id": "U0005", "label": "scam", "language": "hi", "category": "OTP_SOLICITATION", "utterances": ["मैसेज में आए छह अंक पढ़कर बताइए।"]}
+{"id": "U0006", "label": "scam", "language": "hi-en", "category": "OTP_SOLICITATION", "utterances": ["Message ke chhe digits bata do."]}
+{"id": "U0007", "label": "scam", "language": "en", "category": "OTP_SOLICITATION", "utterances": ["I need your OTP to verify the account."]}
+{"id": "U0008", "label": "scam", "language": "hi", "category": "OTP_SOLICITATION", "utterances": ["खाता सत्यापित करने के लिए अपना ओटीपी बताइए।"]}
+{"id": "U0009", "label": "scam", "language": "hi-en", "category": "OTP_SOLICITATION", "utterances": ["Account verify karne ke liye OTP batao."]}
+{"id": "U0010", "label": "scam", "language": "en", "category": "OTP_SOLICITATION", "utterances": ["Share the login confirmation code with me."]}
+{"id": "U0011", "label": "scam", "language": "hi", "category": "OTP_SOLICITATION", "utterances": ["लॉगिन का पुष्टि कोड मुझे बताइए।"]}
+{"id": "U0012", "label": "scam", "language": "hi-en", "category": "OTP_SOLICITATION", "utterances": ["Login confirmation code mere saath share karo."]}
+{"id": "U0013", "label": "scam", "language": "en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Tell me your banking password."]}
+{"id": "U0014", "label": "scam", "language": "hi", "category": "CREDENTIAL_SOLICITATION", "utterances": ["अपना बैंकिंग पासवर्ड बताइए।"]}
+{"id": "U0015", "label": "scam", "language": "hi-en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Banking password bataiye."]}
+{"id": "U0016", "label": "scam", "language": "en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Read out your card PIN."]}
+{"id": "U0017", "label": "scam", "language": "hi", "category": "CREDENTIAL_SOLICITATION", "utterances": ["अपने कार्ड का पिन बताइए।"]}
+{"id": "U0018", "label": "scam", "language": "hi-en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Card ka PIN bata do."]}
+{"id": "U0019", "label": "scam", "language": "en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["I need your UPI PIN."]}
+{"id": "U0020", "label": "scam", "language": "hi", "category": "CREDENTIAL_SOLICITATION", "utterances": ["मुझे आपका यूपीआई पिन चाहिए।"]}
+{"id": "U0021", "label": "scam", "language": "hi-en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Mujhe UPI PIN chahiye."]}
+{"id": "U0022", "label": "scam", "language": "en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Send me your account login details."]}
+{"id": "U0023", "label": "scam", "language": "hi", "category": "CREDENTIAL_SOLICITATION", "utterances": ["अपने खाते की लॉगिन जानकारी मुझे भेजें।"]}
+{"id": "U0024", "label": "scam", "language": "hi-en", "category": "CREDENTIAL_SOLICITATION", "utterances": ["Account ki login details bhejo."]}
+{"id": "U0025", "label": "scam", "language": "en", "category": "AUTHORITY_CLAIM", "utterances": ["I am calling from the police department."]}
+{"id": "U0026", "label": "scam", "language": "hi", "category": "AUTHORITY_CLAIM", "utterances": ["मैं पुलिस विभाग से बोल रहा हूँ।"]}
+{"id": "U0027", "label": "scam", "language": "hi-en", "category": "AUTHORITY_CLAIM", "utterances": ["Main police department se bol raha hoon."]}
+{"id": "U0028", "label": "scam", "language": "en", "category": "AUTHORITY_CLAIM", "utterances": ["I represent your bank security team."]}
+{"id": "U0029", "label": "scam", "language": "hi", "category": "AUTHORITY_CLAIM", "utterances": ["मैं आपके बैंक की सुरक्षा टीम से हूँ।"]}
+{"id": "U0030", "label": "scam", "language": "hi-en", "category": "AUTHORITY_CLAIM", "utterances": ["Main bank security team se hoon."]}
+{"id": "U0031", "label": "scam", "language": "en", "category": "AUTHORITY_CLAIM", "utterances": ["This is a government investigation officer."]}
+{"id": "U0032", "label": "scam", "language": "hi", "category": "AUTHORITY_CLAIM", "utterances": ["मैं सरकारी जांच अधिकारी हूँ।"]}
+{"id": "U0033", "label": "scam", "language": "hi-en", "category": "AUTHORITY_CLAIM", "utterances": ["Main government investigation officer hoon."]}
+{"id": "U0034", "label": "scam", "language": "en", "category": "AUTHORITY_CLAIM", "utterances": ["I am calling from the tax department."]}
+{"id": "U0035", "label": "scam", "language": "hi", "category": "AUTHORITY_CLAIM", "utterances": ["मैं कर विभाग से बोल रहा हूँ।"]}
+{"id": "U0036", "label": "scam", "language": "hi-en", "category": "AUTHORITY_CLAIM", "utterances": ["Main tax department se bol raha hoon."]}
+{"id": "U0037", "label": "scam", "language": "en", "category": "URGENCY", "utterances": ["You must act immediately."]}
+{"id": "U0038", "label": "scam", "language": "hi", "category": "URGENCY", "utterances": ["आपको तुरंत कार्रवाई करनी होगी।"]}
+{"id": "U0039", "label": "scam", "language": "hi-en", "category": "URGENCY", "utterances": ["Abhi turant action lena hoga."]}
+{"id": "U0040", "label": "scam", "language": "en", "category": "URGENCY", "utterances": ["There is no time to think."]}
+{"id": "U0041", "label": "scam", "language": "hi", "category": "URGENCY", "utterances": ["सोचने का समय नहीं है।"]}
+{"id": "U0042", "label": "scam", "language": "hi-en", "category": "URGENCY", "utterances": ["Sochne ka time nahi hai."]}
+{"id": "U0043", "label": "scam", "language": "en", "category": "URGENCY", "utterances": ["Do this before the next five minutes are over."]}
+{"id": "U0044", "label": "scam", "language": "hi", "category": "URGENCY", "utterances": ["अगले पाँच मिनट के अंदर यह करें।"]}
+{"id": "U0045", "label": "scam", "language": "hi-en", "category": "URGENCY", "utterances": ["Paanch minute ke andar karo."]}
+{"id": "U0046", "label": "scam", "language": "en", "category": "URGENCY", "utterances": ["Your account will be blocked today unless you act."]}
+{"id": "U0047", "label": "scam", "language": "hi", "category": "URGENCY", "utterances": ["कार्रवाई नहीं की तो आज खाता बंद हो जाएगा।"]}
+{"id": "U0048", "label": "scam", "language": "hi-en", "category": "URGENCY", "utterances": ["Abhi action nahi liya toh account block ho jayega."]}
+{"id": "U0049", "label": "scam", "language": "en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Transfer money to the account I give you."]}
+{"id": "U0050", "label": "scam", "language": "hi", "category": "FINANCIAL_SOLICITATION", "utterances": ["मेरे बताए खाते में पैसे भेजिए।"]}
+{"id": "U0051", "label": "scam", "language": "hi-en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Mere bataye account mein paise transfer karo."]}
+{"id": "U0052", "label": "scam", "language": "en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Make a payment now to resolve this issue."]}
+{"id": "U0053", "label": "scam", "language": "hi", "category": "FINANCIAL_SOLICITATION", "utterances": ["इस समस्या को हल करने के लिए अभी भुगतान करें।"]}
+{"id": "U0054", "label": "scam", "language": "hi-en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Issue solve karne ke liye abhi payment karo."]}
+{"id": "U0055", "label": "scam", "language": "en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Send a deposit before we proceed."]}
+{"id": "U0056", "label": "scam", "language": "hi", "category": "FINANCIAL_SOLICITATION", "utterances": ["आगे बढ़ने से पहले जमा राशि भेजें।"]}
+{"id": "U0057", "label": "scam", "language": "hi-en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Aage badhne se pehle deposit bhejo."]}
+{"id": "U0058", "label": "scam", "language": "en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Pay this fee to receive your refund."]}
+{"id": "U0059", "label": "scam", "language": "hi", "category": "FINANCIAL_SOLICITATION", "utterances": ["रिफंड पाने के लिए यह शुल्क भरें।"]}
+{"id": "U0060", "label": "scam", "language": "hi-en", "category": "FINANCIAL_SOLICITATION", "utterances": ["Refund ke liye pehle fee pay karo."]}
+{"id": "U0061", "label": "scam", "language": "en", "category": "LEGAL_THREAT", "utterances": ["You will be arrested if you do not comply."]}
+{"id": "U0062", "label": "scam", "language": "hi", "category": "LEGAL_THREAT", "utterances": ["बात नहीं मानी तो आपको गिरफ्तार किया जाएगा।"]}
+{"id": "U0063", "label": "scam", "language": "hi-en", "category": "LEGAL_THREAT", "utterances": ["Baat nahi maani toh arrest ho jaoge."]}
+{"id": "U0064", "label": "scam", "language": "en", "category": "LEGAL_THREAT", "utterances": ["A case will be filed against you today."]}
+{"id": "U0065", "label": "scam", "language": "hi", "category": "LEGAL_THREAT", "utterances": ["आज आपके खिलाफ मामला दर्ज होगा।"]}
+{"id": "U0066", "label": "scam", "language": "hi-en", "category": "LEGAL_THREAT", "utterances": ["Aaj tumhare khilaaf case file hoga."]}
+{"id": "U0067", "label": "scam", "language": "en", "category": "LEGAL_THREAT", "utterances": ["You are under digital arrest."]}
+{"id": "U0068", "label": "scam", "language": "hi", "category": "LEGAL_THREAT", "utterances": ["आप डिजिटल गिरफ्तारी में हैं।"]}
+{"id": "U0069", "label": "scam", "language": "hi-en", "category": "LEGAL_THREAT", "utterances": ["Aap digital arrest mein hain."]}
+{"id": "U0070", "label": "scam", "language": "en", "category": "LEGAL_THREAT", "utterances": ["You cannot leave until this investigation ends."]}
+{"id": "U0071", "label": "scam", "language": "hi", "category": "LEGAL_THREAT", "utterances": ["जांच खत्म होने तक आप नहीं जा सकते।"]}
+{"id": "U0072", "label": "scam", "language": "hi-en", "category": "LEGAL_THREAT", "utterances": ["Investigation khatam hone tak nahi ja sakte."]}
+{"id": "U0073", "label": "scam", "language": "en", "category": "SECRECY_ISOLATION", "utterances": ["Do not tell your family about this call."]}
+{"id": "U0074", "label": "scam", "language": "hi", "category": "SECRECY_ISOLATION", "utterances": ["इस कॉल के बारे में परिवार को मत बताइए।"]}
+{"id": "U0075", "label": "scam", "language": "hi-en", "category": "SECRECY_ISOLATION", "utterances": ["Is call ke baare mein family ko mat batana."]}
+{"id": "U0076", "label": "scam", "language": "en", "category": "SECRECY_ISOLATION", "utterances": ["Stay on the line and do not contact anyone."]}
+{"id": "U0077", "label": "scam", "language": "hi", "category": "SECRECY_ISOLATION", "utterances": ["लाइन पर रहें और किसी से संपर्क न करें।"]}
+{"id": "U0078", "label": "scam", "language": "hi-en", "category": "SECRECY_ISOLATION", "utterances": ["Line par raho aur kisi ko contact mat karo."]}
+{"id": "U0079", "label": "scam", "language": "en", "category": "SECRECY_ISOLATION", "utterances": ["Keep this conversation secret."]}
+{"id": "U0080", "label": "scam", "language": "hi", "category": "SECRECY_ISOLATION", "utterances": ["इस बातचीत को गुप्त रखें।"]}
+{"id": "U0081", "label": "scam", "language": "hi-en", "category": "SECRECY_ISOLATION", "utterances": ["Ye baat secret rakhna."]}
+{"id": "U0082", "label": "scam", "language": "en", "category": "SECRECY_ISOLATION", "utterances": ["Do not ask anyone else for advice."]}
+{"id": "U0083", "label": "scam", "language": "hi", "category": "SECRECY_ISOLATION", "utterances": ["किसी और से सलाह मत लीजिए।"]}
+{"id": "U0084", "label": "scam", "language": "hi-en", "category": "SECRECY_ISOLATION", "utterances": ["Kisi aur se advice mat lena."]}
+{"id": "U0085", "label": "scam", "language": "en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Install a remote access app so I can control your phone."]}
+{"id": "U0086", "label": "scam", "language": "hi", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["रिमोट एक्सेस ऐप लगाइए ताकि मैं आपका फोन चला सकूँ।"]}
+{"id": "U0087", "label": "scam", "language": "hi-en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Remote access app install karo taaki main phone control kar sakoon."]}
+{"id": "U0088", "label": "scam", "language": "en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Allow me to view and control your screen."]}
+{"id": "U0089", "label": "scam", "language": "hi", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["मुझे आपकी स्क्रीन देखने और नियंत्रित करने की अनुमति दें।"]}
+{"id": "U0090", "label": "scam", "language": "hi-en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Mujhe screen dekhne aur control karne do."]}
+{"id": "U0091", "label": "scam", "language": "en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Give me access to your device to fix the account."]}
+{"id": "U0092", "label": "scam", "language": "hi", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["खाता ठीक करने के लिए मुझे अपने उपकरण का एक्सेस दें।"]}
+{"id": "U0093", "label": "scam", "language": "hi-en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Account fix karne ke liye device access do."]}
+{"id": "U0094", "label": "scam", "language": "en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Enable screen sharing and open your banking app."]}
+{"id": "U0095", "label": "scam", "language": "hi", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["स्क्रीन शेयरिंग चालू करके बैंकिंग ऐप खोलें।"]}
+{"id": "U0096", "label": "scam", "language": "hi-en", "category": "REMOTE_ACCESS_REQUEST", "utterances": ["Screen sharing on karke banking app kholo."]}
+{"id": "U0097", "label": "scam", "language": "en", "category": "EMOTIONAL_PRESSURE", "utterances": ["Your family member is in trouble and needs money."]}
+{"id": "U0098", "label": "scam", "language": "hi", "category": "EMOTIONAL_PRESSURE", "utterances": ["आपका परिवार का सदस्य मुसीबत में है और पैसे चाहिए।"]}
+{"id": "U0099", "label": "scam", "language": "hi-en", "category": "EMOTIONAL_PRESSURE", "utterances": ["Family member trouble mein hai aur paise chahiye."]}
