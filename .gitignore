@@ -9,6 +9,8 @@ venv/
 android/.gradle/
 android/**/build/
 android/local.properties
+.idea/
+android/.idea/
 *.keystore
 *.jks
 

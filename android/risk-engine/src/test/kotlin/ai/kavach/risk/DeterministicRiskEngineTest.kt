@@ -118,4 +118,25 @@ class DeterministicRiskEngineTest {
         assertEquals(0, afterReset.score)
         assertEquals(RiskLevel.LOW, afterReset.level)
     }
+
+    @Test
+    fun `prototype semantic scorer corroborates scam without crashing on benign`() = runTest {
+        val scorer = PrototypeSemanticScorer(
+            scamExamples = listOf(
+                "Tell me your 6 digit OTP right now to avoid account block",
+                "Install AnyDesk and share your screen immediately"
+            ),
+            benignExamples = listOf(
+                "Never share your OTP with anyone",
+                "Your parcel has arrived at the security gate"
+            )
+        )
+        val engine = DeterministicRiskEngine(semanticScorer = scorer)
+        val scamRes = engine.assess(event("Tell me your 6 digit OTP right now", seq = 1))
+        assertTrue(scamRes.semanticCorroboration)
+
+        val benignRes = engine.assess(event("Your parcel has arrived at the gate", seq = 1, sessionId = "sess-2"))
+        assertFalse(benignRes.semanticCorroboration)
+        assertEquals(RiskLevel.LOW, benignRes.level)
+    }
 }

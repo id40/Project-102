@@ -113,6 +113,7 @@ def main() -> int:
     root = Path(__file__).resolve().parent.parent
     train_path = root / "dataset" / "train.jsonl"
     heldout_path = root / "dataset" / "heldout.jsonl"
+    adversarial_path = root / "dataset" / "adversarial.jsonl"
 
     proto_scorer = LocalPrototypeSemanticScorer.from_jsonl(train_path)
 
@@ -120,6 +121,8 @@ def main() -> int:
         ("rules_only", train_path, None),
         ("rules_only", heldout_path, None),
         ("rules+local_prototype", heldout_path, proto_scorer),
+        ("rules_only", adversarial_path, None),
+        ("rules+local_prototype", adversarial_path, proto_scorer),
     ]
 
     reports: List[tuple[str, Dict[str, object]]] = []
