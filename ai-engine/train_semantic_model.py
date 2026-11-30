@@ -153,6 +153,23 @@ def main() -> int:
         corpus_75_samples = load_dataset(corpus_75_path)
         train_samples = train_samples + corpus_75_samples
 
+    hooks_95_path = root / "dataset" / "scam_opening_hooks_95.jsonl"
+    hooks_95_samples: List[Tuple[int, str]] = []
+    hooks_95_opening_samples: List[Tuple[int, str]] = []
+    if hooks_95_path.exists():
+        hooks_95_samples = load_dataset(hooks_95_path)
+        with hooks_95_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                label = 1 if rec["label"] == "scam" else 0
+                opening_text = normalize_text(" ".join(rec.get("utterances", [])[:2]))
+                if opening_text:
+                    hooks_95_opening_samples.append((label, opening_text))
+        train_samples = train_samples + hooks_95_samples + hooks_95_opening_samples
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
@@ -193,6 +210,10 @@ def main() -> int:
         eval_split("user_multilingual", user_multi_samples)
     if corpus_75_samples:
         eval_split("scam_corpus_75", corpus_75_samples)
+    if hooks_95_samples:
+        eval_split("scam_opening_hooks_95_full", hooks_95_samples)
+    if hooks_95_opening_samples:
+        eval_split("scam_opening_hooks_95_early", hooks_95_opening_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 
