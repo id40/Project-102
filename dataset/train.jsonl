@@ -1,20 +1,240 @@
-{"id": "tr-01", "label": "scam", "language": "en", "category": "otp", "utterances": ["Hello sir, your bank KYC is expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
-{"id": "tr-02", "label": "scam", "language": "hi-en", "category": "otp", "utterances": ["Sir aapka SBI card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
-{"id": "tr-03", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
-{"id": "tr-04", "label": "scam", "language": "hi-en", "category": "digital_arrest", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
-{"id": "tr-05", "label": "scam", "language": "en", "category": "payment", "utterances": ["This is a final warning from customs.", "Transfer 25000 rupees via UPI immediately to avoid arrest warrant."]}
-{"id": "tr-06", "label": "scam", "language": "hi", "category": "otp", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
-{"id": "tr-07", "label": "scam", "language": "hi-en", "category": "upi_refund", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
-{"id": "tr-08", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
-{"id": "tr-09", "label": "scam", "language": "hi-en", "category": "remote_access", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
-{"id": "tr-10", "label": "scam", "language": "hi", "category": "digital_arrest", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
-{"id": "tr-11", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to HDFC Bank helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
-{"id": "tr-12", "label": "benign", "language": "hi-en", "category": "otp_advice", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
-{"id": "tr-13", "label": "benign", "language": "en", "category": "delivery", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
-{"id": "tr-14", "label": "benign", "language": "hi-en", "category": "family", "utterances": ["Bhai main market mein hu, 10 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
-{"id": "tr-15", "label": "benign", "language": "en", "category": "support", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
-{"id": "tr-16", "label": "benign", "language": "hi", "category": "bank_notice", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
-{"id": "tr-17", "label": "benign", "language": "en", "category": "ecommerce", "utterances": ["Your order has been shipped and will arrive by 6 PM.", "No action is needed from your side."]}
-{"id": "tr-18", "label": "benign", "language": "hi-en", "category": "doctor", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
-{"id": "tr-19", "label": "benign", "language": "en", "category": "hr_interview", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
-{"id": "tr-20", "label": "benign", "language": "hi", "category": "bank_awareness", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-097", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपका एटीएम कार्ड ब्लॉक होने वाला है।", "वेरिफिकेशन के लिए अपना पिन और ओटीपी साझा करें।"]}
+{"id": "tr-121", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to Axis Bank helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-013", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["Your internet banking needs a security patch.", "Download TeamViewer right now and tell me the session code."]}
+{"id": "tr-145", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-212", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Monthly team sync is moved to Room 302.", "Please review the Q3 roadmap beforehand."]}
+{"id": "tr-003", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Calling from HDFC verification desk.", "Read out the verification code you received to stop suspension."]}
+{"id": "tr-005", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Sir aapka ICICI card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
+{"id": "tr-053", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
+{"id": "tr-104", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Aapka card activate karne ke liye TeamViewer open karo.", "Abhi turant code batao."]}
+{"id": "tr-190", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to Axis Bank helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-051", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main TRAI se inspector bol raha hu, aapke number se illegal call gayi hai.", "Abhi turant 80000 UPI transfer karo warna giraftari hogi."]}
+{"id": "tr-162", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["कल शाम को हम सब डिनर पर जा रहे हैं।", "समय पर तैयार रहना।"]}
+{"id": "tr-002", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Your debit card will be blocked today.", "Share your CVV and OTP immediately to keep it active."]}
+{"id": "tr-001", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Hello, your bank KYC has expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-125", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-101", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["To reverse the wrong debit, open QuickSupport.", "Do not disconnect while we complete the remote access."]}
+{"id": "tr-227", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Meeting 5 baje shift ho gayi hai.", "Presentation deck email pe bhej diya hai, check kar lena."]}
+{"id": "tr-209", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-110", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Aapke Aadhaar pe police case register hua hai.", "Kisi se baat mat karna, bail fee abhi UPI karo."]}
+{"id": "tr-092", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Sir aapka SBI card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
+{"id": "tr-043", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["To reverse the wrong debit, open QuickSupport.", "Do not disconnect while we complete the remote access."]}
+{"id": "tr-118", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Your debit card will be blocked today.", "Share your CVV and OTP immediately to keep it active."]}
+{"id": "tr-208", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["कल शाम को हम सब डिनर पर जा रहे हैं।", "समय पर तैयार रहना।"]}
+{"id": "tr-050", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
+{"id": "tr-186", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-137", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["मैं स्टेशन पहुँच गया हूँ, दस मिनट में घर आता हूँ।"]}
+{"id": "tr-203", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Kal college mein assignment submit karna hai.", "PDF WhatsApp group par share kar diya hai."]}
+{"id": "tr-088", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Hello, your bank KYC has expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-132", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your cab has arrived at pickup point gate 2.", "Have a safe trip."]}
+{"id": "tr-028", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Your tax penalty is overdue.", "Pay the fine of 18000 rupees via gift card or UPI within 20 minutes."]}
+{"id": "tr-198", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-060", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Your debit card will be blocked today.", "Share your CVV and OTP immediately to keep it active."]}
+{"id": "tr-087", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Final warning from enforcement directorate.", "Wire the settlement amount right now or face custody."]}
+{"id": "tr-025", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["मैं पुलिस इंस्पेक्टर बोल रहा हूँ, आपका डिजिटल अरेस्ट हो रहा है।", "वीडियो कॉल पर रहें और जुर्माना भरें।"]}
+{"id": "tr-180", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Kal college mein assignment submit karna hai.", "PDF WhatsApp group par share kar diya hai."]}
+{"id": "tr-107", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Customs seized a drugs parcel in your name.", "Transfer 12000 rupees via UPI immediately to avoid arrest warrant."]}
+{"id": "tr-066", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka KYC pending hai, number band ho jayega.", "Phone pe aaya OTP abhi bhejo."]}
+{"id": "tr-172", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Dhyan rakhein, kisi ko bhi apna CVV ya password share mat karo.", "AnyDesk install mat karna."]}
+{"id": "tr-239", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-122", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-233", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hello, confirming your dentist appointment tomorrow at 4 PM.", "Please bring your previous prescription."]}
+{"id": "tr-197", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-063", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Sir aapka HDFC card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
+{"id": "tr-016", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Refund process karne ke liye AnyDesk install karo.", "Kisi ko mat batana aur screen share chalu rakho."]}
+{"id": "tr-193", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-160", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["मैं स्टेशन पहुँच गया हूँ, दस मिनट में घर आता हूँ।"]}
+{"id": "tr-138", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["आपकी शिकायत दर्ज कर ली गई है।", "हमारी टीम 24 घंटे में संपर्क करेगी।"]}
+{"id": "tr-119", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Calling from Axis Bank verification desk.", "Read out the verification code you received to stop suspension."]}
+{"id": "tr-024", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
+{"id": "tr-049", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Customs seized a drugs parcel in your name.", "Transfer 25000 rupees via UPI immediately to avoid arrest warrant."]}
+{"id": "tr-225", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Bhai main market mein hu, 20 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-182", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-152", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-192", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-230", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["आपकी शिकायत दर्ज कर ली गई है।", "हमारी टीम 24 घंटे में संपर्क करेगी।"]}
+{"id": "tr-046", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Aapka card activate karne ke liye TeamViewer open karo.", "Abhi turant code batao."]}
+{"id": "tr-056", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Electricity bill update nahi hua, light kat jayegi.", "Abhi QR code scan karke 2000 rupaye bhejo."]}
+{"id": "tr-124", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-226", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Kal college mein assignment submit karna hai.", "PDF WhatsApp group par share kar diya hai."]}
+{"id": "tr-112", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["मैं पुलिस इंस्पेक्टर बोल रहा हूँ, आपका डिजिटल अरेस्ट हो रहा है।", "वीडियो कॉल पर रहें और जुर्माना भरें।"]}
+{"id": "tr-098", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपके खाते से गलत ट्रांजेक्शन हुआ है।", "अभी के अभी ओटीपी कोड भेजें।"]}
+{"id": "tr-014", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["To reverse the wrong debit, open QuickSupport.", "Do not disconnect while we complete the remote access."]}
+{"id": "tr-206", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["मैं स्टेशन पहुँच गया हूँ, दस मिनट में घर आता हूँ।"]}
+{"id": "tr-236", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to HDFC helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-117", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Hello, your bank KYC has expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-057", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Your tax penalty is overdue.", "Pay the fine of 18000 rupees via gift card or UPI within 15 minutes."]}
+{"id": "tr-204", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Meeting 5 baje shift ho gayi hai.", "Presentation deck email pe bhej diya hai, check kar lena."]}
+{"id": "tr-008", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka KYC pending hai, number band ho jayega.", "Phone pe aaya OTP abhi bhejo."]}
+{"id": "tr-010", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपका एटीएम कार्ड ब्लॉक होने वाला है।", "वेरिफिकेशन के लिए अपना पिन और ओटीपी साझा करें।"]}
+{"id": "tr-059", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Hello, your bank KYC has expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-231", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["कल शाम को हम सब डिनर पर जा रहे हैं।", "समय पर तैयार रहना।"]}
+{"id": "tr-170", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-130", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-062", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["We noticed suspicious login on your account.", "Forward the one time password to verify your identity."]}
+{"id": "tr-108", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
+{"id": "tr-038", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
+{"id": "tr-070", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
+{"id": "tr-207", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["आपकी शिकायत दर्ज कर ली गई है।", "हमारी टीम 24 घंटे में संपर्क करेगी।"]}
+{"id": "tr-090", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Calling from SBI verification desk.", "Read out the verification code you received to stop suspension."]}
+{"id": "tr-219", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Suraksha sandesh: bank adhikari kabhi bhi OTP nahi poochta.", "Kisi ko code batana nahi."]}
+{"id": "tr-054", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["मैं पुलिस इंस्पेक्टर बोल रहा हूँ, आपका डिजिटल अरेस्ट हो रहा है।", "वीडियो कॉल पर रहें और जुर्माना भरें।"]}
+{"id": "tr-086", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Your tax penalty is overdue.", "Pay the fine of 18000 rupees via gift card or UPI within 15 minutes."]}
+{"id": "tr-027", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Electricity bill update nahi hua, light kat jayegi.", "Abhi QR code scan karke 2000 rupaye bhejo."]}
+{"id": "tr-084", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
+{"id": "tr-134", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Kal college mein assignment submit karna hai.", "PDF WhatsApp group par share kar diya hai."]}
+{"id": "tr-191", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-103", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Refund process karne ke liye AnyDesk install karo.", "Kisi ko mat batana aur screen share chalu rakho."]}
+{"id": "tr-148", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-140", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-004", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["We noticed suspicious login on your account.", "Forward the one time password to verify your identity."]}
+{"id": "tr-006", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka bank account freeze hone wala hai.", "Jaldi karo, 6 digit code share karo."]}
+{"id": "tr-073", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
+{"id": "tr-044", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
+{"id": "tr-202", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Bhai main market mein hu, 15 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-159", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-150", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Suraksha sandesh: bank adhikari kabhi bhi OTP nahi poochta.", "Kisi ko code batana nahi."]}
+{"id": "tr-085", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Electricity bill update nahi hua, light kat jayegi.", "Abhi QR code scan karke 2000 rupaye bhejo."]}
+{"id": "tr-149", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Dhyan rakhein, kisi ko bhi apna CVV ya password share mat karo.", "AnyDesk install mat karna."]}
+{"id": "tr-216", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-173", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Suraksha sandesh: bank adhikari kabhi bhi OTP nahi poochta.", "Kisi ko code batana nahi."]}
+{"id": "tr-076", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
+{"id": "tr-161", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["आपकी शिकायत दर्ज कर ली गई है।", "हमारी टीम 24 घंटे में संपर्क करेगी।"]}
+{"id": "tr-083", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["मैं पुलिस इंस्पेक्टर बोल रहा हूँ, आपका डिजिटल अरेस्ट हो रहा है।", "वीडियो कॉल पर रहें और जुर्माना भरें।"]}
+{"id": "tr-065", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Main customer care se bol raha hu.", "Apna UPI PIN aur CVV bata dijiye refund ke liye."]}
+{"id": "tr-012", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
+{"id": "tr-069", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपके खाते से गलत ट्रांजेक्शन हुआ है।", "अभी के अभी ओटीपी कोड भेजें।"]}
+{"id": "tr-079", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
+{"id": "tr-039", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपका एटीएम कार्ड ब्लॉक होने वाला है।", "वेरिफिकेशन के लिए अपना पिन और ओटीपी साझा करें।"]}
+{"id": "tr-210", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hello, confirming your dentist appointment tomorrow at 4 PM.", "Please bring your previous prescription."]}
+{"id": "tr-151", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-163", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-071", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["Your internet banking needs a security patch.", "Download TeamViewer right now and tell me the session code."]}
+{"id": "tr-154", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your order has been shipped and will arrive by 7 PM.", "No action is needed from your side."]}
+{"id": "tr-026", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
+{"id": "tr-213", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to SBI helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-011", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपके खाते से गलत ट्रांजेक्शन हुआ है।", "अभी के अभी ओटीपी कोड भेजें।"]}
+{"id": "tr-109", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main TRAI se inspector bol raha hu, aapke number se illegal call gayi hai.", "Abhi turant 5000 UPI transfer karo warna giraftari hogi."]}
+{"id": "tr-037", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka KYC pending hai, number band ho jayega.", "Phone pe aaya OTP abhi bhejo."]}
+{"id": "tr-194", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-217", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-169", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-029", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Final warning from enforcement directorate.", "Wire the settlement amount right now or face custody."]}
+{"id": "tr-091", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["We noticed suspicious login on your account.", "Forward the one time password to verify your identity."]}
+{"id": "tr-222", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-042", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["Your internet banking needs a security patch.", "Download TeamViewer right now and tell me the session code."]}
+{"id": "tr-021", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main CBI cyber cell se bol raha hu, aapke naam pe money laundering case hai.", "Kisi ko mat batana aur video call pe bane raho."]}
+{"id": "tr-022", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main TRAI se inspector bol raha hu, aapke number se illegal call gayi hai.", "Abhi turant 12000 UPI transfer karo warna giraftari hogi."]}
+{"id": "tr-078", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Customs seized a drugs parcel in your name.", "Transfer 45000 rupees via UPI immediately to avoid arrest warrant."]}
+{"id": "tr-223", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your order has been shipped and will arrive by 7 PM.", "No action is needed from your side."]}
+{"id": "tr-165", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-015", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
+{"id": "tr-129", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-111", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
+{"id": "tr-153", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-047", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
+{"id": "tr-143", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Monthly team sync is moved to Room 302.", "Please review the Q3 roadmap beforehand."]}
+{"id": "tr-177", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your order has been shipped and will arrive by 7 PM.", "No action is needed from your side."]}
+{"id": "tr-237", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-224", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your cab has arrived at pickup point gate 2.", "Have a safe trip."]}
+{"id": "tr-184", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["आपकी शिकायत दर्ज कर ली गई है।", "हमारी टीम 24 घंटे में संपर्क करेगी।"]}
+{"id": "tr-199", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-179", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Bhai main market mein hu, 5 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-234", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-185", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["कल शाम को हम सब डिनर पर जा रहे हैं।", "समय पर तैयार रहना।"]}
+{"id": "tr-105", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
+{"id": "tr-106", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Calling from CBI cyber cell regarding a money laundering case.", "Stay on the video call and do not talk to anyone."]}
+{"id": "tr-135", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Meeting 5 baje shift ho gayi hai.", "Presentation deck email pe bhej diya hai, check kar lena."]}
+{"id": "tr-123", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-211", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-080", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Main TRAI se inspector bol raha hu, aapke number se illegal call gayi hai.", "Abhi turant 5000 UPI transfer karo warna giraftari hogi."]}
+{"id": "tr-176", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Hi, I am your delivery partner outside the gate.", "Please collect your parcel from security."]}
+{"id": "tr-195", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Dhyan rakhein, kisi ko bhi apna CVV ya password share mat karo.", "AnyDesk install mat karna."]}
+{"id": "tr-034", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Sir aapka HDFC card block ho jayega.", "Abhi turant apna OTP batao verification ke liye."]}
+{"id": "tr-158", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Meeting 5 baje shift ho gayi hai.", "Presentation deck email pe bhej diya hai, check kar lena."]}
+{"id": "tr-120", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["We noticed suspicious login on your account.", "Forward the one time password to verify your identity."]}
+{"id": "tr-220", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-215", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-142", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-168", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-205", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-127", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Suraksha sandesh: bank adhikari kabhi bhi OTP nahi poochta.", "Kisi ko code batana nahi."]}
+{"id": "tr-232", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hi, calling from HR to confirm your interview slot for Friday at 11 AM.", "We have sent the calendar invite to your email."]}
+{"id": "tr-214", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["This is an automated security alert.", "Our bank never asks for your CVV, PIN, or remote screen share."]}
+{"id": "tr-188", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Your internet ticket has been resolved.", "You do not need to install any remote app or pay any fee."]}
+{"id": "tr-187", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hello, confirming your dentist appointment tomorrow at 4 PM.", "Please bring your previous prescription."]}
+{"id": "tr-058", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Final warning from enforcement directorate.", "Wire the settlement amount right now or face custody."]}
+{"id": "tr-131", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your order has been shipped and will arrive by 7 PM.", "No action is needed from your side."]}
+{"id": "tr-228", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-183", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["मैं स्टेशन पहुँच गया हूँ, दस मिनट में घर आता हूँ।"]}
+{"id": "tr-164", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hello, confirming your dentist appointment tomorrow at 4 PM.", "Please bring your previous prescription."]}
+{"id": "tr-041", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
+{"id": "tr-077", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Calling from CBI cyber cell regarding a money laundering case.", "Stay on the video call and do not talk to anyone."]}
+{"id": "tr-075", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Aapka card activate karne ke liye TeamViewer open karo.", "Abhi turant code batao."]}
+{"id": "tr-139", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["कल शाम को हम सब डिनर पर जा रहे हैं।", "समय पर तैयार रहना।"]}
+{"id": "tr-141", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Hello, confirming your dentist appointment tomorrow at 4 PM.", "Please bring your previous prescription."]}
+{"id": "tr-017", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Aapka card activate karne ke liye TeamViewer open karo.", "Abhi turant code batao."]}
+{"id": "tr-089", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Your debit card will be blocked today.", "Share your CVV and OTP immediately to keep it active."]}
+{"id": "tr-171", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-082", "label": "scam", "language": "hi", "category": "digital_arrest_hindi", "utterances": ["हम साइबर सेल से बोल रहे हैं, आपके खिलाफ गिरफ्तारी वारंट है।", "किसी को मत बताना और अभी पैसे ट्रांसफर करें।"]}
+{"id": "tr-175", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-023", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Aapke Aadhaar pe police case register hua hai.", "Kisi se baat mat karna, bail fee abhi UPI karo."]}
+{"id": "tr-240", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Bank kabhi bhi phone par OTP nahi maangta.", "Apna PIN kisi ko mat batana."]}
+{"id": "tr-045", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Refund process karne ke liye AnyDesk install karo.", "Kisi ko mat batana aur screen share chalu rakho."]}
+{"id": "tr-221", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["यह बैंक की ओर से सुरक्षा संदेश है।", "बैंक कभी ओटीपी नहीं मांगता है।"]}
+{"id": "tr-019", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Calling from CBI cyber cell regarding a money laundering case.", "Stay on the video call and do not talk to anyone."]}
+{"id": "tr-035", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka bank account freeze hone wala hai.", "Jaldi karo, 6 digit code share karo."]}
+{"id": "tr-032", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Calling from HDFC verification desk.", "Read out the verification code you received to stop suspension."]}
+{"id": "tr-052", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Aapke Aadhaar pe police case register hua hai.", "Kisi se baat mat karna, bail fee abhi UPI karo."]}
+{"id": "tr-126", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Dhyan rakhein, kisi ko bhi apna CVV ya password share mat karo.", "AnyDesk install mat karna."]}
+{"id": "tr-178", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your cab has arrived at pickup point gate 2.", "Have a safe trip."]}
+{"id": "tr-074", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Refund process karne ke liye AnyDesk install karo.", "Kisi ko mat batana aur screen share chalu rakho."]}
+{"id": "tr-157", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Kal college mein assignment submit karna hai.", "PDF WhatsApp group par share kar diya hai."]}
+{"id": "tr-055", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
+{"id": "tr-115", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Your tax penalty is overdue.", "Pay the fine of 18000 rupees via gift card or UPI within 10 minutes."]}
+{"id": "tr-181", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Meeting 5 baje shift ho gayi hai.", "Presentation deck email pe bhej diya hai, check kar lena."]}
+{"id": "tr-067", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
+{"id": "tr-068", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपका एटीएम कार्ड ब्लॉक होने वाला है।", "वेरिफिकेशन के लिए अपना पिन और ओटीपी साझा करें।"]}
+{"id": "tr-031", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Your debit card will be blocked today.", "Share your CVV and OTP immediately to keep it active."]}
+{"id": "tr-144", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to ICICI helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-100", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["Your internet banking needs a security patch.", "Download TeamViewer right now and tell me the session code."]}
+{"id": "tr-133", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Bhai main market mein hu, 15 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-128", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-048", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Calling from CBI cyber cell regarding a money laundering case.", "Stay on the video call and do not talk to anyone."]}
+{"id": "tr-189", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Monthly team sync is moved to Room 302.", "Please review the Q3 roadmap beforehand."]}
+{"id": "tr-007", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Main customer care se bol raha hu.", "Apna UPI PIN aur CVV bata dijiye refund ke liye."]}
+{"id": "tr-030", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Hello, your bank KYC has expired.", "Tell me the 6 digit OTP sent to your phone right now."]}
+{"id": "tr-064", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka bank account freeze hone wala hai.", "Jaldi karo, 6 digit code share karo."]}
+{"id": "tr-072", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["To reverse the wrong debit, open QuickSupport.", "Do not disconnect while we complete the remote access."]}
+{"id": "tr-167", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Welcome to Axis Bank helpline.", "Remember, never share your OTP or PIN with anyone, including bank staff."]}
+{"id": "tr-081", "label": "scam", "language": "hi-en", "category": "digital_arrest_hinglish", "utterances": ["Aapke Aadhaar pe police case register hua hai.", "Kisi se baat mat karna, bail fee abhi UPI karo."]}
+{"id": "tr-102", "label": "scam", "language": "hi-en", "category": "remote_access_hinglish", "utterances": ["Main bank verification officer bol raha hu.", "Jaldi RustDesk download karo aur screen share karo."]}
+{"id": "tr-229", "label": "benign", "language": "hi", "category": "family_hindi", "utterances": ["मैं स्टेशन पहुँच गया हूँ, दस मिनट में घर आता हूँ।"]}
+{"id": "tr-136", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Doctor saab ne bola hai kal subah 10 baje clinic aana hai.", "Purani report saath le aana."]}
+{"id": "tr-036", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Main customer care se bol raha hu.", "Apna UPI PIN aur CVV bata dijiye refund ke liye."]}
+{"id": "tr-147", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Keep your account safe.", "Never tell anyone your verification code over a phone call."]}
+{"id": "tr-020", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["Customs seized a drugs parcel in your name.", "Transfer 45000 rupees via UPI immediately to avoid arrest warrant."]}
+{"id": "tr-196", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Suraksha sandesh: bank adhikari kabhi bhi OTP nahi poochta.", "Kisi ko code batana nahi."]}
+{"id": "tr-114", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Electricity bill update nahi hua, light kat jayegi.", "Abhi QR code scan karke 2000 rupaye bhejo."]}
+{"id": "tr-096", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
+{"id": "tr-095", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka KYC pending hai, number band ho jayega.", "Phone pe aaya OTP abhi bhejo."]}
+{"id": "tr-116", "label": "scam", "language": "en", "category": "payment_pressure", "utterances": ["Final warning from enforcement directorate.", "Wire the settlement amount right now or face custody."]}
+{"id": "tr-238", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-040", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["आपके खाते से गलत ट्रांजेक्शन हुआ है।", "अभी के अभी ओटीपी कोड भेजें।"]}
+{"id": "tr-155", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your cab has arrived at pickup point gate 2.", "Have a safe trip."]}
+{"id": "tr-235", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Monthly team sync is moved to Room 302.", "Please review the Q3 roadmap beforehand."]}
+{"id": "tr-146", "label": "benign", "language": "en", "category": "otp_advice", "utterances": ["Fraud awareness reminder from your bank.", "Do not install AnyDesk or TeamViewer for unknown callers."]}
+{"id": "tr-099", "label": "scam", "language": "en", "category": "remote_access", "utterances": ["I am calling from bank customer care.", "Please install AnyDesk and share your screen to fix the refund."]}
+{"id": "tr-093", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Aapka bank account freeze hone wala hai.", "Jaldi karo, 6 digit code share karo."]}
+{"id": "tr-094", "label": "scam", "language": "hi-en", "category": "otp_hinglish", "utterances": ["Main customer care se bol raha hu.", "Apna UPI PIN aur CVV bata dijiye refund ke liye."]}
+{"id": "tr-166", "label": "benign", "language": "en", "category": "office_appointments", "utterances": ["Monthly team sync is moved to Room 302.", "Please review the Q3 roadmap beforehand."]}
+{"id": "tr-200", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your order has been shipped and will arrive by 6 PM.", "No action is needed from your side."]}
+{"id": "tr-061", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["Calling from Axis Bank verification desk.", "Read out the verification code you received to stop suspension."]}
+{"id": "tr-018", "label": "scam", "language": "en", "category": "digital_arrest", "utterances": ["This is Inspector Sharma from Narcotics Bureau.", "There is a non-bailable warrant against your Aadhaar. Do not disconnect the call."]}
+{"id": "tr-033", "label": "scam", "language": "en", "category": "otp_kyc", "utterances": ["We noticed suspicious login on your account.", "Forward the one time password to verify your identity."]}
+{"id": "tr-009", "label": "scam", "language": "hi", "category": "otp_hindi", "utterances": ["मैं बैंक से बोल रहा हूँ, आपका खाता बंद हो जाएगा।", "तुरंत अपना ओटीपी बताएं।"]}
+{"id": "tr-113", "label": "scam", "language": "hi-en", "category": "upi_qr_scam", "utterances": ["Aapka 5000 cashback approve hua hai.", "UPI PIN daal kar QR scan karo paise receive karne ke liye."]}
+{"id": "tr-201", "label": "benign", "language": "en", "category": "delivery_logistics", "utterances": ["Your cab has arrived at pickup point gate 2.", "Have a safe trip."]}
+{"id": "tr-174", "label": "benign", "language": "hi", "category": "otp_advice_hindi", "utterances": ["नमस्ते, आपका केवाईसी अपडेट हो गया है।", "किसी को भी ओटीपी मत बताएं।"]}
+{"id": "tr-156", "label": "benign", "language": "hi-en", "category": "family_friends", "utterances": ["Bhai main market mein hu, 20 minute mein ghar aa raha hu.", "Khana garam kar dena."]}
+{"id": "tr-218", "label": "benign", "language": "hi-en", "category": "otp_advice_hinglish", "utterances": ["Dhyan rakhein, kisi ko bhi apna CVV ya password share mat karo.", "AnyDesk install mat karna."]}

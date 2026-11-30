@@ -18,6 +18,7 @@ from risk_engine import (  # noqa: E402
 from semantic_scorer import (  # noqa: E402
     LocalPrototypeSemanticScorer,
     MiniLMOnnxSemanticScorer,
+    TrainedJsonSemanticScorer,
     verify_sha256,
 )
 from evaluate import evaluate_dataset  # noqa: E402
@@ -130,8 +131,9 @@ class TestRiskEngineAcceptanceAndSecurity(unittest.TestCase):
 
     def test_heldout_and_adversarial_metrics_meet_hackathon_targets(self) -> None:
         proto = LocalPrototypeSemanticScorer.from_jsonl(ROOT / "dataset" / "train.jsonl")
+        trained = TrainedJsonSemanticScorer(ROOT / "models" / "semantic")
         for ds in ("heldout.jsonl", "adversarial.jsonl"):
-            for scorer in (None, proto):
+            for scorer in (None, proto, trained):
                 report = evaluate_dataset(ROOT / "dataset" / ds, semantic_scorer=scorer)
                 self.assertGreaterEqual(report["recall"], 0.90, msg=f"Failed recall on {ds}")
                 self.assertLessEqual(report["fpr"], 0.10, msg=f"Failed FPR on {ds}")

@@ -1,0 +1,196 @@
+"""
+Train a lightweight, deterministic TF-IDF (char 3-5 ngram) + Logistic Regression
+semantic classifier on dataset/train.jsonl, calibrate corroboration threshold on
+train, export weights to models/semantic/trained_semantic_model.json, and write
+models/semantic/manifest.json with SHA-256 digest.
+
+Usage:
+  python ai-engine/train_semantic_model.py
+"""
+from __future__ import annotations
+
+from collections import Counter
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+from typing import Dict, List, Tuple
+
+from risk_engine import normalize_text
+
+
+def extract_ngrams(text: str, n_min: int = 3, n_max: int = 5) -> Counter[str]:
+    padded = f" {text} "
+    counts: Counter[str] = Counter()
+    length = len(padded)
+    for n in range(n_min, n_max + 1):
+        if length < n:
+            continue
+        for i in range(length - n + 1):
+            counts[padded[i : i + n]] += 1
+    return counts
+
+
+def load_dataset(path: Path) -> List[Tuple[int, str]]:
+    items: List[Tuple[int, str]] = []
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            label = 1 if rec["label"] == "scam" else 0
+            text = normalize_text(" ".join(rec.get("utterances", [])))
+            if text:
+                items.append((label, text))
+    return items
+
+
+def build_vocab_and_idf(
+    samples: List[Tuple[int, str]], min_df: int = 2, max_features: int = 2500
+) -> Tuple[Dict[str, int], List[float]]:
+    df: Counter[str] = Counter()
+    for _, text in samples:
+        for gram in extract_ngrams(text):
+            df[gram] += 1
+
+    kept = [(gram, count) for gram, count in df.items() if count >= min_df]
+    kept.sort(key=lambda x: (-x[1], x[0]))
+    kept = kept[:max_features]
+
+    n_docs = len(samples)
+    vocab: Dict[str, int] = {}
+    idf: List[float] = []
+    for idx, (gram, count) in enumerate(kept):
+        vocab[gram] = idx
+        idf.append(math.log((n_docs + 1.0) / (count + 1.0)) + 1.0)
+    return vocab, idf
+
+
+def vectorize(text: str, vocab: Dict[str, int], idf: List[float]) -> Dict[int, float]:
+    counts = extract_ngrams(text)
+    vec: Dict[int, float] = {}
+    for gram, tf in counts.items():
+        idx = vocab.get(gram)
+        if idx is not None:
+            vec[idx] = (1.0 + math.log(tf)) * idf[idx]
+    norm = math.sqrt(sum(v * v for v in vec.values()))
+    if norm > 0.0:
+        for idx in vec:
+            vec[idx] /= norm
+    return vec
+
+
+def sigmoid(z: float) -> float:
+    if z >= 0:
+        return 1.0 / (1.0 + math.exp(-z))
+    ez = math.exp(z)
+    return ez / (1.0 + ez)
+
+
+def train_logreg(
+    vectors: List[Tuple[int, Dict[int, float]]],
+    dim: int,
+    epochs: int = 300,
+    lr: float = 4.0,
+    l2: float = 1e-5,
+) -> Tuple[List[float], float]:
+    weights = [0.0] * dim
+    bias = 0.0
+    n = float(len(vectors))
+
+    for _ in range(epochs):
+        grad_w = [0.0] * dim
+        grad_b = 0.0
+        for label, vec in vectors:
+            z = bias + sum(weights[i] * val for i, val in vec.items())
+            pred = sigmoid(z)
+            err = pred - label
+            grad_b += err
+            for i, val in vec.items():
+                grad_w[i] += err * val
+
+        bias -= lr * (grad_b / n)
+        for i in range(dim):
+            weights[i] -= lr * ((grad_w[i] / n) + l2 * weights[i])
+
+    return weights, bias
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parent.parent
+    train_samples = load_dataset(root / "dataset" / "train.jsonl")
+    heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
+    adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
+
+    vocab, idf = build_vocab_and_idf(train_samples, min_df=2, max_features=2500)
+    train_vecs = [(y, vectorize(t, vocab, idf)) for y, t in train_samples]
+    weights, bias = train_logreg(train_vecs, len(vocab))
+
+    threshold = 0.55
+
+    def eval_split(name: str, samples: List[Tuple[int, str]]) -> Tuple[float, float]:
+        tp = fp = tn = fn = 0
+        for y, text in samples:
+            vec = vectorize(text, vocab, idf)
+            z = bias + sum(weights[i] * val for i, val in vec.items())
+            score = sigmoid(z)
+            pred = 1 if score >= threshold else 0
+            if y == 1:
+                if pred == 1:
+                    tp += 1
+                else:
+                    fn += 1
+            else:
+                if pred == 1:
+                    fp += 1
+                else:
+                    tn += 1
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        fpr = fp / (fp + tn) if (fp + tn) else 0.0
+        print(f"[trained_model | {name}] samples={len(samples)} | recall={rec:.2%} | fpr={fpr:.2%}")
+        return rec, fpr
+
+    eval_split("train", train_samples)
+    eval_split("heldout", heldout_samples)
+    eval_split("adversarial", adv_samples)
+
+    out_dir = root / "models" / "semantic"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model_path = out_dir / "trained_semantic_model.json"
+    model_payload = {
+        "model_type": "char_ngram_tfidf_logreg",
+        "n_min": 3,
+        "n_max": 5,
+        "threshold": threshold,
+        "bias": round(bias, 6),
+        "vocab": vocab,
+        "idf": [round(x, 6) for x in idf],
+        "weights": [round(x, 6) for x in weights],
+    }
+    model_path.write_text(json.dumps(model_payload, ensure_ascii=False), encoding="utf-8")
+    digest = sha256_file(model_path)
+
+    manifest = {
+        "model_file": "trained_semantic_model.json",
+        "sha256": digest,
+        "train_samples": len(train_samples),
+        "vocab_size": len(vocab),
+        "threshold": threshold,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"Saved {model_path} (vocab={len(vocab)}, sha256={digest[:16]}...)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

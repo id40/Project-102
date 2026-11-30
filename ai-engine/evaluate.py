@@ -7,7 +7,7 @@ import time
 from typing import Dict, List, Optional
 
 from risk_engine import DeterministicRiskEngine, RiskLevel, SemanticScorer, TranscriptEvent
-from semantic_scorer import LocalPrototypeSemanticScorer
+from semantic_scorer import LocalPrototypeSemanticScorer, TrainedJsonSemanticScorer
 
 
 def evaluate_dataset(
@@ -116,13 +116,16 @@ def main() -> int:
     adversarial_path = root / "dataset" / "adversarial.jsonl"
 
     proto_scorer = LocalPrototypeSemanticScorer.from_jsonl(train_path)
+    trained_scorer = TrainedJsonSemanticScorer(root / "models" / "semantic")
 
     runs = [
         ("rules_only", train_path, None),
         ("rules_only", heldout_path, None),
         ("rules+local_prototype", heldout_path, proto_scorer),
+        ("rules+trained_model", heldout_path, trained_scorer),
         ("rules_only", adversarial_path, None),
         ("rules+local_prototype", adversarial_path, proto_scorer),
+        ("rules+trained_model", adversarial_path, trained_scorer),
     ]
 
     reports: List[tuple[str, Dict[str, object]]] = []
