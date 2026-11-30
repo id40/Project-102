@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -36,6 +37,10 @@ android {
         jvmTarget = "17"
     }
 
+    buildFeatures {
+        compose = true
+    }
+
     // ⚠️ TEAM NOTE (Member 3): DO NOT add any tasks.withType<KotlinCompile> { exclude(...) } block here.
     // The ai/kavach/app/** sources (CallViewModel, SimulatedCallScreen, KavachSecurity, Theme)
     // are Member 3 deliverables and MUST be compiled. Excluding them silently drops
@@ -53,6 +58,11 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.google.material)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
