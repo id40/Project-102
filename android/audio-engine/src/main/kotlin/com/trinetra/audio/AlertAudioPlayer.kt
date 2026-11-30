@@ -8,6 +8,7 @@ import android.speech.tts.UtteranceProgressListener
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 /**
@@ -100,8 +101,12 @@ class AlertAudioPlayer(
                 if (id == utteranceId) done.complete(Unit)
             }
         })
-        engine.speak(message, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
-        done.await()
+        val speakStatus = engine.speak(message, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        if (speakStatus == TextToSpeech.SUCCESS) {
+            withTimeoutOrNull(8_000L) {
+                done.await()
+            }
+        }
     }
 
     fun shutdown() {

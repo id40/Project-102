@@ -110,6 +110,6 @@ class WhisperNativeBridge(
         const val SAMPLE_RATE_HZ = 16_000
         const val MIN_SAMPLES = 1_600
         const val MAX_SAMPLES = 16_000 * 15
-        const val DEFAULT_THREADS = 2
+        const val DEFAULT_THREADS = 4
     }
 }

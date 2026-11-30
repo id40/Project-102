@@ -32,8 +32,18 @@ class SilenceGate(
         return rms >= rmsThreshold || maxPeak >= peakThreshold
     }
 
+    fun computeRms(samples: ShortArray): Double {
+        if (samples.isEmpty()) return 0.0
+        var sumSquares = 0.0
+        for (sample in samples) {
+            val s = sample.toDouble()
+            sumSquares += s * s
+        }
+        return sqrt(sumSquares / samples.size)
+    }
+
     companion object {
-        const val DEFAULT_RMS_THRESHOLD = 280.0
-        const val DEFAULT_PEAK_THRESHOLD = 1400
+        const val DEFAULT_RMS_THRESHOLD = 60.0
+        const val DEFAULT_PEAK_THRESHOLD = 350
     }
 }

@@ -14,6 +14,7 @@ add_library(trinetra_whisper SHARED
 
 if(EXISTS "${WHISPER_CPP_DIR}/include/whisper.h" OR EXISTS "${WHISPER_CPP_DIR}/whisper.h")
     message(STATUS "TRINETRA: Building with whisper.cpp from ${WHISPER_CPP_DIR}")
+    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
     set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
     set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
     add_subdirectory("${WHISPER_CPP_DIR}" whisper_build)

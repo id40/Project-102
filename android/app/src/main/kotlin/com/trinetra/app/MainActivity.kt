@@ -22,8 +22,11 @@ import com.trinetra.audio.AlertAudioPlayer
 import com.trinetra.audio.AudioStatus
 import com.trinetra.audio.OfflineAudioEngine
 import com.trinetra.audio.WhisperNativeBridge
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
@@ -105,10 +108,18 @@ class MainActivity : AppCompatActivity() {
     private fun loadVerifiedWhisperModelIfPresent() {
         val modelFile = File(filesDir, "models/whisper/ggml-tiny-q5_1.bin")
         val pinnedSha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
-        if (!modelFile.exists()) return
+        if (!modelFile.exists()) {
+            audioStatusText.text = "Status: Model missing at ${modelFile.absolutePath}"
+            return
+        }
+        audioStatusText.text = "Status: Verifying & loading Whisper Tiny model..."
         lifecycleScope.launch {
-            val res = whisperBridge.loadModel(modelFile, pinnedSha256)
-            res.onFailure { err ->
+            val res = withContext(Dispatchers.IO) {
+                whisperBridge.loadModel(modelFile, pinnedSha256)
+            }
+            res.onSuccess {
+                audioStatusText.text = "Status: Ready (Whisper Tiny verified offline)"
+            }.onFailure { err ->
                 audioStatusText.text = "Model verification failed: ${err.message}"
             }
         }
@@ -168,10 +179,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun observeAudioStatus() {
         lifecycleScope.launch {
-            audioEngine.status.collectLatest { st ->
+            combine(audioEngine.status, audioEngine.micLevelPercent) { st, level ->
+                st to level
+            }.collectLatest { (st, level) ->
                 audioStatusText.text = when (st) {
-                    is AudioStatus.Idle -> getString(R.string.status_idle)
-                    is AudioStatus.Recording -> "Status: Recording live (${st.sessionId})"
+                    is AudioStatus.Idle -> {
+                        if (whisperBridge.isLoaded()) "Status: Ready (Whisper Tiny verified offline)"
+                        else getString(R.string.status_idle)
+                    }
+                    is AudioStatus.Recording -> "Status: Recording live (${st.sessionId}) | Mic: $level%"
                     is AudioStatus.PausedForAlert -> "Status: Coverage paused (${st.reason})"
                     is AudioStatus.CoverageGap -> "Status: COVERAGE GAP — dropped ${st.droppedSamples} samples"
                     is AudioStatus.Error -> "Status: Error [${st.code}] ${st.message}"

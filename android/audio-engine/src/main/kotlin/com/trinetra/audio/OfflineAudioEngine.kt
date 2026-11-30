@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.SystemClock
+import android.util.Log
 import androidx.core.content.ContextCompat
 import ai.kavach.contracts.AudioEngine
 import ai.kavach.contracts.TranscriptEvent
@@ -56,6 +57,9 @@ class OfflineAudioEngine(
 
     private val _status = MutableStateFlow<AudioStatus>(AudioStatus.Idle)
     val status: StateFlow<AudioStatus> = _status.asStateFlow()
+
+    private val _micLevelPercent = MutableStateFlow(0)
+    val micLevelPercent: StateFlow<Int> = _micLevelPercent.asStateFlow()
 
     private val isRunning = AtomicBoolean(false)
     private val alertPlaybackActive = AtomicBoolean(false)
@@ -152,8 +156,14 @@ class OfflineAudioEngine(
                 }
                 delay(150L)
             }
-            // Allow worker to drain remaining buffered audio
-            delay(500L)
+            // Wait for inference worker to drain all buffered chunks from the prerecorded file
+            var waitLoops = 0
+            while (isRunning.get() && ringBuffer.availableSamples() >= CHUNK_SAMPLES && waitLoops < 120) {
+                delay(250L)
+                waitLoops++
+            }
+            // Allow final chunk inference to finish before stopping
+            delay(4000L)
         } finally {
             stop()
         }
@@ -184,7 +194,7 @@ class OfflineAudioEngine(
 
         val recorder = try {
             AudioRecord(
-                MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                MediaRecorder.AudioSource.MIC,
                 SAMPLE_RATE_HZ,
                 AudioFormat.CHANNEL_IN_MONO,
                 AudioFormat.ENCODING_PCM_16BIT,
@@ -213,6 +223,8 @@ class OfflineAudioEngine(
                     break
                 }
                 if (read > 0 && !alertPlaybackActive.get()) {
+                    val rms = silenceGate.computeRms(readBuffer.copyOf(read))
+                    _micLevelPercent.value = ((rms / 3000.0) * 100.0).toInt().coerceIn(0, 100)
                     val dropped = ringBuffer.write(readBuffer, read)
                     if (dropped > 0) {
                         _status.value = AudioStatus.CoverageGap(
@@ -252,28 +264,36 @@ class OfflineAudioEngine(
                 }
 
                 if (!silenceGate.hasSpeechEnergy(chunk)) {
+                    Log.d("OfflineAudioEngine", "Chunk skipped by SilenceGate (rms=${silenceGate.computeRms(chunk)})")
                     continue
                 }
 
                 if (!whisperBridge.isLoaded()) {
+                    Log.w("OfflineAudioEngine", "Skipping chunk: Whisper model not loaded")
                     continue
                 }
 
                 val result = whisperBridge.transcribeChunk(chunk, SAMPLE_RATE_HZ)
                 result.onSuccess { nativeTranscript ->
-                    if (nativeTranscript.text.isNotBlank()) {
+                    val cleaned = nativeTranscript.text
+                        .replace("[BLANK_AUDIO]", "")
+                        .replace("(silence)", "")
+                        .trim()
+                    Log.d("OfflineAudioEngine", "Whisper [${nativeTranscript.language}]: '$cleaned'")
+                    if (cleaned.isNotBlank()) {
                         val seq = sequenceCounter.incrementAndGet()
                         _transcripts.emit(
                             TranscriptEvent(
                                 sessionId = sessionId,
                                 sequenceId = seq,
-                                text = nativeTranscript.text,
+                                text = cleaned,
                                 language = nativeTranscript.language,
                                 elapsedRealtimeMs = SystemClock.elapsedRealtime()
                             )
                         )
                     }
                 }.onFailure { err ->
+                    Log.e("OfflineAudioEngine", "Inference failed", err)
                     _status.value = AudioStatus.Error("INFERENCE_ERROR", err.message ?: "Unknown inference error")
                 }
             }
