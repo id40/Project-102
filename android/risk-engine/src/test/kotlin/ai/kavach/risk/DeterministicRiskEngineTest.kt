@@ -139,4 +139,18 @@ class DeterministicRiskEngineTest {
         assertFalse(benignRes.semanticCorroboration)
         assertEquals(RiskLevel.LOW, benignRes.level)
     }
+
+    @Test
+    fun `trained json semantic scorer loads verified manifest when present`() = runTest {
+        val modelDir = java.io.File("../models/semantic")
+        if (java.io.File(modelDir, "manifest.json").isFile) {
+            val scorer = TrainedJsonSemanticScorer(modelDir)
+            val engine = DeterministicRiskEngine(semanticScorer = scorer)
+            val scamRes = engine.assess(event("Tell me your 6 digit OTP right now to avoid account block", seq = 1))
+            assertTrue(scamRes.semanticCorroboration)
+
+            val benignRes = engine.assess(event("Your parcel has arrived at security", seq = 1, sessionId = "sess-3"))
+            assertFalse(benignRes.semanticCorroboration)
+        }
+    }
 }

@@ -107,6 +107,73 @@ def verify_sha256(file_path: Path, expected_sha256: str) -> bool:
     return h.hexdigest().lower() == expected_sha256.lower()
 
 
+class TrainedJsonSemanticScorer:
+    """
+    Loads the trained TF-IDF + Logistic Regression semantic model from
+    models/semantic/trained_semantic_model.json after verifying manifest SHA-256.
+    """
+
+    def __init__(self, model_dir: Path) -> None:
+        self._model_dir = model_dir
+        self._available = False
+        self._vocab: Dict[str, int] = {}
+        self._idf: List[float] = []
+        self._weights: List[float] = []
+        self._bias: float = 0.0
+        self._threshold: float = 0.65
+        self._n_min: int = 3
+        self._n_max: int = 5
+        self._load()
+
+    def _load(self) -> None:
+        manifest_path = self._model_dir / "manifest.json"
+        if not manifest_path.exists():
+            return
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        model_file = manifest.get("model_file")
+        expected_hash = manifest.get("sha256", "")
+        if not model_file:
+            return
+        model_path = self._model_dir / model_file
+        if not model_path.exists() or not verify_sha256(model_path, expected_hash):
+            raise ValueError("Trained semantic model missing or SHA-256 mismatch")
+
+        data = json.loads(model_path.read_text(encoding="utf-8"))
+        self._vocab = {k: int(v) for k, v in data["vocab"].items()}
+        self._idf = [float(x) for x in data["idf"]]
+        self._weights = [float(x) for x in data["weights"]]
+        self._bias = float(data["bias"])
+        self._threshold = float(data["threshold"])
+        self._n_min = int(data.get("n_min", 3))
+        self._n_max = int(data.get("n_max", 5))
+        self._available = True
+
+    def evaluate(self, normalized_context: str) -> Tuple[bool, str]:
+        if not self._available or not normalized_context:
+            return False, "UNAVAILABLE"
+        padded = f" {normalized_context} "
+        counts: Counter[str] = Counter()
+        length = len(padded)
+        for n in range(self._n_min, self._n_max + 1):
+            if length < n:
+                continue
+            for i in range(length - n + 1):
+                counts[padded[i : i + n]] += 1
+
+        vec: Dict[int, float] = {}
+        for gram, tf in counts.items():
+            idx = self._vocab.get(gram)
+            if idx is not None:
+                vec[idx] = (1.0 + math.log(tf)) * self._idf[idx]
+        norm = math.sqrt(sum(v * v for v in vec.values()))
+        if norm > 0.0:
+            z = self._bias + sum(self._weights[idx] * (val / norm) for idx, val in vec.items())
+        else:
+            z = self._bias
+        score = 1.0 / (1.0 + math.exp(-z)) if z >= 0 else math.exp(z) / (1.0 + math.exp(z))
+        return score >= self._threshold, "OK"
+
+
 class MiniLMOnnxSemanticScorer:
     """
     Optional ONNX Runtime scorer for multilingual MiniLM / E5-small.
