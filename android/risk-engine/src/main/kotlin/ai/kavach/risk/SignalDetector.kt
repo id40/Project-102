@@ -1,4 +1,4 @@
-package ai.kavach.risk
+﻿package ai.kavach.risk
 
 import ai.kavach.contracts.ScamSignal
 
@@ -6,6 +6,9 @@ import ai.kavach.contracts.ScamSignal
  * Deterministic multilingual (English, Hindi, Hinglish) signal detector.
  * Evaluates clauses independently and filters protective/advisory statements
  * (e.g. "never share your OTP") so benign warnings do not trigger false positives.
+ *
+ * Enhanced with real-world Indian cybercrime trends (Digital Arrest, FedEx/DHL parcel,
+ * Electricity disconnection, and malicious APK installation).
  */
 object SignalDetector {
 
@@ -36,40 +39,42 @@ object SignalDetector {
 
     private val REMOTE_ACCESS_PATTERNS = listOf(
         Regex("\\b(?:anydesk|teamviewer|quicksupport|quick\\s+support|rustdesk|ultraviewer|airdroid|screen\\s*share|share\\s+your\\s+screen|remote\\s+access|remote\\s+desktop)\\b"),
-        Regex("\\b(?:install|download|open)\\b.{0,30}\\b(?:support\\s+app|remote\\s+app|apk)\\b"),
-        Regex("(?:एनीडेस्क|टीमव्यूअर|स्क्रीन\\s*शेयर|रिमोट\\s*एक्सेस)")
+        Regex("\\b(?:install|download|open|send|click)\\b.{0,40}\\b(?:support\\s+app|remote\\s+app|apk|file\\s+ending\\s+in\\s+apk|link|application)\\b"),
+        Regex("\\b(?:accessibility\\s+permission|accessibility\\s+access|device\\s+permission|allow\\s+permission|allow\\s+access)\\b"),
+        Regex("(?:एनीडेस्क|टीमव्यूअर|स्क्रीन\\s*शेयर|रिमोट\\s*एक्सेस|एपीके|एप्लिकेशन\\s*डाउनलोड)")
     )
 
     private val MONEY_PATTERNS = listOf(
-        Regex("\\b(?:send|transfer|pay|deposit|wire)\\b.{0,35}\\b(?:money|amount|rupees|rs|inr|rs\\.?\\s*\\d+|funds|fine|penalty|bail|fee|processing\\s+fee)\\b"),
+        Regex("\\b(?:send|transfer|pay|deposit|wire)\\b.{0,40}\\b(?:money|amount|rupees|rs|inr|rs\\.?\\s*\\d+|funds|fine|penalty|bail|fee|processing\\s+fee|safe\\s+account|security\\s+deposit)\\b"),
         Regex("\\b(?:upi|qr\\s+code|scan\\s+the\\s+qr|scan\\s+qr|gift\\s+card|google\\s+play\\s+card|apple\\s+card|crypto|bitcoin|usdt)\\b.{0,35}\\b(?:pay|send|scan|transfer|karo|kijiye|bhejo|karna)\\b"),
-        Regex("\\b(?:paise|rupaye|payment|upi|qr)\\b.{0,30}\\b(?:bhejo|transfer\\s+karo|pay\\s+karo|scan\\s+karo|daalo|dalna)\\b"),
-        Regex("(?:पैसे|रुपये|पेमेंट|यूपीआई|क्यूआर).{0,30}(?:भेजो|भेजें|ट्रांसफर|स्कैन|करो|करें)")
+        Regex("\\b(?:paise|rupaye|payment|upi|qr|safe\\s+account)\\b.{0,35}\\b(?:bhejo|transfer\\s+karo|pay\\s+karo|scan\\s+karo|daalo|dalna|dalwao)\\b"),
+        Regex("(?:पैसे|रुपये|पेमेंट|यूपीआई|क्यूआर|अकाउंट\\s+में\\s+ट्रांसफर).{0,30}(?:भेजो|भेजें|ट्रांसफर|स्कैन|करो|करें)")
     )
 
     private val THREAT_PATTERNS = listOf(
-        Regex("\\b(?:digital\\s+arrest|arrest\\s+warrant|non[-\\s]?bailable\\s+warrant|police\\s+case|fir\\s+registered|fir\\s+file|money\\s+laundering|narcotics|drugs\\s+parcel)\\b"),
-        Regex("\\b(?:account|sim|number|card|kyc|aadhaar|pan)\\b.{0,30}\\b(?:blocked|suspended|frozen|deactivated|closed|disconnected|band\\s+ho\\s+jayega|block\\s+ho\\s+jayega|freeze\\s+ho\\s+jayega)\\b"),
-        Regex("\\b(?:legal\\s+action|court\\s+notice|jail|custody|giraftari|kanooni\\s+karwai|warrant\\s+jaari)\\b"),
-        Regex("(?:डिजिटल\\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\\s+हो\\s+जाएगा|बंद\\s+हो\\s+जाएगा|कानूनी\\s+कार्रवाई)")
+        Regex("\\b(?:digital\\s+arrest|arrest\\s+warrant|non[-\\s]?bailable\\s+warrant|police\\s+case|fir\\s+registered|fir\\s+file|money\\s+laundering|narcotics|drugs\\s+parcel|mdma|contraband|illegal\\s+sim)\\b"),
+        Regex("\\b(?:fedex|dhl|customs|parcel|courier)\\b.{0,35}\\b(?:intercepted|seized|illegal|taiwan|thailand|drugs|passport|narcotics)\\b"),
+        Regex("\\b(?:account|sim|number|card|kyc|aadhaar|pan|electricity|power\\s+supply|bijli)\\b.{0,35}\\b(?:blocked|suspended|frozen|deactivated|closed|disconnected|cutoff|tonight|band\\s+ho\\s+jayega|block\\s+ho\\s+jayega|freeze\\s+ho\\s+jayega|kaat\\s+di\\s+jayegi)\\b"),
+        Regex("\\b(?:legal\\s+action|court\\s+notice|jail|custody|giraftari|kanooni\\s+karwai|warrant\\s+jaari|supreme\\s+court|high\\s+court)\\b"),
+        Regex("(?:डिजिटल\\s+अरेस्ट|गिरफ्तारी|वारंट|ब्लॉक\\s+हो\\s+जाएगा|बंद\\s+हो\\s+जाएगा|कानूनी\\s+कार्रवाई|बिजली\\s+कट|पार्सल\\s+जब्त)")
     )
 
     private val IMPERSONATION_PATTERNS = listOf(
-        Regex("\\b(?:calling\\s+from|speaking\\s+from|officer\\s+from|inspector\\s+from|se\\s+bol\\s+raha\\s+hu|se\\s+bol\\s+rahi\\s+hu|ki\\s+taraf\\s+se)\\b.{0,40}\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|bank\\s+manager|customer\\s+care)\\b"),
-        Regex("\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|bank)\\b.{0,35}\\b(?:se\\s+bol\\s+raha|se\\s+bol\\s+rahi|ki\\s+taraf\\s+se|calling|speaking|officer)\\b"),
-        Regex("\\b(?:i\\s+am|this\\s+is)\\b.{0,25}\\b(?:inspector|officer|sub\\s+inspector|cbi|ed|trai|customs|bank\\s+official|verification\\s+officer)\\b"),
-        Regex("(?:सीबीआई|पुलिस|साइबर\\s+सेल|ट्राई|आरबीआई|कस्टम्स|बैंक)\\s*(?:से)?\\s*.{0,25}(?:बोल\\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)")
+        Regex("\\b(?:calling\\s+from|speaking\\s+from|officer\\s+from|inspector\\s+from|se\\s+bol\\s+raha\\s+hu|se\\s+bol\\s+rahi\\s+hu|ki\\s+taraf\\s+se)\\b.{0,45}\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|mumbai\\s+police|delhi\\s+police|customs|rbi|reserve\\s+bank|income\\s+tax|sbi|hdfc|icici|axis\\s+bank|electricity\\s+department|power\\s+board|fedex|dhl|customer\\s+care)\\b"),
+        Regex("\\b(?:cbi|ed|enforcement\\s+directorate|ncb|trai|cyber\\s+cell|cyber\\s+crime|police|customs|rbi|reserve\\s+bank|income\\s+tax|electricity\\s+department|power\\s+corporation|bank)\\b.{0,40}\\b(?:se\\s+bol\\s+raha|se\\s+bol\\s+rahi|ki\\s+taraf\\s+se|calling|speaking|officer|headquarters)\\b"),
+        Regex("\\b(?:i\\s+am|this\\s+is)\\b.{0,30}\\b(?:inspector|officer|sub\\s+inspector|cbi|ed|trai|customs|bank\\s+official|verification\\s+officer|cyber\\s+cell\\s+incharge)\\b"),
+        Regex("(?:सीबीआई|पुलिस|साइबर\\s+सेल|ट्राई|आरबीआई|कस्टम्स|बिजली\\s+विभाग|बैंक)\\s*(?:से)?\\s*.{0,25}(?:बोल\\s+(?:रहा|रहे)|अधिकारी|इंस्पेक्टर)")
     )
 
     private val URGENCY_PATTERNS = listOf(
-        Regex("\\b(?:right\\s+now|immediately|urgent(?:ly)?|within\\s+\\d+\\s+(?:minutes?|mins?|seconds?|hours?)|last\\s+chance|final\\s+warning|before\\s+it\\s+expires|abhi\\s+turant|turant\\s+karo|jaldi\\s+karo|fauran)\\b"),
-        Regex("(?:तुरंत|अभी\\s+के\\s+अभी|जल्दी\\s+करो|आखिरी\\s+चेतावनी)")
+        Regex("\\b(?:right\\s+now|immediately|urgent(?:ly)?|within\\s+\\d+\\s+(?:minutes?|mins?|seconds?|hours?)|tonight|last\\s+chance|final\\s+warning|before\\s+it\\s+expires|abhi\\s+turant|turant\\s+karo|jaldi\\s+karo|fauran|aaj\\s+raat)\\b"),
+        Regex("(?:तुरंत|अभी\\s+के\\s+अभी|जल्दी\\s+करो|आखिरी\\s+चेतावनी|आज\\s+रात)")
     )
 
     private val SECRECY_PATTERNS = listOf(
-        Regex("\\b(?:don't\\s+tell\\s+anyone|do\\s+not\\s+tell\\s+anyone|keep\\s+this\\s+(?:secret|confidential)|don't\\s+disconnect|do\\s+not\\s+cut\\s+the\\s+call|stay\\s+on\\s+(?:the\\s+)?(?:video\\s+)?call|don't\\s+talk\\s+to\\s+(?:anyone|family|police))\\b"),
-        Regex("\\b(?:kisi\\s+ko\\s+mat\\s+batana|kisi\\s+se\\s+baat\\s+mat\\s+karna|call\\s+(?:mat|nahi)\\s+kaatna|video\\s+call\\s+pe\\s+(?:raho|bane\\s+raho)|confidential\\s+hai)\\b"),
-        Regex("(?:किसी\\s+को\\s+मत\\s+बता(?:ना|एं)|कॉल\\s+मत\\s+काट(?:ना|ें)|वीडियो\\s+कॉल\\s+पर\\s+रहें)")
+        Regex("\\b(?:don't\\s+tell\\s+anyone|do\\s+not\\s+tell\\s+anyone|keep\\s+this\\s+(?:secret|confidential)|don't\\s+disconnect|do\\s+not\\s+cut\\s+the\\s+call|stay\\s+on\\s+(?:the\\s+)?(?:video\\s+)?call|skype\\s+call|zoom\\s+call|don't\\s+talk\\s+to\\s+(?:anyone|family|police))\\b"),
+        Regex("\\b(?:kisi\\s+ko\\s+mat\\s+batana|kisi\\s+se\\s+baat\\s+mat\\s+karna|call\\s+(?:mat|nahi)\\s+kaatna|video\\s+call\\s+pe\\s+(?:raho|bane\\s+raho)|camera\\s+on\\s+rakho|confidential\\s+hai)\\b"),
+        Regex("(?:किसी\\s+को\\s+मत\\s+बता(?:ना|एं)|कॉल\\s+मत\\s+काट(?:ना|ें)|वीडियो\\s+कॉल\\s+पर\\s+रहें|कैमरा\\s+चालू\\s+रखें)")
     )
 
     fun detect(normalizedText: String): Set<ScamSignal> {
