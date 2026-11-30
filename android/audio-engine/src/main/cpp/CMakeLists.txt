@@ -3,7 +3,7 @@ project(trinetra_whisper LANGUAGES C CXX)
 
 # Optional path to cloned ggml-org/whisper.cpp repository.
 # Place whisper.cpp at <repo>/third_party/whisper.cpp or pass -DWHISPER_CPP_DIR=...
-set(DEFAULT_WHISPER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/whisper.cpp")
+set(DEFAULT_WHISPER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../third_party/whisper.cpp")
 if(NOT DEFINED WHISPER_CPP_DIR)
     set(WHISPER_CPP_DIR "${DEFAULT_WHISPER_DIR}")
 endif()

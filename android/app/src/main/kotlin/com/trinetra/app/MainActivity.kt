@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadVerifiedWhisperModelIfPresent() {
         val modelFile = File(filesDir, "models/whisper/ggml-tiny-q5_1.bin")
-        val pinnedSha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+        val pinnedSha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
         if (!modelFile.exists()) return
         lifecycleScope.launch {
             val res = whisperBridge.loadModel(modelFile, pinnedSha256)
