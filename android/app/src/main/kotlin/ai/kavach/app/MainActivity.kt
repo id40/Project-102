@@ -16,6 +16,9 @@ import ai.kavach.app.ui.SimulatedCallScreen
 import ai.kavach.contracts.MockAudioEngine
 import ai.kavach.contracts.MockCallController
 import ai.kavach.risk.DeterministicRiskEngine
+import ai.kavach.risk.NoOpSemanticScorer
+import ai.kavach.risk.SemanticScorer
+import ai.kavach.risk.TrainedJsonSemanticScorer
 import ai.kavach.safety.SafetyController
 
 class MainActivity : ComponentActivity() {
@@ -47,7 +50,11 @@ class MainActivity : ComponentActivity() {
                 if (modelClass.isAssignableFrom(CallViewModel::class.java)) {
                     val monotonicClock = { SystemClock.elapsedRealtime() }
                     val audioEngine = MockAudioEngine(clockMs = monotonicClock)
-                    val riskEngine = DeterministicRiskEngine(clockMs = monotonicClock)
+                    val semanticScorer = loadSemanticScorer(appContext)
+                    val riskEngine = DeterministicRiskEngine(
+                        semanticScorer = semanticScorer,
+                        clockMs = monotonicClock
+                    )
                     val callController = MockCallController()
                     val safetyController = SafetyController(
                         callController = callController,
@@ -67,5 +74,15 @@ class MainActivity : ComponentActivity() {
             }
         }
         return ViewModelProvider(this, factory)[CallViewModel::class.java]
+    }
+
+    private fun loadSemanticScorer(context: Context): SemanticScorer {
+        return try {
+            val manifest = context.assets.open("semantic/manifest.json").bufferedReader().use { it.readText() }
+            val model = context.assets.open("semantic/trained_semantic_model.json").bufferedReader().use { it.readText() }
+            TrainedJsonSemanticScorer.fromJsonStrings(manifest, model)
+        } catch (_: Throwable) {
+            NoOpSemanticScorer
+        }
     }
 }

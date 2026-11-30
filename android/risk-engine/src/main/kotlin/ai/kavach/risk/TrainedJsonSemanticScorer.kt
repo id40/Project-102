@@ -11,7 +11,11 @@ import kotlin.math.sqrt
  * Verifies the SHA-256 digest in manifest.json before loading; degrades safely
  * to Unavailable/Failed if missing or tampered.
  */
-class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
+class TrainedJsonSemanticScorer private constructor() : SemanticScorer {
+
+    constructor(modelDir: File) : this() {
+        loadFromDir(modelDir)
+    }
 
     private var available = false
     private var vocab: Map<String, Int> = emptyMap()
@@ -22,11 +26,7 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
     private var nMin: Int = 3
     private var nMax: Int = 5
 
-    init {
-        load(modelDir)
-    }
-
-    private fun load(modelDir: File) {
+    private fun loadFromDir(modelDir: File) {
         val manifestFile = File(modelDir, "manifest.json")
         if (!manifestFile.isFile) return
 
@@ -38,8 +38,10 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
         if (!ModelManifestVerifier.verify(modelFile, expectedSha)) {
             throw IllegalStateException("Trained semantic model missing or SHA-256 mismatch")
         }
+        loadModelJson(modelFile.readText(Charsets.UTF_8))
+    }
 
-        val json = modelFile.readText(Charsets.UTF_8)
+    private fun loadModelJson(json: String) {
         nMin = extractNumberField(json, "n_min")?.toInt() ?: 3
         nMax = extractNumberField(json, "n_max")?.toInt() ?: 5
         threshold = extractNumberField(json, "threshold") ?: 0.55
@@ -48,6 +50,22 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
         idf = extractDoubleArrayField(json, "idf")
         weights = extractDoubleArrayField(json, "weights")
         available = vocab.isNotEmpty() && idf.size == vocab.size && weights.size == vocab.size
+    }
+
+    companion object {
+        fun fromJsonStrings(manifestJson: String, modelJson: String): TrainedJsonSemanticScorer {
+            val scorer = TrainedJsonSemanticScorer()
+            val expectedSha = scorer.extractStringField(manifestJson, "sha256")
+                ?: throw IllegalStateException("Missing sha256 in manifest.json")
+            val actualSha = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(modelJson.toByteArray(Charsets.UTF_8))
+                .joinToString("") { "%02x".format(it) }
+            if (!actualSha.equals(expectedSha.trim(), ignoreCase = true)) {
+                throw IllegalStateException("Trained semantic model SHA-256 mismatch")
+            }
+            scorer.loadModelJson(modelJson)
+            return scorer
+        }
     }
 
     override suspend fun evaluate(normalizedContext: String): SemanticScorer.Result {
