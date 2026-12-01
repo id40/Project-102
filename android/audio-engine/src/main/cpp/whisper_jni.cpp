@@ -131,7 +131,7 @@ Java_com_trinetra_audio_WhisperNativeBridge_nativeTranscribePcm16(
     whisper_full_params wparams = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
     wparams.n_threads = holder->threads;
     wparams.translate = false;
-    wparams.language = "en"; // Fast single-pass English/Hinglish decoding (<5s target)
+    wparams.language = "auto"; // Multilingual English/Hindi/Hinglish decoding
     wparams.audio_ctx = 384;  // Bounded context (~7.5s) instead of full 30s (1500) for 4x-6x speedup
     wparams.greedy.best_of = 1;
     wparams.no_context = true;

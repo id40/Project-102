@@ -73,6 +73,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
     private var currentSessionId: String? = null
     private var timerJob: Job? = null
     private var scenarioJob: Job? = null
+    private var whisperLoadJob: Job? = null
     private var redditSampleIndex = 0
     private var pendingScenarioIndex: Int? = null
     private var pendingLiveCall = false
@@ -396,7 +397,9 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
     }
 
     override fun onToggleMute() {
-        uiState.update { it.copy(isMuted = !it.isMuted) }
+        val nextMuted = !uiState.value.isMuted
+        audioEngine.setMuted(nextMuted)
+        uiState.update { it.copy(isMuted = nextMuted) }
     }
 
     override fun onEndCallSafely() {
@@ -518,7 +521,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
         uiState.update {
             it.copy(audioStatusLabel = "Preparing & verifying Whisper Tiny model...")
         }
-        lifecycleScope.launch {
+        whisperLoadJob = lifecycleScope.launch {
             val res = withContext(Dispatchers.IO) {
                 if (!modelFile.exists()) {
                     try {
@@ -575,23 +578,24 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
         startForegroundService(Intent(this, CallSessionForegroundService::class.java))
         startCallTimer()
 
-        if (whisperBridge.isLoaded()) {
-            usingSpeechFallback = false
-            lifecycleScope.launch {
+        lifecycleScope.launch {
+            whisperLoadJob?.join()
+            if (currentSessionId != sessionId || !callController.isActive(sessionId)) return@launch
+
+            if (whisperBridge.isLoaded()) {
+                usingSpeechFallback = false
                 scannerAgent.reset(sessionId)
                 audioEngine.start(sessionId)
-            }
-        } else {
-            usingSpeechFallback = true
-            speechSeqCounter = 0L
-            uiState.update {
-                it.copy(
-                    usingSpeechFallback = true,
-                    audioStatusLabel = "Live Mic active (Android SpeechRecognizer)",
-                    statusPillLabel = "LIVE MIC"
-                )
-            }
-            lifecycleScope.launch {
+            } else {
+                usingSpeechFallback = true
+                speechSeqCounter = 0L
+                uiState.update {
+                    it.copy(
+                        usingSpeechFallback = true,
+                        audioStatusLabel = "Live Mic active (Android SpeechRecognizer)",
+                        statusPillLabel = "LIVE MIC"
+                    )
+                }
                 scannerAgent.reset(sessionId)
                 startSpeechRecognizerLoop(sessionId)
             }
@@ -730,6 +734,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
     private fun prepareSessionUi(sessionId: String, isLiveMic: Boolean) {
         currentSessionId = sessionId
         highRiskHudShownForSession = false
+        audioEngine.setMuted(false)
         uiState.update {
             it.copy(
                 route = TrinetraRoute.ACTIVE_CALL,

@@ -63,6 +63,7 @@ class OfflineAudioEngine(
 
     private val isRunning = AtomicBoolean(false)
     private val alertPlaybackActive = AtomicBoolean(false)
+    private val micMuted = AtomicBoolean(false)
     private val sequenceCounter = AtomicLong(0L)
 
     private var activeSessionId: String? = null
@@ -84,7 +85,15 @@ class OfflineAudioEngine(
         }
     }
 
+    fun setMuted(muted: Boolean) {
+        micMuted.set(muted)
+        if (muted) {
+            _micLevelPercent.value = 0
+        }
+    }
+
     override suspend fun start(sessionId: String) {
+        stop()
         if (isRunning.getAndSet(true)) return
 
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
@@ -222,7 +231,7 @@ class OfflineAudioEngine(
                     _status.value = AudioStatus.Error("AUDIO_READ_ERROR", "AudioRecord read error: $read")
                     break
                 }
-                if (read > 0 && !alertPlaybackActive.get()) {
+                if (read > 0 && !alertPlaybackActive.get() && !micMuted.get()) {
                     val rms = silenceGate.computeRms(readBuffer.copyOf(read))
                     _micLevelPercent.value = ((rms / 600.0) * 100.0).toInt().coerceIn(0, 100)
                     val dropped = ringBuffer.write(readBuffer, read)
@@ -278,8 +287,8 @@ class OfflineAudioEngine(
                 val result = whisperBridge.transcribeChunk(chunk, SAMPLE_RATE_HZ)
                 result.onSuccess { nativeTranscript ->
                     val cleaned = nativeTranscript.text
-                        .replace("[BLANK_AUDIO]", "")
-                        .replace("(silence)", "")
+                        .replace(NON_SPEECH_TAG_REGEX, " ")
+                        .replace(WHITESPACE_REGEX, " ")
                         .trim()
                     Log.d("OfflineAudioEngine", "Whisper [${nativeTranscript.language}]: '$cleaned'")
                     if (cleaned.isNotBlank()) {
@@ -308,5 +317,7 @@ class OfflineAudioEngine(
         const val SAMPLE_RATE_HZ = 16_000
         const val CHUNK_SAMPLES = (SAMPLE_RATE_HZ * 5) / 2 // 2.5-second inference chunks (2-4s spec) for faster detection
         const val READ_FRAME_SAMPLES = 1_600 // 100 ms read frames
+        private val NON_SPEECH_TAG_REGEX = Regex("\\[[^\\]]*]|\\([^)]*\\)")
+        private val WHITESPACE_REGEX = Regex("\\s+")
     }
 }
