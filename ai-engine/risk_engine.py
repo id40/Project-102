@@ -104,6 +104,7 @@ _ADVISORY_GUARD_RE = re.compile(
     r"never\s+share|do\s+not\s+share|don't\s+share|dont\s+share|"
     r"never\s+tell|do\s+not\s+tell|don't\s+tell|"
     r"never\s+give|do\s+not\s+give|don't\s+give|"
+    r"never\s+read(?:\s+out)?|do\s+not\s+read(?:\s+out)?|don't\s+read(?:\s+out)?|"
     r"never\s+disclose|never\s+install|do\s+not\s+install|don't\s+install|"
     r"do\s+not\s+need\s+to\s+(?:install|download|pay|send|share)|"
     r"don't\s+need\s+to\s+(?:install|download|pay|send|share)|"
@@ -114,7 +115,7 @@ _ADVISORY_GUARD_RE = re.compile(
     r"mat\s+share\s+karo|mat\s+batao|mat\s+dena|install\s+mat\s+karna|"
     r"share\s+nahi\s+karna|batana\s+nahi"
     r")\b|"
-    r"(?:कभी\s+(?:ओटीपी|पिन)\s+नहीं\s+मांगता|किसी\s+को\s+(?:भी\s+)?(?:ओटीपी|पिन|सीवीवी|कोड)\s+मत\s+(?:बताएं|बताना|दें|देना|शेयर\s+करें))"
+    r"(?:कभी\s+(?:ओटीपी|पिन)\s+नहीं\s+मांगता|(?:सत्यापन\s+कोड|ओटीपी|पिन|सीवीवी|कोड)\s+(?:किसी\s+को\s+(?:भी\s+)?)?मत\s+(?:बताएं|बताइए|बताना|दें|देना|शेयर\s+करें)|किसी\s+को\s+(?:भी\s+)?(?:ओटीपी|पिन|सीवीवी|कोड)\s+मत\s+(?:बताएं|बताइए|बताना|दें|देना|शेयर\s+करें))"
 )
 
 _SIGNAL_PATTERNS: Dict[ScamSignal, List[re.Pattern[str]]] = {

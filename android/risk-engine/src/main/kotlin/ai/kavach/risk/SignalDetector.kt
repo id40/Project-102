@@ -17,6 +17,7 @@ object SignalDetector {
             "never\\s+share|do\\s+not\\s+share|don't\\s+share|dont\\s+share|" +
             "never\\s+tell|do\\s+not\\s+tell|don't\\s+tell|" +
             "never\\s+give|do\\s+not\\s+give|don't\\s+give|" +
+            "never\\s+read(?:\\s+out)?|do\\s+not\\s+read(?:\\s+out)?|don't\\s+read(?:\\s+out)?|" +
             "never\\s+disclose|never\\s+install|do\\s+not\\s+install|don't\\s+install|" +
             "do\\s+not\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
             "don't\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
@@ -27,7 +28,7 @@ object SignalDetector {
             "mat\\s+share\\s+karo|mat\\s+batao|mat\\s+dena|install\\s+mat\\s+karna|" +
             "share\\s+nahi\\s+karna|batana\\s+nahi" +
             ")\\b|" +
-            "(?:कभी\\s+(?:ओटीपी|पिन)\\s+नहीं\\s+मांगता|किसी\\s+को\\s+(?:भी\\s+)?(?:ओटीपी|पिन|सीवीवी|कोड)\\s+मत\\s+(?:बताएं|बताना|दें|देना|शेयर\\s+करें))"
+            "(?:कभी\\s+(?:ओटीपी|पिन)\\s+नहीं\\s+मांगता|(?:सत्यापन\\s+कोड|ओटीपी|पिन|सीवीवी|कोड)\\s+(?:किसी\\s+को\\s+(?:भी\\s+)?)?मत\\s+(?:बताएं|बताइए|बताना|दें|देना|शेयर\\s+करें)|किसी\\s+को\\s+(?:भी\\s+)?(?:ओटीपी|पिन|सीवीवी|कोड)\\s+मत\\s+(?:बताएं|बताइए|बताना|दें|देना|शेयर\\s+करें))"
     )
 
     private val OTP_PATTERNS = listOf(

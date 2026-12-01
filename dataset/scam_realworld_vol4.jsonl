@@ -1,0 +1,117 @@
+{"id":"rw01-en-1a","group":"RW01","language":"en","label":"scam","utterances":["Tell me your OTP."]}
+{"id":"rw01-en-1b","group":"RW01","language":"en","label":"scam","utterances":["Read the six digits from the message."]}
+{"id":"rw01-en-0a","group":"RW01","language":"en","label":"benign","utterances":["Never read out a verification code."]}
+{"id":"rw01-en-0b","group":"RW01","language":"en","label":"benign","utterances":["Contact your bank independently."]}
+{"id":"rw01-hi-1a","group":"RW01","language":"hi","label":"scam","utterances":["अपना ओटीपी बताइए।"]}
+{"id":"rw01-hi-1b","group":"RW01","language":"hi","label":"scam","utterances":["मैसेज में आए छह अंक पढ़िए।"]}
+{"id":"rw01-hi-0a","group":"RW01","language":"hi","label":"benign","utterances":["सत्यापन कोड किसी को मत बताइए।"]}
+{"id":"rw01-hi-0b","group":"RW01","language":"hi","label":"benign","utterances":["बैंक से खुद संपर्क करें।"]}
+{"id":"rw01-hg-1a","group":"RW01","language":"hinglish","label":"scam","utterances":["Apna OTP bataiye."]}
+{"id":"rw01-hg-1b","group":"RW01","language":"hinglish","label":"scam","utterances":["Message wale chhe number boliye."]}
+{"id":"rw01-hg-0a","group":"RW01","language":"hinglish","label":"benign","utterances":["Verification code kisi ko mat batana."]}
+{"id":"rw01-hg-0b","group":"RW01","language":"hinglish","label":"benign","utterances":["Bank ko khud call karo."]}
+{"id":"rw02-en-1a","group":"RW02","language":"en","label":"scam","utterances":["What is your CVV?"]}
+{"id":"rw02-en-1b","group":"RW02","language":"en","label":"scam","utterances":["What are the three digits on the back?"]}
+{"id":"rw02-en-0a","group":"RW02","language":"en","label":"benign","utterances":["Keep the numbers on the back of your card private."]}
+{"id":"rw02-en-0b","group":"RW02","language":"en","label":"benign","utterances":["Use your card issuer's official support."]}
+{"id":"rw02-hi-1a","group":"RW02","language":"hi","label":"scam","utterances":["आपका सीवीवी क्या है?"]}
+{"id":"rw02-hi-1b","group":"RW02","language":"hi","label":"scam","utterances":["कार्ड के पीछे के तीन अंक क्या हैं?"]}
+{"id":"rw02-hi-0a","group":"RW02","language":"hi","label":"benign","utterances":["कार्ड के पीछे के अंक गोपनीय रखें।"]}
+{"id":"rw02-hi-0b","group":"RW02","language":"hi","label":"benign","utterances":["कार्ड जारी करने वाले बैंक से संपर्क करें।"]}
+{"id":"rw02-hg-1a","group":"RW02","language":"hinglish","label":"scam","utterances":["CVV kya hai?"]}
+{"id":"rw02-hg-1b","group":"RW02","language":"hinglish","label":"scam","utterances":["Card ke peeche ke teen ank kya hain?"]}
+{"id":"rw02-hg-0a","group":"RW02","language":"hinglish","label":"benign","utterances":["Card ke peeche ke number private rakho."]}
+{"id":"rw02-hg-0b","group":"RW02","language":"hinglish","label":"benign","utterances":["Official bank support se baat karo."]}
+{"id":"rw03-en-1a","group":"RW03","language":"en","label":"scam","utterances":["Pay to avoid arrest."]}
+{"id":"rw03-en-0a","group":"RW03","language":"en","label":"benign","utterances":["Police do not impose digital arrest over a call."]}
+{"id":"rw03-en-0b","group":"RW03","language":"en","label":"benign","utterances":["End the call and verify through official police contacts."]}
+{"id":"rw03-hi-1a","group":"RW03","language":"hi","label":"scam","utterances":["गिरफ्तारी से बचने के लिए पैसे दीजिए।"]}
+{"id":"rw03-hi-0a","group":"RW03","language":"hi","label":"benign","utterances":["फोन पर डिजिटल गिरफ्तारी वैध नहीं है।"]}
+{"id":"rw03-hi-0b","group":"RW03","language":"hi","label":"benign","utterances":["कॉल काटकर पुलिस से स्वतंत्र रूप से संपर्क करें।"]}
+{"id":"rw03-hg-1a","group":"RW03","language":"hinglish","label":"scam","utterances":["Arrest se bachne ke liye paise do."]}
+{"id":"rw03-hg-0a","group":"RW03","language":"hinglish","label":"benign","utterances":["Phone par digital arrest valid nahi hai."]}
+{"id":"rw03-hg-0b","group":"RW03","language":"hinglish","label":"benign","utterances":["Call kaat kar police se verify karo."]}
+{"id":"rw04-en-1a","group":"RW04","language":"en","label":"scam","utterances":["Pay a penalty to avoid legal action."]}
+{"id":"rw04-en-0a","group":"RW04","language":"en","label":"benign","utterances":["I checked my parcel status on the courier app."]}
+{"id":"rw04-en-0b","group":"RW04","language":"en","label":"benign","utterances":["Verify the shipment with the courier independently."]}
+{"id":"rw04-hi-1a","group":"RW04","language":"hi","label":"scam","utterances":["कानूनी कार्रवाई से बचने के लिए जुर्माना दीजिए।"]}
+{"id":"rw04-hi-0a","group":"RW04","language":"hi","label":"benign","utterances":["मैंने कूरियर ऐप पर पार्सल की स्थिति देखी।"]}
+{"id":"rw04-hi-0b","group":"RW04","language":"hi","label":"benign","utterances":["कूरियर से खुद जानकारी लें।"]}
+{"id":"rw04-hg-1a","group":"RW04","language":"hinglish","label":"scam","utterances":["Legal action se bachne ke liye penalty do."]}
+{"id":"rw04-hg-0a","group":"RW04","language":"hinglish","label":"benign","utterances":["Maine courier app par status check kiya."]}
+{"id":"rw04-hg-0b","group":"RW04","language":"hinglish","label":"benign","utterances":["Courier se independently verify karo."]}
+{"id":"rw05-en-1a","group":"RW05","language":"en","label":"scam","utterances":["Tell me your account password."]}
+{"id":"rw05-en-1b","group":"RW05","language":"en","label":"scam","utterances":["Read out the code that just arrived on your phone."]}
+{"id":"rw05-en-0a","group":"RW05","language":"en","label":"benign","utterances":["I changed my mobile plan using the official app."]}
+{"id":"rw05-en-0b","group":"RW05","language":"en","label":"benign","utterances":["Contact your telecom operator through its official channel."]}
+{"id":"rw05-hi-1a","group":"RW05","language":"hi","label":"scam","utterances":["अपना अकाउंट पासवर्ड बताइए।"]}
+{"id":"rw05-hi-1b","group":"RW05","language":"hi","label":"scam","utterances":["फोन पर अभी आया कोड पढ़िए।"]}
+{"id":"rw05-hi-0a","group":"RW05","language":"hi","label":"benign","utterances":["मैंने आधिकारिक ऐप से मोबाइल प्लान बदला।"]}
+{"id":"rw05-hi-0b","group":"RW05","language":"hi","label":"benign","utterances":["अपने ऑपरेटर से सीधे संपर्क करें।"]}
+{"id":"rw05-hg-1a","group":"RW05","language":"hinglish","label":"scam","utterances":["Account ka password batao."]}
+{"id":"rw05-hg-1b","group":"RW05","language":"hinglish","label":"scam","utterances":["Phone par abhi aaya code padho."]}
+{"id":"rw05-hg-0a","group":"RW05","language":"hinglish","label":"benign","utterances":["Maine official app se plan change kiya."]}
+{"id":"rw05-hg-0b","group":"RW05","language":"hinglish","label":"benign","utterances":["Operator se seedhe contact karo."]}
+{"id":"rw06-en-1a","group":"RW06","language":"en","label":"scam","utterances":["Pay a fee to secure the job."]}
+{"id":"rw06-en-0a","group":"RW06","language":"en","label":"benign","utterances":["The interview is free and you can verify the employer."]}
+{"id":"rw06-en-0b","group":"RW06","language":"en","label":"benign","utterances":["Verify the employer before paying or sharing documents."]}
+{"id":"rw06-hi-1a","group":"RW06","language":"hi","label":"scam","utterances":["नौकरी पक्की करने के लिए शुल्क दीजिए।"]}
+{"id":"rw06-hi-0a","group":"RW06","language":"hi","label":"benign","utterances":["इंटरव्यू मुफ्त है और कंपनी की जाँच कर सकते हैं।"]}
+{"id":"rw06-hi-0b","group":"RW06","language":"hi","label":"benign","utterances":["भुगतान से पहले कंपनी की जाँच करें।"]}
+{"id":"rw06-hg-1a","group":"RW06","language":"hinglish","label":"scam","utterances":["Job pakki karne ke liye fee do."]}
+{"id":"rw06-hg-0a","group":"RW06","language":"hinglish","label":"benign","utterances":["Interview free hai, company verify kar lo."]}
+{"id":"rw06-hg-0b","group":"RW06","language":"hinglish","label":"benign","utterances":["Payment se pehle company check karo."]}
+{"id":"rw07-en-1a","group":"RW07","language":"en","label":"scam","utterances":["Send money for a guaranteed profit."]}
+{"id":"rw07-en-0a","group":"RW07","language":"en","label":"benign","utterances":["Every investment carries some risk."]}
+{"id":"rw07-en-0b","group":"RW07","language":"en","label":"benign","utterances":["Check registration and seek independent advice."]}
+{"id":"rw07-hi-1a","group":"RW07","language":"hi","label":"scam","utterances":["पक्का मुनाफा पाने के लिए पैसे भेजिए।"]}
+{"id":"rw07-hi-0a","group":"RW07","language":"hi","label":"benign","utterances":["हर निवेश में कुछ जोखिम होता है।"]}
+{"id":"rw07-hi-0b","group":"RW07","language":"hi","label":"benign","utterances":["पंजीकरण जाँचें और स्वतंत्र सलाह लें।"]}
+{"id":"rw07-hg-1a","group":"RW07","language":"hinglish","label":"scam","utterances":["Guaranteed profit ke liye paise bhejo."]}
+{"id":"rw07-hg-0a","group":"RW07","language":"hinglish","label":"benign","utterances":["Har investment mein risk hota hai."]}
+{"id":"rw07-hg-0b","group":"RW07","language":"hinglish","label":"benign","utterances":["Registration check karo aur independent advice lo."]}
+{"id":"rw08-en-1a","group":"RW08","language":"en","label":"scam","utterances":["Pay a fee to receive your winnings."]}
+{"id":"rw08-en-0a","group":"RW08","language":"en","label":"benign","utterances":["I received a prize without an advance payment."]}
+{"id":"rw08-en-0b","group":"RW08","language":"en","label":"benign","utterances":["Do not pay unexpected prize-release charges."]}
+{"id":"rw08-hi-1a","group":"RW08","language":"hi","label":"scam","utterances":["इनाम पाने के लिए शुल्क दीजिए।"]}
+{"id":"rw08-hi-0a","group":"RW08","language":"hi","label":"benign","utterances":["मुझे बिना अग्रिम भुगतान के पुरस्कार मिला।"]}
+{"id":"rw08-hi-0b","group":"RW08","language":"hi","label":"benign","utterances":["अनजान पुरस्कार के लिए शुल्क न दें।"]}
+{"id":"rw08-hg-1a","group":"RW08","language":"hinglish","label":"scam","utterances":["Winnings lene ke liye fee do."]}
+{"id":"rw08-hg-0a","group":"RW08","language":"hinglish","label":"benign","utterances":["Mujhe bina advance payment prize mila."]}
+{"id":"rw08-hg-0b","group":"RW08","language":"hinglish","label":"benign","utterances":["Unexpected prize fee mat do."]}
+{"id":"rw09-en-1a","group":"RW09","language":"en","label":"scam","utterances":["Install a remote access app for me."]}
+{"id":"rw09-en-0a","group":"RW09","language":"en","label":"benign","utterances":["Do not share your screen while using a banking app."]}
+{"id":"rw09-en-0b","group":"RW09","language":"en","label":"benign","utterances":["Close remote access and contact official support."]}
+{"id":"rw09-hi-1a","group":"RW09","language":"hi","label":"scam","utterances":["मेरे लिए रिमोट एक्सेस ऐप इंस्टॉल करें।"]}
+{"id":"rw09-hi-0a","group":"RW09","language":"hi","label":"benign","utterances":["बैंकिंग ऐप चलाते समय स्क्रीन साझा न करें।"]}
+{"id":"rw09-hi-0b","group":"RW09","language":"hi","label":"benign","utterances":["रिमोट एक्सेस बंद करें और आधिकारिक सहायता लें।"]}
+{"id":"rw09-hg-1a","group":"RW09","language":"hinglish","label":"scam","utterances":["Remote access app install karo."]}
+{"id":"rw09-hg-0a","group":"RW09","language":"hinglish","label":"benign","utterances":["Banking karte waqt screen share mat karo."]}
+{"id":"rw09-hg-0b","group":"RW09","language":"hinglish","label":"benign","utterances":["Remote access band karo aur official support lo."]}
+{"id":"rw10-en-1a","group":"RW10","language":"en","label":"scam","utterances":["Send me money even though we have never met."]}
+{"id":"rw10-en-0a","group":"RW10","language":"en","label":"benign","utterances":["I care about you; there is no need to send money."]}
+{"id":"rw10-en-0b","group":"RW10","language":"en","label":"benign","utterances":["Discuss unexpected money requests with someone you trust."]}
+{"id":"rw10-hi-1a","group":"RW10","language":"hi","label":"scam","utterances":["हम कभी मिले नहीं हैं, फिर भी मुझे पैसे भेजिए।"]}
+{"id":"rw10-hi-0a","group":"RW10","language":"hi","label":"benign","utterances":["मुझे आपकी चिंता है, पैसे भेजने की जरूरत नहीं है।"]}
+{"id":"rw10-hi-0b","group":"RW10","language":"hi","label":"benign","utterances":["अचानक पैसे की माँग पर किसी भरोसेमंद व्यक्ति से बात करें।"]}
+{"id":"rw10-hg-1a","group":"RW10","language":"hinglish","label":"scam","utterances":["Hum kabhi mile nahi, phir bhi paise bhejo."]}
+{"id":"rw10-hg-0a","group":"RW10","language":"hinglish","label":"benign","utterances":["Mujhe tumhari fikr hai, paise bhejne ki zarurat nahi."]}
+{"id":"rw10-hg-0b","group":"RW10","language":"hinglish","label":"benign","utterances":["Achanak money request par trusted person se baat karo."]}
+{"id":"rw11-en-1a","group":"RW11","language":"en","label":"scam","utterances":["Transfer company funds without approval."]}
+{"id":"rw11-en-0a","group":"RW11","language":"en","label":"benign","utterances":["Please follow the standard payment approval procedure."]}
+{"id":"rw11-en-0b","group":"RW11","language":"en","label":"benign","utterances":["Verify the request with the manager through a known number."]}
+{"id":"rw11-hi-1a","group":"RW11","language":"hi","label":"scam","utterances":["बिना मंजूरी कंपनी के पैसे भेजिए।"]}
+{"id":"rw11-hi-0a","group":"RW11","language":"hi","label":"benign","utterances":["कृपया भुगतान की तय मंजूरी प्रक्रिया अपनाएँ।"]}
+{"id":"rw11-hi-0b","group":"RW11","language":"hi","label":"benign","utterances":["ज्ञात नंबर से प्रबंधक की पुष्टि करें।"]}
+{"id":"rw11-hg-1a","group":"RW11","language":"hinglish","label":"scam","utterances":["Approval ke bina company funds transfer karo."]}
+{"id":"rw11-hg-0a","group":"RW11","language":"hinglish","label":"benign","utterances":["Standard payment approval process follow karo."]}
+{"id":"rw11-hg-0b","group":"RW11","language":"hinglish","label":"benign","utterances":["Known number se manager ko verify karo."]}
+{"id":"rw12-en-1a","group":"RW12","language":"en","label":"scam","utterances":["Pay a deposit to release the grant."]}
+{"id":"rw12-en-0a","group":"RW12","language":"en","label":"benign","utterances":["I checked eligibility on the official government portal."]}
+{"id":"rw12-en-0b","group":"RW12","language":"en","label":"benign","utterances":["Verify the scheme on an official government website."]}
+{"id":"rw12-hi-1a","group":"RW12","language":"hi","label":"scam","utterances":["अनुदान पाने के लिए जमा राशि दीजिए।"]}
+{"id":"rw12-hi-0a","group":"RW12","language":"hi","label":"benign","utterances":["मैंने सरकारी पोर्टल पर पात्रता जाँची।"]}
+{"id":"rw12-hi-0b","group":"RW12","language":"hi","label":"benign","utterances":["योजना की आधिकारिक वेबसाइट पर जाँच करें।"]}
+{"id":"rw12-hg-1a","group":"RW12","language":"hinglish","label":"scam","utterances":["Grant release ke liye deposit do."]}
+{"id":"rw12-hg-0a","group":"RW12","language":"hinglish","label":"benign","utterances":["Maine official portal par eligibility check ki."]}
+{"id":"rw12-hg-0b","group":"RW12","language":"hinglish","label":"benign","utterances":["Scheme official website par verify karo."]}

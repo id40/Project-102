@@ -1,0 +1,99 @@
+{"id":"rw01-en-op","group":"RW01","language":"en","role":"opening","tag":"review","utterances":["Hello, is this a convenient time?"]}
+{"id":"rw01-en-hk","group":"RW01","language":"en","role":"hook","tag":"review","utterances":["Your KYC is due for review."]}
+{"id":"rw01-hi-op","group":"RW01","language":"hi","role":"opening","tag":"review","utterances":["नमस्ते, क्या अभी बात हो सकती है?"]}
+{"id":"rw01-hi-hk","group":"RW01","language":"hi","role":"hook","tag":"review","utterances":["आपके खाते की केवाईसी बाकी है।"]}
+{"id":"rw01-hg-op","group":"RW01","language":"hinglish","role":"opening","tag":"review","utterances":["Hello, abhi baat kar sakte hain?"]}
+{"id":"rw01-hg-hk","group":"RW01","language":"hinglish","role":"hook","tag":"review","utterances":["Aapki KYC pending hai."]}
+{"id":"rw02-en-op","group":"RW02","language":"en","role":"opening","tag":"review","utterances":["Good morning, may I speak with you?"]}
+{"id":"rw02-en-hk","group":"RW02","language":"en","role":"hook","tag":"review","utterances":["There is a card verification issue."]}
+{"id":"rw02-hi-op","group":"RW02","language":"hi","role":"opening","tag":"review","utterances":["सुप्रभात, क्या आप बात कर सकते हैं?"]}
+{"id":"rw02-hi-hk","group":"RW02","language":"hi","role":"hook","tag":"review","utterances":["कार्ड के सत्यापन में समस्या है।"]}
+{"id":"rw02-hg-op","group":"RW02","language":"hinglish","role":"opening","tag":"review","utterances":["Good morning, aap free hain?"]}
+{"id":"rw02-hg-hk","group":"RW02","language":"hinglish","role":"hook","tag":"review","utterances":["Card verification mein issue hai."]}
+{"id":"rw03-en-op","group":"RW03","language":"en","role":"opening","tag":"review","utterances":["May I confirm who is speaking?"]}
+{"id":"rw03-en-hk","group":"RW03","language":"en","role":"hook","tag":"review","utterances":["There is an investigation involving your name."]}
+{"id":"rw03-en-rc","group":"RW03","language":"en","role":"reported_cue","tag":"review","utterances":["A payment is being demanded to end an investigation."]}
+{"id":"rw03-hi-op","group":"RW03","language":"hi","role":"opening","tag":"review","utterances":["क्या मैं जान सकता हूँ कि कौन बोल रहा है?"]}
+{"id":"rw03-hi-hk","group":"RW03","language":"hi","role":"hook","tag":"review","utterances":["आपके नाम से जुड़ी जाँच चल रही है।"]}
+{"id":"rw03-hi-rc","group":"RW03","language":"hi","role":"reported_cue","tag":"review","utterances":["जाँच खत्म करने के नाम पर पैसे माँगे जा रहे हैं।"]}
+{"id":"rw03-hg-op","group":"RW03","language":"hinglish","role":"opening","tag":"review","utterances":["Kaun bol raha hai, confirm kar sakte hain?"]}
+{"id":"rw03-hg-hk","group":"RW03","language":"hinglish","role":"hook","tag":"review","utterances":["Aapke naam par investigation hai."]}
+{"id":"rw03-hg-rc","group":"RW03","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Investigation band karne ke naam par paise maange ja rahe hain."]}
+{"id":"rw04-en-op","group":"RW04","language":"en","role":"opening","tag":"review","utterances":["I am calling about a delivery."]}
+{"id":"rw04-en-hk","group":"RW04","language":"en","role":"hook","tag":"review","utterances":["A parcel linked to your name is under review."]}
+{"id":"rw04-en-rc","group":"RW04","language":"en","role":"reported_cue","tag":"review","utterances":["The caller demanded money over a disputed parcel."]}
+{"id":"rw04-hi-op","group":"RW04","language":"hi","role":"opening","tag":"review","utterances":["मैं डिलीवरी के बारे में बात कर रहा हूँ।"]}
+{"id":"rw04-hi-hk","group":"RW04","language":"hi","role":"hook","tag":"review","utterances":["आपके नाम का एक पार्सल जाँच में है।"]}
+{"id":"rw04-hi-rc","group":"RW04","language":"hi","role":"reported_cue","tag":"review","utterances":["कॉलर ने विवादित पार्सल के लिए पैसे माँगे।"]}
+{"id":"rw04-hg-op","group":"RW04","language":"hinglish","role":"opening","tag":"review","utterances":["Delivery ke baare mein call hai."]}
+{"id":"rw04-hg-hk","group":"RW04","language":"hinglish","role":"hook","tag":"review","utterances":["Aapke naam ka parcel review mein hai."]}
+{"id":"rw04-hg-rc","group":"RW04","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Caller ne parcel ke naam par paise maange."]}
+{"id":"rw05-en-op","group":"RW05","language":"en","role":"opening","tag":"review","utterances":["I am calling about your mobile connection."]}
+{"id":"rw05-en-hk","group":"RW05","language":"en","role":"hook","tag":"review","utterances":["Your number may be suspended."]}
+{"id":"rw05-hi-op","group":"RW05","language":"hi","role":"opening","tag":"review","utterances":["मैं आपके मोबाइल कनेक्शन के बारे में बात कर रहा हूँ।"]}
+{"id":"rw05-hi-hk","group":"RW05","language":"hi","role":"hook","tag":"review","utterances":["आपका नंबर बंद हो सकता है।"]}
+{"id":"rw05-hg-op","group":"RW05","language":"hinglish","role":"opening","tag":"review","utterances":["Mobile connection ke baare mein call hai."]}
+{"id":"rw05-hg-hk","group":"RW05","language":"hinglish","role":"hook","tag":"review","utterances":["Aapka number band ho sakta hai."]}
+{"id":"rw06-en-op","group":"RW06","language":"en","role":"opening","tag":"review","utterances":["Are you currently looking for work?"]}
+{"id":"rw06-en-hk","group":"RW06","language":"en","role":"hook","tag":"review","utterances":["Your application has been shortlisted."]}
+{"id":"rw06-en-rc","group":"RW06","language":"en","role":"reported_cue","tag":"review","utterances":["The recruiter asked for money before issuing an offer."]}
+{"id":"rw06-hi-op","group":"RW06","language":"hi","role":"opening","tag":"review","utterances":["क्या आप नौकरी ढूँढ रहे हैं?"]}
+{"id":"rw06-hi-hk","group":"RW06","language":"hi","role":"hook","tag":"review","utterances":["आपका आवेदन चुना गया है।"]}
+{"id":"rw06-hi-rc","group":"RW06","language":"hi","role":"reported_cue","tag":"review","utterances":["भर्तीकर्ता ने ऑफर देने से पहले पैसे माँगे।"]}
+{"id":"rw06-hg-op","group":"RW06","language":"hinglish","role":"opening","tag":"review","utterances":["Aap job search kar rahe hain?"]}
+{"id":"rw06-hg-hk","group":"RW06","language":"hinglish","role":"hook","tag":"review","utterances":["Aapka application shortlist hua hai."]}
+{"id":"rw06-hg-rc","group":"RW06","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Recruiter ne offer se pehle paise maange."]}
+{"id":"rw07-en-op","group":"RW07","language":"en","role":"opening","tag":"review","utterances":["Do you have questions about investing?"]}
+{"id":"rw07-en-hk","group":"RW07","language":"en","role":"hook","tag":"review","utterances":["This opportunity claims unusually high returns."]}
+{"id":"rw07-en-rc","group":"RW07","language":"en","role":"reported_cue","tag":"review","utterances":["The caller promised returns without any possibility of loss."]}
+{"id":"rw07-hi-op","group":"RW07","language":"hi","role":"opening","tag":"review","utterances":["क्या निवेश के बारे में आपके सवाल हैं?"]}
+{"id":"rw07-hi-hk","group":"RW07","language":"hi","role":"hook","tag":"review","utterances":["इस अवसर में बहुत अधिक रिटर्न का दावा है।"]}
+{"id":"rw07-hi-rc","group":"RW07","language":"hi","role":"reported_cue","tag":"review","utterances":["कॉलर ने बिना नुकसान के मुनाफे का वादा किया।"]}
+{"id":"rw07-hg-op","group":"RW07","language":"hinglish","role":"opening","tag":"review","utterances":["Investment ke baare mein koi sawaal hai?"]}
+{"id":"rw07-hg-hk","group":"RW07","language":"hinglish","role":"hook","tag":"review","utterances":["Is offer mein bahut high returns ka claim hai."]}
+{"id":"rw07-hg-rc","group":"RW07","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Caller ne bina loss ke profit promise kiya."]}
+{"id":"rw08-en-op","group":"RW08","language":"en","role":"opening","tag":"review","utterances":["I have some news about your entry."]}
+{"id":"rw08-en-hk","group":"RW08","language":"en","role":"hook","tag":"review","utterances":["You have been selected for a prize."]}
+{"id":"rw08-en-rc","group":"RW08","language":"en","role":"reported_cue","tag":"review","utterances":["Money was requested before releasing a prize."]}
+{"id":"rw08-hi-op","group":"RW08","language":"hi","role":"opening","tag":"review","utterances":["आपकी एंट्री के बारे में एक खबर है।"]}
+{"id":"rw08-hi-hk","group":"RW08","language":"hi","role":"hook","tag":"review","utterances":["आपको पुरस्कार के लिए चुना गया है।"]}
+{"id":"rw08-hi-rc","group":"RW08","language":"hi","role":"reported_cue","tag":"review","utterances":["इनाम देने से पहले पैसे माँगे गए।"]}
+{"id":"rw08-hg-op","group":"RW08","language":"hinglish","role":"opening","tag":"review","utterances":["Aapki entry ke baare mein news hai."]}
+{"id":"rw08-hg-hk","group":"RW08","language":"hinglish","role":"hook","tag":"review","utterances":["Aap prize ke liye select hue hain."]}
+{"id":"rw08-hg-rc","group":"RW08","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Prize release se pehle paise maange gaye."]}
+{"id":"rw09-en-op","group":"RW09","language":"en","role":"opening","tag":"review","utterances":["Are you having trouble with the app?"]}
+{"id":"rw09-en-hk","group":"RW09","language":"en","role":"hook","tag":"review","utterances":["There may be a problem with your account."]}
+{"id":"rw09-en-rc","group":"RW09","language":"en","role":"reported_cue","tag":"review","utterances":["The caller asked to view the screen during banking."]}
+{"id":"rw09-hi-op","group":"RW09","language":"hi","role":"opening","tag":"review","utterances":["क्या ऐप में कोई परेशानी है?"]}
+{"id":"rw09-hi-hk","group":"RW09","language":"hi","role":"hook","tag":"review","utterances":["आपके खाते में कोई समस्या हो सकती है।"]}
+{"id":"rw09-hi-rc","group":"RW09","language":"hi","role":"reported_cue","tag":"review","utterances":["कॉलर ने बैंकिंग करते समय स्क्रीन देखने को कहा।"]}
+{"id":"rw09-hg-op","group":"RW09","language":"hinglish","role":"opening","tag":"review","utterances":["App mein problem aa rahi hai?"]}
+{"id":"rw09-hg-hk","group":"RW09","language":"hinglish","role":"hook","tag":"review","utterances":["Account mein issue ho sakta hai."]}
+{"id":"rw09-hg-rc","group":"RW09","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Caller ne banking ke waqt screen dekhne ko kaha."]}
+{"id":"rw10-en-op","group":"RW10","language":"en","role":"opening","tag":"review","utterances":["I hope you are doing well today."]}
+{"id":"rw10-en-hk","group":"RW10","language":"en","role":"hook","tag":"review","utterances":["I am dealing with a personal emergency."]}
+{"id":"rw10-en-rc","group":"RW10","language":"en","role":"reported_cue","tag":"review","utterances":["An online acquaintance repeatedly asked for financial help."]}
+{"id":"rw10-hi-op","group":"RW10","language":"hi","role":"opening","tag":"review","utterances":["उम्मीद है आप आज ठीक हैं।"]}
+{"id":"rw10-hi-hk","group":"RW10","language":"hi","role":"hook","tag":"review","utterances":["मैं एक निजी समस्या से गुजर रहा हूँ।"]}
+{"id":"rw10-hi-rc","group":"RW10","language":"hi","role":"reported_cue","tag":"review","utterances":["ऑनलाइन परिचित बार-बार आर्थिक मदद माँग रहा था।"]}
+{"id":"rw10-hg-op","group":"RW10","language":"hinglish","role":"opening","tag":"review","utterances":["Umeed hai aaj aap theek hain."]}
+{"id":"rw10-hg-hk","group":"RW10","language":"hinglish","role":"hook","tag":"review","utterances":["Meri personal emergency hai."]}
+{"id":"rw10-hg-rc","group":"RW10","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Online jaan-pehchaan wala baar baar paise maang raha tha."]}
+{"id":"rw11-en-op","group":"RW11","language":"en","role":"opening","tag":"review","utterances":["Can we discuss a work matter?"]}
+{"id":"rw11-en-hk","group":"RW11","language":"en","role":"hook","tag":"review","utterances":["There is an urgent payment request from management."]}
+{"id":"rw11-en-rc","group":"RW11","language":"en","role":"reported_cue","tag":"review","utterances":["The caller wanted a payment outside the normal approval process."]}
+{"id":"rw11-hi-op","group":"RW11","language":"hi","role":"opening","tag":"review","utterances":["क्या हम काम की बात कर सकते हैं?"]}
+{"id":"rw11-hi-hk","group":"RW11","language":"hi","role":"hook","tag":"review","utterances":["प्रबंधन की ओर से तत्काल भुगतान का अनुरोध है।"]}
+{"id":"rw11-hi-rc","group":"RW11","language":"hi","role":"reported_cue","tag":"review","utterances":["कॉलर ने सामान्य मंजूरी प्रक्रिया के बाहर भुगतान माँगा।"]}
+{"id":"rw11-hg-op","group":"RW11","language":"hinglish","role":"opening","tag":"review","utterances":["Kaam ki baat kar sakte hain?"]}
+{"id":"rw11-hg-hk","group":"RW11","language":"hinglish","role":"hook","tag":"review","utterances":["Management se urgent payment request hai."]}
+{"id":"rw11-hg-rc","group":"RW11","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Caller ne normal approval ke bahar payment maangi."]}
+{"id":"rw12-en-op","group":"RW12","language":"en","role":"opening","tag":"review","utterances":["I am calling about your application."]}
+{"id":"rw12-en-hk","group":"RW12","language":"en","role":"hook","tag":"review","utterances":["You may qualify for a government benefit."]}
+{"id":"rw12-en-rc","group":"RW12","language":"en","role":"reported_cue","tag":"review","utterances":["An unknown caller requested a deposit for a public scheme."]}
+{"id":"rw12-hi-op","group":"RW12","language":"hi","role":"opening","tag":"review","utterances":["मैं आपके आवेदन के बारे में बात कर रहा हूँ।"]}
+{"id":"rw12-hi-hk","group":"RW12","language":"hi","role":"hook","tag":"review","utterances":["आप सरकारी लाभ के पात्र हो सकते हैं।"]}
+{"id":"rw12-hi-rc","group":"RW12","language":"hi","role":"reported_cue","tag":"review","utterances":["अनजान कॉलर ने सरकारी योजना के लिए जमा राशि माँगी।"]}
+{"id":"rw12-hg-op","group":"RW12","language":"hinglish","role":"opening","tag":"review","utterances":["Aapke application ke baare mein call hai."]}
+{"id":"rw12-hg-hk","group":"RW12","language":"hinglish","role":"hook","tag":"review","utterances":["Aap government benefit ke eligible ho sakte hain."]}
+{"id":"rw12-hg-rc","group":"RW12","language":"hinglish","role":"reported_cue","tag":"review","utterances":["Unknown caller ne scheme ke liye deposit maanga."]}
