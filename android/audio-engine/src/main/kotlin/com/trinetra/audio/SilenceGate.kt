@@ -43,7 +43,7 @@ class SilenceGate(
     }
 
     companion object {
-        const val DEFAULT_RMS_THRESHOLD = 12.0
-        const val DEFAULT_PEAK_THRESHOLD = 90
+        const val DEFAULT_RMS_THRESHOLD = 45.0
+        const val DEFAULT_PEAK_THRESHOLD = 240
     }
 }

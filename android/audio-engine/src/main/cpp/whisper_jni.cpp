@@ -29,6 +29,52 @@ struct NativeWhisperHolder {
     int threads = 2;
     bool valid = false;
 };
+
+// Android CheckJNI aborts on NewStringUTF if the input contains invalid UTF-8,
+// embedded NUL bytes, or 4-byte UTF-8 sequences (Modified UTF-8 requires CESU-8).
+// Strip/replace any non-Modified-UTF-8 sequences before crossing JNI.
+std::string sanitizeModifiedUtf8(const std::string& input) {
+    std::string out;
+    out.reserve(input.size());
+    const size_t n = input.size();
+    size_t i = 0;
+    while (i < n) {
+        const unsigned char c = static_cast<unsigned char>(input[i]);
+        if (c >= 0x20 && c <= 0x7F) {
+            out.push_back(static_cast<char>(c));
+            i += 1;
+        } else if (c == '\t' || c == '\n' || c == '\r') {
+            out.push_back(' ');
+            i += 1;
+        } else if ((c & 0xE0) == 0xC0 && i + 1 < n) {
+            const unsigned char c1 = static_cast<unsigned char>(input[i + 1]);
+            if ((c1 & 0xC0) == 0x80 && c >= 0xC2) {
+                out.push_back(static_cast<char>(c));
+                out.push_back(static_cast<char>(c1));
+                i += 2;
+            } else {
+                i += 1;
+            }
+        } else if ((c & 0xF0) == 0xE0 && i + 2 < n) {
+            const unsigned char c1 = static_cast<unsigned char>(input[i + 1]);
+            const unsigned char c2 = static_cast<unsigned char>(input[i + 2]);
+            if ((c1 & 0xC0) == 0x80 && (c2 & 0xC0) == 0x80) {
+                out.push_back(static_cast<char>(c));
+                out.push_back(static_cast<char>(c1));
+                out.push_back(static_cast<char>(c2));
+                i += 3;
+            } else {
+                i += 1;
+            }
+        } else if ((c & 0xF8) == 0xF0 && i + 3 < n) {
+            // Skip 4-byte UTF-8 (e.g. emojis) so NewStringUTF never aborts
+            i += 4;
+        } else {
+            i += 1;
+        }
+    }
+    return out;
+}
 } // namespace
 
 extern "C" {
@@ -115,9 +161,9 @@ Java_com_trinetra_audio_WhisperNativeBridge_nativeTranscribePcm16(
         if (a > maxAbs) maxAbs = a;
     }
 
-    // Bounded software AGC: boost quiet mics (e.g. emulator virtual mic) up to 16x targeting 0.65 peak
-    if (maxAbs > 0.002f && maxAbs < 0.45f) {
-        float gain = std::min(16.0f, 0.65f / maxAbs);
+    // Bounded software AGC: gently boost quiet mics up to 6x without amplifying background hiss into hallucinations
+    if (maxAbs > 0.01f && maxAbs < 0.45f) {
+        float gain = std::min(6.0f, 0.55f / maxAbs);
         for (jsize i = 0; i < length; ++i) {
             floatSamples[static_cast<size_t>(i)] = std::max(-1.0f, std::min(1.0f, floatSamples[static_cast<size_t>(i)] * gain));
         }
@@ -131,14 +177,18 @@ Java_com_trinetra_audio_WhisperNativeBridge_nativeTranscribePcm16(
     whisper_full_params wparams = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
     wparams.n_threads = holder->threads;
     wparams.translate = false;
-    wparams.language = "en"; // Fast single-pass English/Hinglish decoding
-    wparams.audio_ctx = 192;  // 3.84s window for 2.5s chunks (2x faster than 384)
-    wparams.max_tokens = 48;  // Cap decoder tokens per 2.5s chunk
+    wparams.language = "auto"; // Multilingual English + Hindi/Hinglish decoding
+    wparams.audio_ctx = 0;     // Use full model audio context (truncating corrupts positional embeddings)
+    wparams.max_tokens = 48;   // Cap decoder tokens per 2.5s chunk
     wparams.greedy.best_of = 1;
     wparams.no_context = true;
     wparams.no_timestamps = true;
-    wparams.single_segment = true;
+    wparams.single_segment = false;
     wparams.suppress_blank = true;
+    wparams.suppress_nst = true;
+    wparams.no_speech_thold = 0.6f;
+    wparams.entropy_thold = 2.4f;
+    wparams.logprob_thold = -1.0f;
     wparams.print_progress = false;
     wparams.print_realtime = false;
     wparams.print_timestamps = false;
@@ -167,7 +217,7 @@ Java_com_trinetra_audio_WhisperNativeBridge_nativeTranscribePcm16(
         }
     }
 
-    std::string payload = "OK|" + detectedLang + "|" + transcript;
+    std::string payload = "OK|" + sanitizeModifiedUtf8(detectedLang) + "|" + sanitizeModifiedUtf8(transcript);
     return env->NewStringUTF(payload.c_str());
 #else
     // Native library not linked with whisper.cpp yet; return empty OK so Kotlin layer

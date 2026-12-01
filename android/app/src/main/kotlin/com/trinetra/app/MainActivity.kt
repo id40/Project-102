@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
@@ -267,7 +268,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
 
     private fun observeCellularCalls() {
         lifecycleScope.launch {
-            CellularCallBridge.events.collectLatest { event ->
+            CellularCallBridge.events.collect { event ->
                 when (event) {
                     is CellularCallEvent.Ringing -> {
                         uiState.update {
@@ -868,6 +869,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
             scannerAgent.reset(sessionId)
         }
         currentSessionId = null
+        (getSystemService(AUDIO_SERVICE) as? AudioManager)?.isMicrophoneMute = false
         startService(Intent(this, CallSessionForegroundService::class.java).apply {
             action = CallSessionForegroundService.ACTION_STOP
         })
