@@ -19,8 +19,9 @@ android {
 
         externalNativeBuild {
             cmake {
-                cppFlags += listOf("-std=c++17", "-O3", "-fexceptions")
-                arguments += listOf("-DANDROID_STL=c++_static")
+                cFlags += listOf("-O3", "-DNDEBUG")
+                cppFlags += listOf("-std=c++17", "-O3", "-DNDEBUG", "-fexceptions")
+                arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release")
             }
         }
     }
