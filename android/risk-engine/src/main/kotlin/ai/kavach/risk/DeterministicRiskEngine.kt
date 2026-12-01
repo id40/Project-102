@@ -98,10 +98,13 @@ class DeterministicRiskEngine(
             is SemanticScorer.Result.Failed -> false
         }
 
+        val isAdvisoryOnly = SignalDetector.isPureAdvisory(normalized) ||
+            (SignalDetector.hasAdvisoryClause(normalized) && utteranceSignals.none { it in CRITICAL_SIGNALS })
+
         val baseSentenceScore = if (
             semanticResult is SemanticScorer.Result.Evaluated &&
             semanticResult.corroborated &&
-            !SignalDetector.isPureAdvisory(normalized) &&
+            !isAdvisoryOnly &&
             normalized.split(Regex("\\s+")).size >= 4
         ) {
             val uttResult = try {

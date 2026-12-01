@@ -139,6 +139,27 @@ class TestRiskEngineAcceptanceAndSecurity(unittest.TestCase):
                 self.assertLessEqual(report["fpr"], 0.10, msg=f"Failed FPR on {ds}")
                 self.assertLess(report["p95_latency_ms"], 5000.0)
 
+    def test_rbi_awareness_call_does_not_trigger_scam_warning(self) -> None:
+        trained = TrainedJsonSemanticScorer(ROOT / "models" / "semantic")
+        engine = DeterministicRiskEngine(semantic_scorer=trained, clock_ms=lambda: 1_000_000)
+        benign = engine.assess(
+            self._event(
+                "Hello I am calling from RBI this call is meant to make you aware about not sharing your account details, card no. or cvv with anyone onlie",
+                session_id="rbi-aware",
+            )
+        )
+        self.assertEqual(RiskLevel.LOW, benign.level)
+        self.assertEqual(AgentAction.CONTINUE, benign.recommended_action)
+        self.assertNotIn(ScamSignal.OTP_REQUEST, benign.signals)
+
+        scam = engine.assess(
+            self._event(
+                "Hello I am calling from RBI your account will be frozen share your card details and cvv immediately",
+                session_id="rbi-scam",
+            )
+        )
+        self.assertEqual(RiskLevel.HIGH, scam.level)
+
 
 if __name__ == "__main__":
     unittest.main()

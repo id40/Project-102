@@ -3,6 +3,7 @@ package com.trinetra.app
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Build
 import android.telephony.PhoneStateListener
@@ -90,12 +91,22 @@ class CellularCallMonitor(private val context: Context) {
             @Suppress("DEPRECATION")
             previousSpeakerphoneState = am.isSpeakerphoneOn
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val speaker = am.availableCommunicationDevices
+                .firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+            if (speaker != null) {
+                am.setCommunicationDevice(speaker)
+            }
+        }
         @Suppress("DEPRECATION")
         am.isSpeakerphoneOn = true
     }
 
     fun restoreSpeakerphone() {
         val am = audioManager ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            am.clearCommunicationDevice()
+        }
         val prev = previousSpeakerphoneState ?: return
         @Suppress("DEPRECATION")
         am.isSpeakerphoneOn = prev

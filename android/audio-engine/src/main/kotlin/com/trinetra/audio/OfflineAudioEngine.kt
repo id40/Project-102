@@ -202,21 +202,15 @@ class OfflineAudioEngine(
         ).coerceAtLeast(READ_FRAME_SAMPLES * 2 * 2)
 
         val recorder = try {
-            AudioRecord(
-                MediaRecorder.AudioSource.MIC,
-                SAMPLE_RATE_HZ,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                minBufBytes
-            )
+            createAudioRecordWithFallback(minBufBytes)
         } catch (se: SecurityException) {
             _status.value = AudioStatus.Error("PERMISSION_REVOKED", se.message ?: "RECORD_AUDIO revoked")
             isRunning.set(false)
             return
         }
 
-        if (recorder.state != AudioRecord.STATE_INITIALIZED) {
-            recorder.release()
+        if (recorder == null || recorder.state != AudioRecord.STATE_INITIALIZED) {
+            recorder?.release()
             _status.value = AudioStatus.Error("AUDIO_INIT_FAILED", "AudioRecord failed to initialize")
             isRunning.set(false)
             return
@@ -330,6 +324,28 @@ class OfflineAudioEngine(
             unique.add(part)
         }
         return unique.joinToString(" ")
+    }
+
+    private fun createAudioRecordWithFallback(minBufBytes: Int): AudioRecord? {
+        val sources = listOf(
+            MediaRecorder.AudioSource.VOICE_RECOGNITION,
+            MediaRecorder.AudioSource.MIC
+        )
+        for (source in sources) {
+            val candidate = AudioRecord(
+                source,
+                SAMPLE_RATE_HZ,
+                AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT,
+                minBufBytes
+            )
+            if (candidate.state == AudioRecord.STATE_INITIALIZED) {
+                Log.i("OfflineAudioEngine", "AudioRecord initialized with source=$source")
+                return candidate
+            }
+            candidate.release()
+        }
+        return null
     }
 
     companion object {

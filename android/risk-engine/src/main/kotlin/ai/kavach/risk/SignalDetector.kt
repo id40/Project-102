@@ -15,10 +15,12 @@ object SignalDetector {
     private val ADVISORY_GUARD_REGEX = Regex(
         "\\b(?:" +
             "never\\s+share|do\\s+not\\s+share|don't\\s+share|dont\\s+share|" +
-            "never\\s+tell|do\\s+not\\s+tell|don't\\s+tell|" +
-            "never\\s+give|do\\s+not\\s+give|don't\\s+give|" +
+            "not\\s+sharing|not\\s+to\\s+share|avoid\\s+sharing|refuse\\s+to\\s+share|" +
+            "make\\s+you\\s+aware|aware\\s+(?:about|of)|fraud\\s+awareness|scam\\s+awareness|awareness\\s+(?:call|message|alert|reminder)|" +
+            "never\\s+tell|do\\s+not\\s+tell|don't\\s+tell|not\\s+telling|not\\s+to\\s+tell|" +
+            "never\\s+give|do\\s+not\\s+give|don't\\s+give|not\\s+giving|not\\s+to\\s+give|" +
             "never\\s+read(?:\\s+out)?|do\\s+not\\s+read(?:\\s+out)?|don't\\s+read(?:\\s+out)?|" +
-            "never\\s+disclose|never\\s+install|do\\s+not\\s+install|don't\\s+install|" +
+            "never\\s+disclose|not\\s+disclosing|not\\s+to\\s+disclose|never\\s+install|do\\s+not\\s+install|don't\\s+install|" +
             "do\\s+not\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
             "don't\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
             "no\\s+need\\s+to\\s+(?:install|download|pay|send|share)|" +
@@ -121,5 +123,10 @@ object SignalDetector {
         val clauses = TextNormalizer.splitClauses(normalizedText)
         if (clauses.isEmpty()) return false
         return clauses.all { ADVISORY_GUARD_REGEX.containsMatchIn(it) }
+    }
+
+    fun hasAdvisoryClause(normalizedText: String): Boolean {
+        val clauses = TextNormalizer.splitClauses(normalizedText)
+        return clauses.any { ADVISORY_GUARD_REGEX.containsMatchIn(it) }
     }
 }

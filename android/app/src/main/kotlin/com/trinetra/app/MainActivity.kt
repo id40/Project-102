@@ -289,6 +289,12 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
                         ) {
                             isCellularSessionActive = true
                             cellularCallMonitor.enableSpeakerphoneForMonitoring()
+                            lifecycleScope.launch {
+                                delay(600L)
+                                if (isCellularSessionActive) {
+                                    cellularCallMonitor.enableSpeakerphoneForMonitoring()
+                                }
+                            }
                             uiState.update {
                                 it.copy(
                                     callerName = "Live Cellular Call",

@@ -1,7 +1,7 @@
 {
   "model_file": "trained_semantic_model.json",
-  "sha256": "225d2474fa1f0170f5b4e2692d6ac392ba273c719c70b39e5b878dc29d4c11d2",
-  "train_samples": 4765,
+  "sha256": "ceb65dfa51d6343bd797ec3577b3c05b1a94d87a38706eb7a756d753e0d35c8b",
+  "train_samples": 5470,
   "vocab_size": 6000,
   "threshold": 0.55
 }

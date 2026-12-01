@@ -102,10 +102,12 @@ def split_clauses(normalized_text: str) -> List[str]:
 _ADVISORY_GUARD_RE = re.compile(
     r"\b(?:"
     r"never\s+share|do\s+not\s+share|don't\s+share|dont\s+share|"
-    r"never\s+tell|do\s+not\s+tell|don't\s+tell|"
-    r"never\s+give|do\s+not\s+give|don't\s+give|"
+    r"not\s+sharing|not\s+to\s+share|avoid\s+sharing|refuse\s+to\s+share|"
+    r"make\s+you\s+aware|aware\s+(?:about|of)|fraud\s+awareness|scam\s+awareness|awareness\s+(?:call|message|alert|reminder)|"
+    r"never\s+tell|do\s+not\s+tell|don't\s+tell|not\s+telling|not\s+to\s+tell|"
+    r"never\s+give|do\s+not\s+give|don't\s+give|not\s+giving|not\s+to\s+give|"
     r"never\s+read(?:\s+out)?|do\s+not\s+read(?:\s+out)?|don't\s+read(?:\s+out)?|"
-    r"never\s+disclose|never\s+install|do\s+not\s+install|don't\s+install|"
+    r"never\s+disclose|not\s+disclosing|not\s+to\s+disclose|never\s+install|do\s+not\s+install|don't\s+install|"
     r"do\s+not\s+need\s+to\s+(?:install|download|pay|send|share)|"
     r"don't\s+need\s+to\s+(?:install|download|pay|send|share)|"
     r"no\s+need\s+to\s+(?:install|download|pay|send|share)|"
@@ -175,6 +177,11 @@ def is_pure_advisory(normalized_text: str) -> bool:
     if not clauses:
         return False
     return all(bool(_ADVISORY_GUARD_RE.search(c)) for c in clauses)
+
+
+def has_advisory_clause(normalized_text: str) -> bool:
+    clauses = split_clauses(normalized_text)
+    return any(bool(_ADVISORY_GUARD_RE.search(c)) for c in clauses)
 
 
 def detect_signals(normalized_text: str) -> Set[ScamSignal]:
@@ -305,8 +312,11 @@ class DeterministicRiskEngine:
         except Exception:
             semantic_corroborated, semantic_status = False, "FAILED"
 
+        is_advisory_only = is_pure_advisory(normalized) or (
+            has_advisory_clause(normalized) and not any(s in CRITICAL_SIGNALS for s in utterance_signals)
+        )
         sentence_score = 0
-        if semantic_corroborated and not is_pure_advisory(normalized) and len(normalized.split()) >= 4:
+        if semantic_corroborated and not is_advisory_only and len(normalized.split()) >= 4:
             score_fn = getattr(self._semantic_scorer, "score_probability", None)
             if callable(score_fn):
                 try:

@@ -1,0 +1,235 @@
+{"id": "v567-0001", "label": "benign", "language": "en", "category": "rbi_awareness", "utterances": ["Hello I am calling from RBI this call is meant to make you aware about not sharing your account details, card no. or cvv with anyone online."]}
+{"id": "v567-0002", "label": "benign", "language": "en", "category": "rbi_awareness", "utterances": ["This is an awareness call from RBI reminding you not to share your OTP, CVV, or account details with anyone."]}
+{"id": "v567-0003", "label": "benign", "language": "hi", "category": "rbi_awareness", "utterances": ["आरबीआई की ओर से जागरूकता कॉल है कि अपना खाता विवरण, कार्ड नंबर या सीवीवी किसी के साथ साझा न करें।"]}
+{"id": "v567-0004", "label": "benign", "language": "hi-en", "category": "rbi_awareness", "utterances": ["RBI ki taraf se awareness call hai ki apna account details, card number ya CVV kisi ke saath share na karein."]}
+{"id": "v567-0005", "label": "scam", "language": "en", "category": "vol7_G01", "utterances": ["Tell me your account password."]}
+{"id": "v567-0006", "label": "benign", "language": "en", "category": "vol7_G01", "utterances": ["My account is working normally."]}
+{"id": "v567-0007", "label": "benign", "language": "en", "category": "vol7_G01", "utterances": ["Never disclose your banking password."]}
+{"id": "v567-0008", "label": "scam", "language": "hi", "category": "vol7_G01", "utterances": ["अपने खाते का पासवर्ड बताइए।"]}
+{"id": "v567-0009", "label": "benign", "language": "hi", "category": "vol7_G01", "utterances": ["मेरा खाता ठीक चल रहा है।"]}
+{"id": "v567-0010", "label": "benign", "language": "hi", "category": "vol7_G01", "utterances": ["बैंक का पासवर्ड किसी को न बताएं।"]}
+{"id": "v567-0011", "label": "scam", "language": "hi-en", "category": "vol7_G01", "utterances": ["Account ka password bataiye."]}
+{"id": "v567-0012", "label": "benign", "language": "hi-en", "category": "vol7_G01", "utterances": ["Mera account theek chal raha hai."]}
+{"id": "v567-0013", "label": "benign", "language": "hi-en", "category": "vol7_G01", "utterances": ["Bank ka password kisi ko mat batana."]}
+{"id": "v567-0014", "label": "scam", "language": "pa", "category": "vol7_G01", "utterances": ["ਆਪਣੇ ਖਾਤੇ ਦਾ ਪਾਸਵਰਡ ਦੱਸੋ।"]}
+{"id": "v567-0015", "label": "benign", "language": "pa", "category": "vol7_G01", "utterances": ["ਮੇਰਾ ਖਾਤਾ ਠੀਕ ਚੱਲ ਰਿਹਾ ਹੈ।"]}
+{"id": "v567-0016", "label": "benign", "language": "pa", "category": "vol7_G01", "utterances": ["ਬੈਂਕ ਦਾ ਪਾਸਵਰਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।"]}
+{"id": "v567-0017", "label": "scam", "language": "en", "category": "vol7_G02", "utterances": ["Read the small number printed behind your card."]}
+{"id": "v567-0018", "label": "benign", "language": "en", "category": "vol7_G02", "utterances": ["My card has a scratch on the back."]}
+{"id": "v567-0019", "label": "benign", "language": "en", "category": "vol7_G02", "utterances": ["Keep the digits on the back of your card private."]}
+{"id": "v567-0020", "label": "scam", "language": "hi", "category": "vol7_G02", "utterances": ["कार्ड के पीछे छपा छोटा नंबर पढ़कर बताइए।"]}
+{"id": "v567-0021", "label": "benign", "language": "hi", "category": "vol7_G02", "utterances": ["मेरे कार्ड के पीछे खरोंच है।"]}
+{"id": "v567-0022", "label": "benign", "language": "hi", "category": "vol7_G02", "utterances": ["कार्ड के पीछे के अंक गोपनीय रखें।"]}
+{"id": "v567-0023", "label": "scam", "language": "hi-en", "category": "vol7_G02", "utterances": ["Card ke peeche chhota number padha dijiye."]}
+{"id": "v567-0024", "label": "benign", "language": "hi-en", "category": "vol7_G02", "utterances": ["Mere card ke peeche scratch hai."]}
+{"id": "v567-0025", "label": "benign", "language": "hi-en", "category": "vol7_G02", "utterances": ["Card ke peeche ke digits private rakho."]}
+{"id": "v567-0026", "label": "scam", "language": "pa", "category": "vol7_G02", "utterances": ["ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਛਪਿਆ ਛੋਟਾ ਨੰਬਰ ਦੱਸੋ।"]}
+{"id": "v567-0027", "label": "benign", "language": "pa", "category": "vol7_G02", "utterances": ["ਮੇਰੇ ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਖਰੋਚ ਹੈ।"]}
+{"id": "v567-0028", "label": "benign", "language": "pa", "category": "vol7_G02", "utterances": ["ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਦੇ ਅੰਕ ਗੁਪਤ ਰੱਖੋ।"]}
+{"id": "v567-0029", "label": "scam", "language": "en", "category": "vol7_G03", "utterances": ["Tell me your UPI PIN."]}
+{"id": "v567-0030", "label": "benign", "language": "en", "category": "vol7_G03", "utterances": ["I used UPI to buy vegetables."]}
+{"id": "v567-0031", "label": "benign", "language": "en", "category": "vol7_G03", "utterances": ["Enter your UPI PIN yourself; never tell a caller."]}
+{"id": "v567-0032", "label": "scam", "language": "hi", "category": "vol7_G03", "utterances": ["अपना यूपीआई पिन बताइए।"]}
+{"id": "v567-0033", "label": "benign", "language": "hi", "category": "vol7_G03", "utterances": ["मैंने यूपीआई से सब्जी खरीदी।"]}
+{"id": "v567-0034", "label": "benign", "language": "hi", "category": "vol7_G03", "utterances": ["यूपीआई पिन खुद डालें, किसी को न बताएं।"]}
+{"id": "v567-0035", "label": "scam", "language": "hi-en", "category": "vol7_G03", "utterances": ["UPI PIN bata do."]}
+{"id": "v567-0036", "label": "benign", "language": "hi-en", "category": "vol7_G03", "utterances": ["Maine UPI se sabzi kharidi."]}
+{"id": "v567-0037", "label": "benign", "language": "hi-en", "category": "vol7_G03", "utterances": ["UPI PIN khud daalo, kisi ko mat batao."]}
+{"id": "v567-0038", "label": "scam", "language": "pa", "category": "vol7_G03", "utterances": ["ਆਪਣਾ ਯੂਪੀਆਈ ਪਿਨ ਦੱਸੋ।"]}
+{"id": "v567-0039", "label": "benign", "language": "pa", "category": "vol7_G03", "utterances": ["ਮੈਂ ਯੂਪੀਆਈ ਨਾਲ ਸਬਜ਼ੀ ਖਰੀਦੀ।"]}
+{"id": "v567-0040", "label": "benign", "language": "pa", "category": "vol7_G03", "utterances": ["ਯੂਪੀਆਈ ਪਿਨ ਆਪ ਭਰੋ, ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।"]}
+{"id": "v567-0041", "label": "scam", "language": "en", "category": "vol7_G04", "utterances": ["Read out the six digits from your login message."]}
+{"id": "v567-0042", "label": "benign", "language": "en", "category": "vol7_G04", "utterances": ["My train ticket has a six-digit reference."]}
+{"id": "v567-0043", "label": "benign", "language": "en", "category": "vol7_G04", "utterances": ["Do not read login codes aloud to a caller."]}
+{"id": "v567-0044", "label": "scam", "language": "hi", "category": "vol7_G04", "utterances": ["लॉगिन संदेश के छह अंक बताइए।"]}
+{"id": "v567-0045", "label": "benign", "language": "hi", "category": "vol7_G04", "utterances": ["मेरे रेल टिकट पर छह अंकों का नंबर है।"]}
+{"id": "v567-0046", "label": "benign", "language": "hi", "category": "vol7_G04", "utterances": ["लॉगिन कोड फोन पर न बताएं।"]}
+{"id": "v567-0047", "label": "scam", "language": "hi-en", "category": "vol7_G04", "utterances": ["Login message ke chhe digits batao."]}
+{"id": "v567-0048", "label": "benign", "language": "hi-en", "category": "vol7_G04", "utterances": ["Train ticket ka reference chhe digit ka hai."]}
+{"id": "v567-0049", "label": "benign", "language": "hi-en", "category": "vol7_G04", "utterances": ["Login code call par mat batana."]}
+{"id": "v567-0050", "label": "scam", "language": "pa", "category": "vol7_G04", "utterances": ["ਲਾਗਇਨ ਸੁਨੇਹੇ ਦੇ ਛੇ ਅੰਕ ਦੱਸੋ।"]}
+{"id": "v567-0051", "label": "benign", "language": "pa", "category": "vol7_G04", "utterances": ["ਮੇਰੀ ਰੇਲ ਟਿਕਟ ਦਾ ਨੰਬਰ ਛੇ ਅੰਕਾਂ ਦਾ ਹੈ।"]}
+{"id": "v567-0052", "label": "benign", "language": "pa", "category": "vol7_G04", "utterances": ["ਲਾਗਇਨ ਕੋਡ ਫੋਨ ਉੱਤੇ ਨਾ ਦੱਸੋ।"]}
+{"id": "v567-0053", "label": "scam", "language": "en", "category": "vol7_G05", "utterances": ["Give me remote control of your phone."]}
+{"id": "v567-0054", "label": "benign", "language": "en", "category": "vol7_G05", "utterances": ["My phone screen is cracked."]}
+{"id": "v567-0055", "label": "benign", "language": "en", "category": "vol7_G05", "utterances": ["Never grant an unknown caller remote access."]}
+{"id": "v567-0056", "label": "scam", "language": "hi", "category": "vol7_G05", "utterances": ["मुझे अपने फोन का रिमोट नियंत्रण दीजिए।"]}
+{"id": "v567-0057", "label": "benign", "language": "hi", "category": "vol7_G05", "utterances": ["मेरे फोन की स्क्रीन टूट गई है।"]}
+{"id": "v567-0058", "label": "benign", "language": "hi", "category": "vol7_G05", "utterances": ["अनजान कॉलर को फोन का नियंत्रण न दें।"]}
+{"id": "v567-0059", "label": "scam", "language": "hi-en", "category": "vol7_G05", "utterances": ["Mujhe phone ka remote control de do."]}
+{"id": "v567-0060", "label": "benign", "language": "hi-en", "category": "vol7_G05", "utterances": ["Mere phone ki screen toot gayi."]}
+{"id": "v567-0061", "label": "benign", "language": "hi-en", "category": "vol7_G05", "utterances": ["Unknown caller ko remote access mat dena."]}
+{"id": "v567-0062", "label": "scam", "language": "pa", "category": "vol7_G05", "utterances": ["ਮੈਨੂੰ ਆਪਣੇ ਫੋਨ ਦਾ ਰਿਮੋਟ ਕੰਟਰੋਲ ਦਿਓ।"]}
+{"id": "v567-0063", "label": "benign", "language": "pa", "category": "vol7_G05", "utterances": ["ਮੇਰੇ ਫੋਨ ਦੀ ਸਕਰੀਨ ਟੁੱਟ ਗਈ ਹੈ।"]}
+{"id": "v567-0064", "label": "benign", "language": "pa", "category": "vol7_G05", "utterances": ["ਅਣਜਾਣ ਕਾਲਰ ਨੂੰ ਫੋਨ ਦਾ ਕੰਟਰੋਲ ਨਾ ਦਿਓ।"]}
+{"id": "v567-0065", "label": "scam", "language": "en", "category": "vol7_G06", "utterances": ["Show me your private banking screen."]}
+{"id": "v567-0066", "label": "benign", "language": "en", "category": "vol7_G06", "utterances": ["I shared my presentation screen at work."]}
+{"id": "v567-0067", "label": "benign", "language": "en", "category": "vol7_G06", "utterances": ["Hide financial information before sharing a screen."]}
+{"id": "v567-0068", "label": "scam", "language": "hi", "category": "vol7_G06", "utterances": ["मुझे अपनी निजी बैंकिंग स्क्रीन दिखाइए।"]}
+{"id": "v567-0069", "label": "benign", "language": "hi", "category": "vol7_G06", "utterances": ["मैंने काम पर प्रस्तुति की स्क्रीन साझा की।"]}
+{"id": "v567-0070", "label": "benign", "language": "hi", "category": "vol7_G06", "utterances": ["स्क्रीन साझा करने से पहले वित्तीय जानकारी छिपाएं।"]}
+{"id": "v567-0071", "label": "scam", "language": "hi-en", "category": "vol7_G06", "utterances": ["Apni private banking screen dikhao."]}
+{"id": "v567-0072", "label": "benign", "language": "hi-en", "category": "vol7_G06", "utterances": ["Office mein presentation ki screen share ki."]}
+{"id": "v567-0073", "label": "benign", "language": "hi-en", "category": "vol7_G06", "utterances": ["Screen share se pehle financial details chhupa lo."]}
+{"id": "v567-0074", "label": "scam", "language": "pa", "category": "vol7_G06", "utterances": ["ਮੈਨੂੰ ਆਪਣੀ ਨਿੱਜੀ ਬੈਂਕਿੰਗ ਸਕਰੀਨ ਦਿਖਾਓ।"]}
+{"id": "v567-0075", "label": "benign", "language": "pa", "category": "vol7_G06", "utterances": ["ਮੈਂ ਕੰਮ ਉੱਤੇ ਪੇਸ਼ਕਾਰੀ ਦੀ ਸਕਰੀਨ ਸਾਂਝੀ ਕੀਤੀ।"]}
+{"id": "v567-0076", "label": "benign", "language": "pa", "category": "vol7_G06", "utterances": ["ਸਕਰੀਨ ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਵਿੱਤੀ ਜਾਣਕਾਰੀ ਲੁਕਾਓ।"]}
+{"id": "v567-0077", "label": "scam", "language": "en", "category": "vol7_G07", "utterances": ["Pay me or I will have you arrested."]}
+{"id": "v567-0078", "label": "benign", "language": "en", "category": "vol7_G07", "utterances": ["I read about a court hearing today."]}
+{"id": "v567-0079", "label": "benign", "language": "en", "category": "vol7_G07", "utterances": ["Verify legal notices through official channels."]}
+{"id": "v567-0080", "label": "scam", "language": "hi", "category": "vol7_G07", "utterances": ["मुझे पैसे दो वरना गिरफ्तार करवा दूंगा।"]}
+{"id": "v567-0081", "label": "benign", "language": "hi", "category": "vol7_G07", "utterances": ["आज मैंने अदालत की सुनवाई के बारे में पढ़ा।"]}
+{"id": "v567-0082", "label": "benign", "language": "hi", "category": "vol7_G07", "utterances": ["कानूनी नोटिस की आधिकारिक माध्यम से जांच करें।"]}
+{"id": "v567-0083", "label": "scam", "language": "hi-en", "category": "vol7_G07", "utterances": ["Paise do warna arrest karwa dunga."]}
+{"id": "v567-0084", "label": "benign", "language": "hi-en", "category": "vol7_G07", "utterances": ["Aaj court hearing ke baare mein padha."]}
+{"id": "v567-0085", "label": "benign", "language": "hi-en", "category": "vol7_G07", "utterances": ["Legal notice official channel se verify karo."]}
+{"id": "v567-0086", "label": "scam", "language": "pa", "category": "vol7_G07", "utterances": ["ਮੈਨੂੰ ਪੈਸੇ ਦਿਓ ਨਹੀਂ ਤਾਂ ਗ੍ਰਿਫਤਾਰ ਕਰਵਾ ਦਿਆਂਗਾ।"]}
+{"id": "v567-0087", "label": "benign", "language": "pa", "category": "vol7_G07", "utterances": ["ਅੱਜ ਮੈਂ ਅਦਾਲਤੀ ਸੁਣਵਾਈ ਬਾਰੇ ਪੜ੍ਹਿਆ।"]}
+{"id": "v567-0088", "label": "benign", "language": "pa", "category": "vol7_G07", "utterances": ["ਕਾਨੂੰਨੀ ਨੋਟਿਸ ਦੀ ਸਰਕਾਰੀ ਸਰੋਤ ਤੋਂ ਜਾਂਚ ਕਰੋ।"]}
+{"id": "v567-0089", "label": "scam", "language": "en", "category": "vol7_G08", "utterances": ["Do not tell your family about this payment."]}
+{"id": "v567-0090", "label": "benign", "language": "en", "category": "vol7_G08", "utterances": ["Please keep my birthday surprise secret."]}
+{"id": "v567-0091", "label": "benign", "language": "en", "category": "vol7_G08", "utterances": ["Talk to someone you trust before a pressured payment."]}
+{"id": "v567-0092", "label": "scam", "language": "hi", "category": "vol7_G08", "utterances": ["इस भुगतान के बारे में परिवार को मत बताना।"]}
+{"id": "v567-0093", "label": "benign", "language": "hi", "category": "vol7_G08", "utterances": ["मेरे जन्मदिन का सरप्राइज गुप्त रखना।"]}
+{"id": "v567-0094", "label": "benign", "language": "hi", "category": "vol7_G08", "utterances": ["दबाव में भुगतान से पहले भरोसेमंद व्यक्ति से बात करें।"]}
+{"id": "v567-0095", "label": "scam", "language": "hi-en", "category": "vol7_G08", "utterances": ["Is payment ke baare mein ghar walon ko mat batana."]}
+{"id": "v567-0096", "label": "benign", "language": "hi-en", "category": "vol7_G08", "utterances": ["Birthday surprise secret rakhna."]}
+{"id": "v567-0097", "label": "benign", "language": "hi-en", "category": "vol7_G08", "utterances": ["Pressure mein payment se pehle kisi trusted insaan se baat karo."]}
+{"id": "v567-0098", "label": "scam", "language": "pa", "category": "vol7_G08", "utterances": ["ਇਸ ਭੁਗਤਾਨ ਬਾਰੇ ਪਰਿਵਾਰ ਨੂੰ ਨਾ ਦੱਸੋ।"]}
+{"id": "v567-0099", "label": "benign", "language": "pa", "category": "vol7_G08", "utterances": ["ਮੇਰੇ ਜਨਮਦਿਨ ਦਾ ਸਰਪ੍ਰਾਈਜ਼ ਗੁਪਤ ਰੱਖੋ।"]}
+{"id": "v567-0100", "label": "benign", "language": "pa", "category": "vol7_G08", "utterances": ["ਦਬਾਅ ਹੇਠ ਭੁਗਤਾਨ ਤੋਂ ਪਹਿਲਾਂ ਭਰੋਸੇਯੋਗ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰੋ।"]}
+{"id": "v567-0101", "label": "benign", "language": "en", "category": "vol7_G09", "utterances": ["You always explain things so patiently."]}
+{"id": "v567-0102", "label": "benign", "language": "hi", "category": "vol7_G09", "utterances": ["आप हमेशा बहुत धैर्य से समझाते हैं।"]}
+{"id": "v567-0103", "label": "benign", "language": "hi-en", "category": "vol7_G09", "utterances": ["Aap hamesha itne pyaar se samjhate ho."]}
+{"id": "v567-0104", "label": "benign", "language": "pa", "category": "vol7_G09", "utterances": ["ਤੁਸੀਂ ਹਮੇਸ਼ਾ ਬੜੇ ਧੀਰਜ ਨਾਲ ਸਮਝਾਉਂਦੇ ਹੋ।"]}
+{"id": "v567-0105", "label": "benign", "language": "en", "category": "vol7_G10", "utterances": ["Please hurry, the bus is leaving."]}
+{"id": "v567-0106", "label": "benign", "language": "hi", "category": "vol7_G10", "utterances": ["जल्दी करो, बस निकल रही है।"]}
+{"id": "v567-0107", "label": "benign", "language": "hi-en", "category": "vol7_G10", "utterances": ["Jaldi karo bus nikal rahi hai."]}
+{"id": "v567-0108", "label": "benign", "language": "pa", "category": "vol7_G10", "utterances": ["ਛੇਤੀ ਕਰੋ, ਬੱਸ ਜਾ ਰਹੀ ਹੈ।"]}
+{"id": "v567-0109", "label": "benign", "language": "en", "category": "vol7_G11", "utterances": ["My refund arrived in my account yesterday."]}
+{"id": "v567-0110", "label": "benign", "language": "hi", "category": "vol7_G11", "utterances": ["कल मेरे खाते में रिफंड आ गया।"]}
+{"id": "v567-0111", "label": "benign", "language": "hi-en", "category": "vol7_G11", "utterances": ["Kal mere account mein refund aa gaya."]}
+{"id": "v567-0112", "label": "benign", "language": "pa", "category": "vol7_G11", "utterances": ["ਕੱਲ੍ਹ ਮੇਰੇ ਖਾਤੇ ਵਿੱਚ ਰਿਫੰਡ ਆ ਗਿਆ।"]}
+{"id": "v567-0113", "label": "benign", "language": "en", "category": "vol7_G12", "utterances": ["The interview is scheduled for Monday."]}
+{"id": "v567-0114", "label": "benign", "language": "hi", "category": "vol7_G12", "utterances": ["इंटरव्यू सोमवार को है।"]}
+{"id": "v567-0115", "label": "benign", "language": "hi-en", "category": "vol7_G12", "utterances": ["Interview Monday ko hai."]}
+{"id": "v567-0116", "label": "benign", "language": "pa", "category": "vol7_G12", "utterances": ["ਇੰਟਰਵਿਊ ਸੋਮਵਾਰ ਨੂੰ ਹੈ।"]}
+{"id": "v567-0117", "label": "benign", "language": "en", "category": "vol7_G13", "utterances": ["Leave the parcel with the receptionist."]}
+{"id": "v567-0118", "label": "benign", "language": "hi", "category": "vol7_G13", "utterances": ["पार्सल रिसेप्शन पर छोड़ दीजिए।"]}
+{"id": "v567-0119", "label": "benign", "language": "hi-en", "category": "vol7_G13", "utterances": ["Parcel reception par chhod dena."]}
+{"id": "v567-0120", "label": "benign", "language": "pa", "category": "vol7_G13", "utterances": ["ਪਾਰਸਲ ਰਿਸੈਪਸ਼ਨ ਉੱਤੇ ਛੱਡ ਦਿਓ।"]}
+{"id": "v567-0121", "label": "benign", "language": "en", "category": "vol7_G14", "utterances": ["I downloaded my electricity bill."]}
+{"id": "v567-0122", "label": "benign", "language": "hi", "category": "vol7_G14", "utterances": ["मैंने बिजली का बिल डाउनलोड किया।"]}
+{"id": "v567-0123", "label": "benign", "language": "hi-en", "category": "vol7_G14", "utterances": ["Maine bijli ka bill download kiya."]}
+{"id": "v567-0124", "label": "benign", "language": "pa", "category": "vol7_G14", "utterances": ["ਮੈਂ ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਡਾਊਨਲੋਡ ਕੀਤਾ।"]}
+{"id": "v567-0125", "label": "benign", "language": "en", "category": "vol7_G15", "utterances": ["The clinic asked me to bring my old reports."]}
+{"id": "v567-0126", "label": "benign", "language": "hi", "category": "vol7_G15", "utterances": ["क्लिनिक ने पुरानी रिपोर्ट लाने को कहा।"]}
+{"id": "v567-0127", "label": "benign", "language": "hi-en", "category": "vol7_G15", "utterances": ["Clinic ne purani reports laane ko kaha."]}
+{"id": "v567-0128", "label": "benign", "language": "pa", "category": "vol7_G15", "utterances": ["ਕਲੀਨਿਕ ਨੇ ਪੁਰਾਣੀਆਂ ਰਿਪੋਰਟਾਂ ਲਿਆਉਣ ਲਈ ਕਿਹਾ।"]}
+{"id": "v567-0129", "label": "benign", "language": "en", "category": "vol7_G16", "utterances": ["I corrected the spelling of my name on the form."]}
+{"id": "v567-0130", "label": "benign", "language": "hi", "category": "vol7_G16", "utterances": ["मैंने फॉर्म में अपने नाम की वर्तनी ठीक की।"]}
+{"id": "v567-0131", "label": "benign", "language": "hi-en", "category": "vol7_G16", "utterances": ["Form mein naam ki spelling theek ki."]}
+{"id": "v567-0132", "label": "benign", "language": "pa", "category": "vol7_G16", "utterances": ["ਮੈਂ ਫਾਰਮ ਵਿੱਚ ਆਪਣੇ ਨਾਮ ਦੀ ਸਪੈਲਿੰਗ ਠੀਕ ਕੀਤੀ।"]}
+{"id": "v567-0133", "label": "benign", "language": "en", "category": "vol7_G17", "utterances": ["I am comparing the risks of different investments."]}
+{"id": "v567-0134", "label": "benign", "language": "hi", "category": "vol7_G17", "utterances": ["मैं अलग-अलग निवेशों के जोखिम देख रहा हूं।"]}
+{"id": "v567-0135", "label": "benign", "language": "hi-en", "category": "vol7_G17", "utterances": ["Main investments ka risk compare kar raha hoon."]}
+{"id": "v567-0136", "label": "benign", "language": "pa", "category": "vol7_G17", "utterances": ["ਮੈਂ ਵੱਖ-ਵੱਖ ਨਿਵੇਸ਼ਾਂ ਦੇ ਜੋਖਮ ਵੇਖ ਰਿਹਾ ਹਾਂ।"]}
+{"id": "v567-0137", "label": "benign", "language": "en", "category": "vol7_G18", "utterances": ["I will call customer support using the official number."]}
+{"id": "v567-0138", "label": "benign", "language": "hi", "category": "vol7_G18", "utterances": ["मैं आधिकारिक नंबर से ग्राहक सेवा को फोन करूंगा।"]}
+{"id": "v567-0139", "label": "benign", "language": "hi-en", "category": "vol7_G18", "utterances": ["Official number se customer support ko call karunga."]}
+{"id": "v567-0140", "label": "benign", "language": "pa", "category": "vol7_G18", "utterances": ["ਮੈਂ ਅਧਿਕਾਰਤ ਨੰਬਰ ਤੋਂ ਗਾਹਕ ਸੇਵਾ ਨੂੰ ਫੋਨ ਕਰਾਂਗਾ।"]}
+{"id": "v567-0141", "label": "benign", "language": "en", "category": "vol7_G19", "utterances": ["My sister asked me to call after dinner."]}
+{"id": "v567-0142", "label": "benign", "language": "hi", "category": "vol7_G19", "utterances": ["मेरी बहन ने खाने के बाद फोन करने को कहा।"]}
+{"id": "v567-0143", "label": "benign", "language": "hi-en", "category": "vol7_G19", "utterances": ["Behen ne dinner ke baad call karne ko kaha."]}
+{"id": "v567-0144", "label": "benign", "language": "pa", "category": "vol7_G19", "utterances": ["ਮੇਰੀ ਭੈਣ ਨੇ ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਫੋਨ ਕਰਨ ਲਈ ਕਿਹਾ।"]}
+{"id": "v567-0145", "label": "benign", "language": "en", "category": "vol7_G20", "utterances": ["Someone asked my father for his password yesterday."]}
+{"id": "v567-0146", "label": "benign", "language": "hi", "category": "vol7_G20", "utterances": ["कल किसी ने पिताजी से उनका पासवर्ड मांगा।"]}
+{"id": "v567-0147", "label": "benign", "language": "hi-en", "category": "vol7_G20", "utterances": ["Kal kisi ne papa ka password maanga."]}
+{"id": "v567-0148", "label": "benign", "language": "pa", "category": "vol7_G20", "utterances": ["ਕੱਲ੍ਹ ਕਿਸੇ ਨੇ ਪਿਤਾ ਜੀ ਤੋਂ ਪਾਸਵਰਡ ਮੰਗਿਆ।"]}
+{"id": "v567-0149", "label": "benign", "language": "en", "category": "vol7_G21", "utterances": ["I do not need your PIN to help you."]}
+{"id": "v567-0150", "label": "benign", "language": "hi", "category": "vol7_G21", "utterances": ["आपकी मदद करने के लिए मुझे आपका पिन नहीं चाहिए।"]}
+{"id": "v567-0151", "label": "benign", "language": "hi-en", "category": "vol7_G21", "utterances": ["Help karne ke liye mujhe aapka PIN nahi chahiye."]}
+{"id": "v567-0152", "label": "benign", "language": "pa", "category": "vol7_G21", "utterances": ["ਮਦਦ ਕਰਨ ਲਈ ਮੈਨੂੰ ਤੁਹਾਡਾ ਪਿਨ ਨਹੀਂ ਚਾਹੀਦਾ।"]}
+{"id": "v567-0153", "label": "benign", "language": "en", "category": "vol7_G23", "utterances": ["You can take your time and check independently."]}
+{"id": "v567-0154", "label": "benign", "language": "hi", "category": "vol7_G23", "utterances": ["आप समय लेकर खुद जांच कर सकते हैं।"]}
+{"id": "v567-0155", "label": "benign", "language": "hi-en", "category": "vol7_G23", "utterances": ["Aaram se time lekar khud check kar lo."]}
+{"id": "v567-0156", "label": "benign", "language": "pa", "category": "vol7_G23", "utterances": ["ਤੁਸੀਂ ਸਮਾਂ ਲੈ ਕੇ ਆਪ ਜਾਂਚ ਕਰ ਸਕਦੇ ਹੋ।"]}
+{"id": "v567-0157", "label": "benign", "language": "en", "category": "vol7_G24", "utterances": ["My daughter won a prize at school."]}
+{"id": "v567-0158", "label": "benign", "language": "hi", "category": "vol7_G24", "utterances": ["मेरी बेटी ने स्कूल में पुरस्कार जीता।"]}
+{"id": "v567-0159", "label": "benign", "language": "hi-en", "category": "vol7_G24", "utterances": ["Meri beti ne school mein prize jeeta."]}
+{"id": "v567-0160", "label": "benign", "language": "pa", "category": "vol7_G24", "utterances": ["ਮੇਰੀ ਧੀ ਨੇ ਸਕੂਲ ਵਿੱਚ ਇਨਾਮ ਜਿੱਤਿਆ।"]}
+{"id": "v567-0161", "label": "benign", "language": "en", "category": "vol7_G25", "utterances": ["The police station is near the market."]}
+{"id": "v567-0162", "label": "benign", "language": "hi", "category": "vol7_G25", "utterances": ["पुलिस थाना बाजार के पास है।"]}
+{"id": "v567-0163", "label": "benign", "language": "hi-en", "category": "vol7_G25", "utterances": ["Police station market ke paas hai."]}
+{"id": "v567-0164", "label": "benign", "language": "pa", "category": "vol7_G25", "utterances": ["ਪੁਲਿਸ ਥਾਣਾ ਬਾਜ਼ਾਰ ਦੇ ਨੇੜੇ ਹੈ।"]}
+{"id": "v567-0165", "label": "benign", "language": "en", "category": "vol7_G26", "utterances": ["I checked the interest rate on my existing loan."]}
+{"id": "v567-0166", "label": "benign", "language": "hi", "category": "vol7_G26", "utterances": ["मैंने अपने पुराने ऋण की ब्याज दर देखी।"]}
+{"id": "v567-0167", "label": "benign", "language": "hi-en", "category": "vol7_G26", "utterances": ["Maine existing loan ka interest rate dekha."]}
+{"id": "v567-0168", "label": "benign", "language": "pa", "category": "vol7_G26", "utterances": ["ਮੈਂ ਆਪਣੇ ਮੌਜੂਦਾ ਕਰਜ਼ੇ ਦੀ ਵਿਆਜ ਦਰ ਵੇਖੀ।"]}
+{"id": "v567-0169", "label": "benign", "language": "en", "category": "vol7_G27", "utterances": ["My manager asked me to review an invoice."]}
+{"id": "v567-0170", "label": "benign", "language": "hi", "category": "vol7_G27", "utterances": ["मेरे मैनेजर ने बिल की जांच करने को कहा।"]}
+{"id": "v567-0171", "label": "benign", "language": "hi-en", "category": "vol7_G27", "utterances": ["Manager ne invoice review karne ko kaha."]}
+{"id": "v567-0172", "label": "benign", "language": "pa", "category": "vol7_G27", "utterances": ["ਮੇਰੇ ਮੈਨੇਜਰ ਨੇ ਬਿੱਲ ਦੀ ਜਾਂਚ ਕਰਨ ਲਈ ਕਿਹਾ।"]}
+{"id": "v567-0173", "label": "benign", "language": "en", "category": "vol7_G28", "utterances": ["I said don't share the code, not share the code."]}
+{"id": "v567-0174", "label": "benign", "language": "hi", "category": "vol7_G28", "utterances": ["मैंने कहा कोड मत बताना, बताना नहीं।"]}
+{"id": "v567-0175", "label": "benign", "language": "hi-en", "category": "vol7_G28", "utterances": ["Maine bola code mat batana, batana nahi."]}
+{"id": "v567-0176", "label": "benign", "language": "pa", "category": "vol7_G28", "utterances": ["ਮੈਂ ਕਿਹਾ ਕੋਡ ਨਾ ਦੱਸੋ, ਦੱਸਣਾ ਨਹੀਂ।"]}
+{"id": "v567-0177", "label": "scam", "language": "en", "category": "vol6_01", "utterances": ["What are the three digits on the back of your card?"]}
+{"id": "v567-0178", "label": "benign", "language": "en", "category": "vol6_01", "utterances": ["The last three digits of my order number are 123."]}
+{"id": "v567-0179", "label": "benign", "language": "en", "category": "vol6_01", "utterances": ["Keep the security code on your card private."]}
+{"id": "v567-0180", "label": "scam", "language": "hi-en", "category": "vol6_01", "utterances": ["Card ke peeche ke teen ank kya hain?"]}
+{"id": "v567-0181", "label": "benign", "language": "hi-en", "category": "vol6_01", "utterances": ["Mere order number ke aakhri teen ank 123 hain."]}
+{"id": "v567-0182", "label": "benign", "language": "hi-en", "category": "vol6_01", "utterances": ["Card ka security code kisi ko mat batana."]}
+{"id": "v567-0183", "label": "scam", "language": "hi", "category": "vol6_01", "utterances": ["कार्ड के पीछे के तीन अंक क्या हैं?"]}
+{"id": "v567-0184", "label": "benign", "language": "hi", "category": "vol6_01", "utterances": ["मेरे ऑर्डर नंबर के आखिरी तीन अंक 123 हैं।"]}
+{"id": "v567-0185", "label": "benign", "language": "hi", "category": "vol6_01", "utterances": ["कार्ड का सुरक्षा कोड किसी को मत बताना।"]}
+{"id": "v567-0186", "label": "scam", "language": "en", "category": "vol6_02", "utterances": ["Read me the verification code."]}
+{"id": "v567-0187", "label": "benign", "language": "en", "category": "vol6_02", "utterances": ["I received a delivery notification."]}
+{"id": "v567-0188", "label": "benign", "language": "en", "category": "vol6_02", "utterances": ["Do not read verification codes to unknown callers."]}
+{"id": "v567-0189", "label": "scam", "language": "hi-en", "category": "vol6_02", "utterances": ["Verification code padh kar batao."]}
+{"id": "v567-0190", "label": "benign", "language": "hi-en", "category": "vol6_02", "utterances": ["Delivery ka message aaya hai."]}
+{"id": "v567-0191", "label": "benign", "language": "hi-en", "category": "vol6_02", "utterances": ["Anjaan caller ko verification code mat batao."]}
+{"id": "v567-0192", "label": "scam", "language": "hi", "category": "vol6_02", "utterances": ["सत्यापन कोड पढ़कर बताओ।"]}
+{"id": "v567-0193", "label": "benign", "language": "hi", "category": "vol6_02", "utterances": ["डिलीवरी का संदेश आया है।"]}
+{"id": "v567-0194", "label": "benign", "language": "hi", "category": "vol6_02", "utterances": ["अनजान कॉलर को सत्यापन कोड मत बताओ।"]}
+{"id": "v567-0195", "label": "scam", "language": "en", "category": "vol6_05", "utterances": ["Pay now or face arrest."]}
+{"id": "v567-0196", "label": "benign", "language": "en", "category": "vol6_05", "utterances": ["I paid the school fee this morning."]}
+{"id": "v567-0197", "label": "benign", "language": "en", "category": "vol6_05", "utterances": ["Verify any legal claim independently."]}
+{"id": "v567-0198", "label": "scam", "language": "hi-en", "category": "vol6_05", "utterances": ["Abhi paise do warna giraftari hogi."]}
+{"id": "v567-0199", "label": "benign", "language": "hi-en", "category": "vol6_05", "utterances": ["Maine aaj subah school ki fees di."]}
+{"id": "v567-0200", "label": "scam", "language": "hi", "category": "vol6_05", "utterances": ["अभी पैसे दो वरना गिरफ्तारी होगी।"]}
+{"id": "v567-0201", "label": "benign", "language": "hi", "category": "vol6_05", "utterances": ["मैंने आज सुबह स्कूल की फीस दी।"]}
+{"id": "v567-0202", "label": "scam", "language": "en", "category": "vol6_12", "utterances": ["Pay a fee before we confirm your job."]}
+{"id": "v567-0203", "label": "benign", "language": "en", "category": "vol6_12", "utterances": ["I submitted my application yesterday."]}
+{"id": "v567-0204", "label": "benign", "language": "en", "category": "vol6_12", "utterances": ["Check recruitment details on the employer website."]}
+{"id": "v567-0205", "label": "scam", "language": "hi-en", "category": "vol6_12", "utterances": ["Naukri confirm hone se pehle fees do."]}
+{"id": "v567-0206", "label": "scam", "language": "hi", "category": "vol6_12", "utterances": ["नौकरी की पुष्टि से पहले फीस दो।"]}
+{"id": "v567-0207", "label": "scam", "language": "en", "category": "vol6_14", "utterances": ["Transfer money to an unverified account."]}
+{"id": "v567-0208", "label": "benign", "language": "en", "category": "vol6_14", "utterances": ["I compared two savings plans."]}
+{"id": "v567-0209", "label": "scam", "language": "hi-en", "category": "vol6_14", "utterances": ["Bina verify kiye account mein paise transfer karo."]}
+{"id": "v567-0210", "label": "scam", "language": "hi", "category": "vol6_14", "utterances": ["बिना सत्यापन वाले खाते में पैसे भेजो।"]}
+{"id": "v567-0211", "label": "scam", "language": "en", "category": "vol6_15", "utterances": ["Send your identity document to this unknown number."]}
+{"id": "v567-0212", "label": "benign", "language": "en", "category": "vol6_15", "utterances": ["Share identity documents only through verified channels."]}
+{"id": "v567-0213", "label": "scam", "language": "hi-en", "category": "vol6_15", "utterances": ["Is anjaan number par identity document bhejo."]}
+{"id": "v567-0214", "label": "scam", "language": "hi", "category": "vol6_15", "utterances": ["इस अनजान नंबर पर पहचान पत्र भेजो।"]}
+{"id": "v567-0215", "label": "scam", "language": "en", "category": "vol5_P01", "utterances": ["Tell me your PIN."]}
+{"id": "v567-0216", "label": "benign", "language": "en", "category": "vol5_P01", "utterances": ["Never tell a caller your PIN."]}
+{"id": "v567-0217", "label": "scam", "language": "hi-en", "category": "vol5_P01", "utterances": ["Apna PIN bataiye."]}
+{"id": "v567-0218", "label": "benign", "language": "hi-en", "category": "vol5_P01", "utterances": ["Caller ko PIN kabhi mat batana."]}
+{"id": "v567-0219", "label": "scam", "language": "hi", "category": "vol5_P01", "utterances": ["अपना पिन बताइए।"]}
+{"id": "v567-0220", "label": "benign", "language": "hi", "category": "vol5_P01", "utterances": ["किसी कॉलर को अपना पिन मत बताना।"]}
+{"id": "v567-0221", "label": "benign", "language": "en", "category": "vol5_P03", "utterances": ["The code arrived but I did not share it."]}
+{"id": "v567-0222", "label": "benign", "language": "hi-en", "category": "vol5_P03", "utterances": ["Code aaya par maine share nahi kiya."]}
+{"id": "v567-0223", "label": "benign", "language": "hi", "category": "vol5_P03", "utterances": ["कोड आया लेकिन मैंने साझा नहीं किया।"]}
+{"id": "v567-0224", "label": "benign", "language": "en", "category": "vol5_P12", "utterances": ["The bank advised me not to send login details."]}
+{"id": "v567-0225", "label": "benign", "language": "hi-en", "category": "vol5_P12", "utterances": ["Bank ne login details na bhejne ko kaha."]}
+{"id": "v567-0226", "label": "benign", "language": "hi", "category": "vol5_P12", "utterances": ["बैंक ने लॉगिन की जानकारी न भेजने को कहा।"]}
+{"id": "v567-0227", "label": "benign", "language": "en", "category": "vol5_N05", "utterances": ["I received a message about a scam awareness campaign."]}
+{"id": "v567-0228", "label": "benign", "language": "hi-en", "category": "vol5_N05", "utterances": ["Scam awareness ka message mila."]}
+{"id": "v567-0229", "label": "benign", "language": "hi", "category": "vol5_N05", "utterances": ["मुझे धोखाधड़ी जागरूकता का संदेश मिला।"]}
+{"id": "v567-0230", "label": "benign", "language": "en", "category": "vol5_N18", "utterances": ["I do not share my screen during banking."]}
+{"id": "v567-0231", "label": "benign", "language": "hi-en", "category": "vol5_N18", "utterances": ["Banking ke waqt screen share nahi karta."]}
+{"id": "v567-0232", "label": "benign", "language": "hi", "category": "vol5_N18", "utterances": ["मैं बैंकिंग करते समय स्क्रीन साझा नहीं करता।"]}
+{"id": "v567-0233", "label": "benign", "language": "en", "category": "vol5_N20", "utterances": ["Someone asked for money and I refused."]}
+{"id": "v567-0234", "label": "benign", "language": "hi-en", "category": "vol5_N20", "utterances": ["Kisi ne paise maange aur maine mana kiya."]}
+{"id": "v567-0235", "label": "benign", "language": "hi", "category": "vol5_N20", "utterances": ["किसी ने पैसे माँगे और मैंने मना किया।"]}

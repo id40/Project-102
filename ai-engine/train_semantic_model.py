@@ -207,6 +207,12 @@ def main() -> int:
         vol4_samples = load_dataset(vol4_path)
         train_samples = train_samples + vol4_samples * 2
 
+    vol567_path = root / "dataset" / "scam_multilingual_vol5_6_7.jsonl"
+    vol567_samples: List[Tuple[int, str]] = []
+    if vol567_path.exists():
+        vol567_samples = load_dataset(vol567_path)
+        train_samples = train_samples + vol567_samples * 3
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
@@ -259,6 +265,8 @@ def main() -> int:
         eval_split("multilingual_contrasts_8lang", multilingual_contrast_samples)
     if vol4_samples:
         eval_split("realworld_vol4", vol4_samples)
+    if vol567_samples:
+        eval_split("multilingual_vol5_6_7", vol567_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 
