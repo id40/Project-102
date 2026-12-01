@@ -798,17 +798,28 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
         )
 
         uiState.update { cur ->
+            val peakScore = maxOf(cur.riskScore, assessment.score)
+            val peakLevel = if (assessment.level.ordinal >= cur.riskLevel.ordinal && assessment.level != RiskLevel.UNKNOWN) {
+                assessment.level
+            } else {
+                cur.riskLevel
+            }
+            val peakArchetype = if (scanResult.archetype != ScamArchetype.BENIGN) {
+                scanResult.archetype
+            } else {
+                cur.archetype
+            }
             cur.copy(
-                riskScore = assessment.score,
-                riskLevel = assessment.level,
-                archetype = scanResult.archetype,
-                reasonCode = assessment.reasonCode,
-                semanticCorroboration = assessment.semanticCorroboration,
+                riskScore = peakScore,
+                riskLevel = peakLevel,
+                archetype = peakArchetype,
+                reasonCode = if (assessment.score >= cur.riskScore) assessment.reasonCode else cur.reasonCode,
+                semanticCorroboration = cur.semanticCorroboration || assessment.semanticCorroboration,
                 latencyMs = scanResult.latencyMs,
-                tacticEvidence = scanResult.tacticEvidence,
+                tacticEvidence = (cur.tacticEvidence + scanResult.tacticEvidence).distinct(),
                 transcripts = cur.transcripts + newTranscript,
                 timeline = cur.timeline + milestone,
-                statusPillLabel = assessment.level.name
+                statusPillLabel = peakLevel.name
             )
         }
 

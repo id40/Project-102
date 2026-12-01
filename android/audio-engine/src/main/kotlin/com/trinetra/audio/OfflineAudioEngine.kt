@@ -266,7 +266,7 @@ class OfflineAudioEngine(
                     continue
                 }
 
-                val chunk = ringBuffer.readChunkOrNull(CHUNK_SAMPLES, CHUNK_SAMPLES)
+                val chunk = ringBuffer.readChunkOrNull(CHUNK_SAMPLES, STEP_SAMPLES)
                 if (chunk == null) {
                     delay(100L)
                     continue
@@ -315,7 +315,8 @@ class OfflineAudioEngine(
 
     companion object {
         const val SAMPLE_RATE_HZ = 16_000
-        const val CHUNK_SAMPLES = (SAMPLE_RATE_HZ * 5) / 2 // 2.5-second inference chunks (2-4s spec) for faster detection
+        const val CHUNK_SAMPLES = SAMPLE_RATE_HZ * 3 // 3.0-second window so sentences aren't cut in half
+        const val STEP_SAMPLES = SAMPLE_RATE_HZ * 2  // 2.0-second hop (1.0s overlap)
         const val READ_FRAME_SAMPLES = 1_600 // 100 ms read frames
         private val NON_SPEECH_TAG_REGEX = Regex("\\[[^\\]]*]|\\([^)]*\\)")
         private val WHITESPACE_REGEX = Regex("\\s+")
