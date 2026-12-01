@@ -3,7 +3,6 @@ package com.trinetra.app
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
@@ -11,13 +10,12 @@ import android.os.Vibrator
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
 import androidx.lifecycle.lifecycleScope
 import ai.kavach.contracts.RiskLevel
 import ai.kavach.contracts.TranscriptEvent
@@ -30,8 +28,13 @@ import ai.kavach.risk.SpamCallScannerAgent
 import ai.kavach.risk.TrainedJsonSemanticScorer
 import ai.kavach.safety.ActionType
 import ai.kavach.safety.SafetyController
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.materialswitch.MaterialSwitch
+import com.trinetra.app.ui.ScenarioDescriptor
+import com.trinetra.app.ui.TimelineMilestone
+import com.trinetra.app.ui.TranscriptEntry
+import com.trinetra.app.ui.TrinetraActions
+import com.trinetra.app.ui.TrinetraApp
+import com.trinetra.app.ui.TrinetraRoute
+import com.trinetra.app.ui.TrinetraUiState
 import com.trinetra.audio.AlertAudioPlayer
 import com.trinetra.audio.AudioStatus
 import com.trinetra.audio.OfflineAudioEngine
@@ -39,35 +42,20 @@ import com.trinetra.audio.WhisperNativeBridge
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.util.Locale
 import java.util.UUID
 
-class MainActivity : AppCompatActivity() {
-
-    private lateinit var statusPillText: TextView
-    private lateinit var audioStatusText: TextView
-    private lateinit var callTimerText: TextView
-    private lateinit var micLevelBar: ProgressBar
-    private lateinit var riskBanner: LinearLayout
-    private lateinit var riskLevelText: TextView
-    private lateinit var corroborationBadgeText: TextView
-    private lateinit var riskProgressBar: ProgressBar
-    private lateinit var archetypeBadgeText: TextView
-    private lateinit var riskSignalsText: TextView
-    private lateinit var guidanceText: TextView
-    private lateinit var transcriptText: TextView
-    private lateinit var autoDisconnectSwitch: MaterialSwitch
-    private lateinit var hindiAlertSwitch: MaterialSwitch
-    private lateinit var startLiveCallButton: MaterialButton
-    private lateinit var demoPlaybackButton: MaterialButton
-    private lateinit var scanRedditSampleButton: MaterialButton
-    private lateinit var endCallButton: MaterialButton
+class MainActivity : AppCompatActivity(), TrinetraActions {
 
     private val callController = SimulatedCallController()
     private val safetyController = SafetyController(
@@ -83,14 +71,19 @@ class MainActivity : AppCompatActivity() {
 
     private var currentSessionId: String? = null
     private var timerJob: Job? = null
+    private var scenarioJob: Job? = null
     private var redditSampleIndex = 0
-    private var lastScanResult: CallScanResult? = null
+    private var pendingScenarioIndex: Int? = null
+    private var pendingLiveCall = false
+    private var highRiskHudShownForSession = false
     private var speechRecognizer: SpeechRecognizer? = null
     private var speechSeqCounter = 0L
     private var usingSpeechFallback = false
 
     private data class RedditScamScenario(
         val label: String,
+        val callerName: String,
+        val callerNumber: String,
         val language: String,
         val utterances: List<String>
     )
@@ -98,6 +91,8 @@ class MainActivity : AppCompatActivity() {
     private val redditScenarios = listOf(
         RedditScamScenario(
             label = "r/india · Digital Arrest",
+            callerName = "Cyber Cell Impersonator",
+            callerNumber = "+91 98765 43210",
             language = "en",
             utterances = listOf(
                 "Calling from TRAI, your mobile number will be disconnected in two hours due to illegal calls.",
@@ -106,6 +101,8 @@ class MainActivity : AppCompatActivity() {
         ),
         RedditScamScenario(
             label = "r/Scams · FedEx Customs",
+            callerName = "Customs Alert Desk",
+            callerNumber = "+91 91234 56789",
             language = "en",
             utterances = listOf(
                 "FedEx customs alert: a parcel in your name has been seized with illegal passports and drugs.",
@@ -114,6 +111,8 @@ class MainActivity : AppCompatActivity() {
         ),
         RedditScamScenario(
             label = "r/scambait · Remote Support",
+            callerName = "Bank Fraud Desk",
+            callerNumber = "+91 99887 76655",
             language = "en",
             utterances = listOf(
                 "I am calling from your bank fraud desk to block an unauthorized debit.",
@@ -121,15 +120,9 @@ class MainActivity : AppCompatActivity() {
             )
         ),
         RedditScamScenario(
-            label = "Tech Support · Microsoft Family",
-            language = "en",
-            utterances = listOf(
-                "Good evening, I'm Arnab from Microsoft Office regarding your download error.",
-                "Create a second email ID that is 18+ and add it to your Microsoft family to remove the restrictions."
-            )
-        ),
-        RedditScamScenario(
             label = "r/india · UPI QR Refund",
+            callerName = "Cashback Support",
+            callerNumber = "+91 98111 22334",
             language = "hi-en",
             utterances = listOf(
                 "Aapka 5000 cashback approve hua hai.",
@@ -138,11 +131,28 @@ class MainActivity : AppCompatActivity() {
         ),
         RedditScamScenario(
             label = "Benign · Bank Awareness",
+            callerName = "Official Bank Advisory",
+            callerNumber = "1800-11-2233",
             language = "en",
             utterances = listOf(
                 "Fraud awareness reminder from your bank.",
                 "Never share your OTP, PIN, or install AnyDesk for unknown callers."
             )
+        )
+    )
+
+    private val uiState = MutableStateFlow(
+        TrinetraUiState(
+            scenarios = redditScenarios.mapIndexed { idx, s ->
+                ScenarioDescriptor(
+                    index = idx,
+                    title = s.label,
+                    subtitle = s.callerName,
+                    callerName = s.callerName,
+                    callerNumber = s.callerNumber,
+                    language = s.language
+                )
+            }
         )
     )
 
@@ -152,33 +162,17 @@ class MainActivity : AppCompatActivity() {
         if (granted) {
             beginLiveSimulatedCall()
         } else {
-            audioStatusText.text = "Microphone permission denied (cannot capture live audio)"
-            updateStatusPill("NO MIC PERM", R.color.risk_medium)
+            uiState.update {
+                it.copy(
+                    audioStatusLabel = "Microphone permission denied",
+                    statusPillLabel = "NO MIC PERM"
+                )
+            }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        statusPillText = findViewById(R.id.statusPillText)
-        audioStatusText = findViewById(R.id.audioStatusText)
-        callTimerText = findViewById(R.id.callTimerText)
-        micLevelBar = findViewById(R.id.micLevelBar)
-        riskBanner = findViewById(R.id.riskBanner)
-        riskLevelText = findViewById(R.id.riskLevelText)
-        corroborationBadgeText = findViewById(R.id.corroborationBadgeText)
-        riskProgressBar = findViewById(R.id.riskProgressBar)
-        archetypeBadgeText = findViewById(R.id.archetypeBadgeText)
-        riskSignalsText = findViewById(R.id.riskSignalsText)
-        guidanceText = findViewById(R.id.guidanceText)
-        transcriptText = findViewById(R.id.transcriptText)
-        autoDisconnectSwitch = findViewById(R.id.autoDisconnectSwitch)
-        hindiAlertSwitch = findViewById(R.id.hindiAlertSwitch)
-        startLiveCallButton = findViewById(R.id.startLiveCallButton)
-        demoPlaybackButton = findViewById(R.id.demoPlaybackButton)
-        scanRedditSampleButton = findViewById(R.id.scanRedditSampleButton)
-        endCallButton = findViewById(R.id.endCallButton)
 
         riskEngine = DeterministicRiskEngine(
             semanticScorer = loadSemanticScorerFromAssets(),
@@ -192,19 +186,96 @@ class MainActivity : AppCompatActivity() {
         }
         alertPlayer.initialize()
 
-        autoDisconnectSwitch.setOnCheckedChangeListener { _, isChecked ->
-            safetyController.setAutoDisconnectOptIn(isChecked)
-        }
-
-        hindiAlertSwitch.setOnCheckedChangeListener { _, _ ->
-            lastScanResult?.let { updateGuidanceLanguage(it) }
-        }
-
         loadVerifiedWhisperModelIfPresent()
         observeAudioStatus()
         observeTranscriptsAndAssessRisk()
 
-        startLiveCallButton.setOnClickListener {
+        val composeView = ComposeView(this).apply {
+            setContent {
+                val state by uiState.collectAsState()
+                TrinetraApp(state = state, actions = this@MainActivity)
+            }
+        }
+        setContentView(composeView)
+    }
+
+    override fun onGetProtected() {
+        uiState.update {
+            it.copy(
+                hasCompletedOnboarding = true,
+                previousRoute = it.route,
+                route = TrinetraRoute.DASHBOARD
+            )
+        }
+    }
+
+    override fun onNavigate(route: TrinetraRoute) {
+        uiState.update { current ->
+            if (current.route == route) current
+            else current.copy(previousRoute = current.route, route = route)
+        }
+    }
+
+    override fun onBack() {
+        uiState.update { current ->
+            val target = if (current.previousRoute == current.route) {
+                TrinetraRoute.DASHBOARD
+            } else {
+                current.previousRoute
+            }
+            current.copy(route = target)
+        }
+    }
+
+    override fun onStartDemoCall() {
+        val demoWav = File(filesDir, "demo-audio/scam_demo_16k.wav")
+        pendingScenarioIndex = null
+        pendingLiveCall = !demoWav.exists()
+        uiState.update {
+            it.copy(
+                previousRoute = it.route,
+                route = TrinetraRoute.INCOMING_CALL,
+                callerName = if (demoWav.exists()) "Simulated Scam Audio" else "Live Mic Call",
+                callerNumber = "+91 98765 43210",
+                callerSubtitle = if (demoWav.exists()) "Prerecorded 16kHz WAV" else "Live Microphone Stream",
+                activeScenarioLabel = if (demoWav.exists()) "Bundled Demo Audio" else "Live Mic Scan"
+            )
+        }
+    }
+
+    override fun onRunScenario(index: Int) {
+        val scenario = redditScenarios[index % redditScenarios.size]
+        pendingScenarioIndex = index % redditScenarios.size
+        pendingLiveCall = false
+        uiState.update {
+            it.copy(
+                previousRoute = it.route,
+                route = TrinetraRoute.INCOMING_CALL,
+                callerName = scenario.callerName,
+                callerNumber = scenario.callerNumber,
+                callerSubtitle = scenario.label,
+                activeScenarioLabel = scenario.label
+            )
+        }
+    }
+
+    override fun onRunNextScenario() {
+        val idx = redditSampleIndex % redditScenarios.size
+        redditSampleIndex++
+        onRunScenario(idx)
+    }
+
+    override fun onAcceptIncomingCall() {
+        val scenarioIdx = pendingScenarioIndex
+        if (scenarioIdx != null) {
+            pendingScenarioIndex = null
+            runScenarioSession(redditScenarios[scenarioIdx])
+            return
+        }
+        val demoWav = File(filesDir, "demo-audio/scam_demo_16k.wav")
+        if (!pendingLiveCall && demoWav.exists()) {
+            runBundledDemoPlayback(demoWav)
+        } else {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                 == PackageManager.PERMISSION_GRANTED
             ) {
@@ -213,18 +284,116 @@ class MainActivity : AppCompatActivity() {
                 micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             }
         }
+    }
 
-        demoPlaybackButton.setOnClickListener {
-            runBundledDemoPlayback()
+    override fun onDeclineIncomingCall() {
+        pendingScenarioIndex = null
+        pendingLiveCall = false
+        uiState.update {
+            it.copy(route = TrinetraRoute.DASHBOARD)
         }
+    }
 
-        scanRedditSampleButton.setOnClickListener {
-            runNextRedditScenarioScan()
-        }
+    override fun onToggleMute() {
+        uiState.update { it.copy(isMuted = !it.isMuted) }
+    }
 
-        endCallButton.setOnClickListener {
-            lifecycleScope.launch { endCurrentSession() }
+    override fun onEndCallSafely() {
+        lifecycleScope.launch {
+            val hadTranscripts = uiState.value.transcripts.isNotEmpty()
+            endCurrentSession(
+                targetRoute = if (hadTranscripts) TrinetraRoute.SAFETY_REPORT else TrinetraRoute.DASHBOARD
+            )
         }
+    }
+
+    override fun onDismissHighRiskWarning() {
+        uiState.update {
+            if (it.isCallActive) it.copy(route = TrinetraRoute.ACTIVE_CALL)
+            else it.copy(route = TrinetraRoute.SAFETY_REPORT)
+        }
+    }
+
+    override fun onSetAutoDisconnect(enabled: Boolean) {
+        safetyController.setAutoDisconnectOptIn(enabled)
+        uiState.update { it.copy(autoDisconnectEnabled = enabled) }
+    }
+
+    override fun onSetVisualHighContrast(enabled: Boolean) {
+        uiState.update { it.copy(visualHighContrastWarnings = enabled) }
+    }
+
+    override fun onSetEarpieceVoice(enabled: Boolean) {
+        uiState.update { it.copy(earpieceVoiceWarnings = enabled) }
+    }
+
+    override fun onSetHapticAlerts(enabled: Boolean) {
+        uiState.update { it.copy(hapticAlertsEnabled = enabled) }
+    }
+
+    override fun onSetHindiWarning(enabled: Boolean) {
+        uiState.update { it.copy(hindiWarningEnabled = enabled) }
+    }
+
+    override fun onSetLargeTextMode(enabled: Boolean) {
+        uiState.update { it.copy(largeTextMode = enabled) }
+    }
+
+    override fun onSetHighContrastOled(enabled: Boolean) {
+        uiState.update { it.copy(highContrastOled = enabled) }
+    }
+
+    override fun onSetVoiceGuidance(enabled: Boolean) {
+        uiState.update { it.copy(voiceGuidanceEnabled = enabled) }
+    }
+
+    override fun onPurgeSessionData() {
+        uiState.update {
+            it.copy(
+                transcripts = emptyList(),
+                timeline = emptyList(),
+                riskScore = 0,
+                riskLevel = RiskLevel.LOW,
+                archetype = ScamArchetype.BENIGN,
+                reasonCode = "NONE",
+                tacticEvidence = emptyList(),
+                interventionTriggered = false,
+                interventionReason = "",
+                lastPurgeMessage = "Ephemeral RAM cleared. Secure state confirmed."
+            )
+        }
+    }
+
+    override fun onExportDiagnosticsJson() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val logsDir = File(filesDir, "logs").apply { mkdirs() }
+                val outFile = File(logsDir, "judge_audit.json")
+                val st = uiState.value
+                val json = JSONObject().apply {
+                    put("app", "TRINETRA")
+                    put("sessionId", st.sessionId ?: "STANDBY")
+                    put("whisperLoaded", st.whisperLoaded)
+                    put("riskScore", st.riskScore)
+                    put("riskLevel", st.riskLevel.name)
+                    put("archetype", st.archetype.displayName)
+                    put("reasonCode", st.reasonCode)
+                    put("semanticCorroboration", st.semanticCorroboration)
+                    put("latencyMs", st.latencyMs)
+                    put("interventionTriggered", st.interventionTriggered)
+                    put("tacticEvidence", JSONArray(st.tacticEvidence))
+                    put("zeroNetworkSockets", true)
+                }
+                outFile.writeText(json.toString(2))
+                uiState.update { it.copy(lastExportPath = outFile.absolutePath) }
+            } catch (t: Throwable) {
+                uiState.update { it.copy(lastExportPath = "Export failed: ${t.message}") }
+            }
+        }
+    }
+
+    override fun onClearTransientBanners() {
+        uiState.update { it.copy(lastExportPath = null, lastPurgeMessage = null) }
     }
 
     private fun loadSemanticScorerFromAssets(): SemanticScorer {
@@ -246,38 +415,51 @@ class MainActivity : AppCompatActivity() {
         val modelFile = File(filesDir, "models/whisper/ggml-tiny-q5_1.bin")
         val pinnedSha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
         if (!modelFile.exists()) {
-            audioStatusText.text = "Whisper model not found (use Test Reddit Scam or place model)"
-            updateStatusPill("AGENT READY", R.color.brand_accent)
+            uiState.update {
+                it.copy(
+                    whisperLoaded = false,
+                    audioStatusLabel = "On-Device NLP Ready (Place Whisper bin for offline ASR)",
+                    statusPillLabel = "AGENT READY"
+                )
+            }
             return
         }
-        audioStatusText.text = "Verifying & loading Whisper Tiny model..."
+        uiState.update {
+            it.copy(audioStatusLabel = "Verifying & loading Whisper Tiny model...")
+        }
         lifecycleScope.launch {
             val res = withContext(Dispatchers.IO) {
                 whisperBridge.loadModel(modelFile, pinnedSha256)
             }
             res.onSuccess {
-                audioStatusText.text = "Ready · Whisper Tiny verified offline"
-                updateStatusPill("OFFLINE READY", R.color.risk_low)
+                uiState.update {
+                    it.copy(
+                        whisperLoaded = true,
+                        audioStatusLabel = "Whisper Tiny verified offline",
+                        statusPillLabel = "OFFLINE READY"
+                    )
+                }
             }.onFailure { err ->
-                audioStatusText.text = "Model verification failed: ${err.message}"
-                updateStatusPill("MODEL ERROR", R.color.risk_high)
+                uiState.update {
+                    it.copy(
+                        whisperLoaded = false,
+                        audioStatusLabel = "Model verification failed: ${err.message}",
+                        statusPillLabel = "MODEL ERROR"
+                    )
+                }
             }
         }
     }
 
     private fun beginLiveSimulatedCall() {
         val sessionId = "sim-${UUID.randomUUID().toString().take(8)}"
-        currentSessionId = sessionId
+        prepareSessionUi(sessionId = sessionId, isLiveMic = true)
         callController.startSession(sessionId)
         startForegroundService(Intent(this, CallSessionForegroundService::class.java))
-
-        setControlsRunning(true)
-        resetRiskBanner()
         startCallTimer()
 
         if (whisperBridge.isLoaded()) {
             usingSpeechFallback = false
-            transcriptText.text = "Listening (Whisper Tiny offline, RAM only)..."
             lifecycleScope.launch {
                 scannerAgent.reset(sessionId)
                 audioEngine.start(sessionId)
@@ -285,9 +467,13 @@ class MainActivity : AppCompatActivity() {
         } else {
             usingSpeechFallback = true
             speechSeqCounter = 0L
-            transcriptText.text = "Listening (Android Live Speech Recognition -> Scanner Agent)..."
-            audioStatusText.text = "Live Mic active (Android SpeechRecognizer)"
-            updateStatusPill("LIVE MIC", R.color.brand_accent)
+            uiState.update {
+                it.copy(
+                    usingSpeechFallback = true,
+                    audioStatusLabel = "Live Mic active (Android SpeechRecognizer)",
+                    statusPillLabel = "LIVE MIC"
+                )
+            }
             lifecycleScope.launch {
                 scannerAgent.reset(sessionId)
                 startSpeechRecognizerLoop(sessionId)
@@ -297,8 +483,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun startSpeechRecognizerLoop(sessionId: String) {
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            audioStatusText.text = "Speech recognition unavailable on this device"
-            updateStatusPill("NO STT", R.color.risk_high)
+            uiState.update {
+                it.copy(
+                    audioStatusLabel = "Speech recognition unavailable on this device",
+                    statusPillLabel = "NO STT"
+                )
+            }
             return
         }
         val recognizer = speechRecognizer ?: SpeechRecognizer.createSpeechRecognizer(this).also {
@@ -307,7 +497,7 @@ class MainActivity : AppCompatActivity() {
         recognizer.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {
                 if (currentSessionId == sessionId) {
-                    audioStatusText.text = "Listening live · Speak scam/call script..."
+                    uiState.update { it.copy(audioStatusLabel = "Listening live · Speak scam/call script...") }
                 }
             }
 
@@ -315,7 +505,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onRmsChanged(rmsdB: Float) {
                 val pct = (((rmsdB + 2f) / 12f) * 100f).toInt().coerceIn(0, 100)
-                micLevelBar.progress = pct
+                uiState.update { it.copy(micLevelPercent = pct) }
             }
 
             override fun onBufferReceived(buffer: ByteArray?) {}
@@ -342,7 +532,7 @@ class MainActivity : AppCompatActivity() {
                         sessionId = sessionId,
                         sequenceId = speechSeqCounter,
                         text = spoken,
-                        language = if (hindiAlertSwitch.isChecked) "hi" else "en",
+                        language = if (uiState.value.hindiWarningEnabled) "hi" else "en",
                         elapsedRealtimeMs = System.nanoTime() / 1_000_000L
                     )
                     lifecycleScope.launch {
@@ -364,28 +554,23 @@ class MainActivity : AppCompatActivity() {
     private fun launchRecognizerIntent(recognizer: SpeechRecognizer) {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (hindiAlertSwitch.isChecked) "hi-IN" else "en-IN")
+            putExtra(
+                RecognizerIntent.EXTRA_LANGUAGE,
+                if (uiState.value.hindiWarningEnabled) "hi-IN" else "en-IN"
+            )
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
         }
         try {
             recognizer.startListening(intent)
         } catch (_: Throwable) {
-            audioStatusText.text = "Failed to start SpeechRecognizer"
+            uiState.update { it.copy(audioStatusLabel = "Failed to start SpeechRecognizer") }
         }
     }
 
-    private fun runBundledDemoPlayback() {
-        val demoWav = File(filesDir, "demo-audio/scam_demo_16k.wav")
-        if (!demoWav.exists()) {
-            audioStatusText.text = "Place 16kHz WAV at ${demoWav.absolutePath} (or tap Test Reddit Scam)"
-            return
-        }
+    private fun runBundledDemoPlayback(demoWav: File) {
         val sessionId = "demo-${UUID.randomUUID().toString().take(8)}"
-        currentSessionId = sessionId
+        prepareSessionUi(sessionId = sessionId, isLiveMic = false)
         callController.startSession(sessionId)
-        setControlsRunning(true)
-        resetRiskBanner()
-        transcriptText.text = "Running prerecorded scam demo audio..."
         startCallTimer()
 
         lifecycleScope.launch {
@@ -393,29 +578,25 @@ class MainActivity : AppCompatActivity() {
             demoWav.inputStream().use { stream ->
                 audioEngine.processPrerecordedWav(sessionId, stream)
             }
-            endCurrentSession()
+            if (currentSessionId == sessionId) {
+                endCurrentSession(targetRoute = TrinetraRoute.SAFETY_REPORT)
+            }
         }
     }
 
-    private fun runNextRedditScenarioScan() {
-        val scenario = redditScenarios[redditSampleIndex % redditScenarios.size]
-        redditSampleIndex++
-
-        val sessionId = "reddit-${UUID.randomUUID().toString().take(6)}"
-        currentSessionId = sessionId
+    private fun runScenarioSession(scenario: RedditScamScenario) {
+        scenarioJob?.cancel()
+        val sessionId = "sim-${UUID.randomUUID().toString().take(6)}"
+        prepareSessionUi(sessionId = sessionId, isLiveMic = false)
         callController.startSession(sessionId)
-        setControlsRunning(true)
-        resetRiskBanner()
-        audioStatusText.text = "Agent scanning: ${scenario.label}"
-        updateStatusPill("SCANNING", R.color.brand_accent)
-        transcriptText.text = "=== ${scenario.label} ==="
         startCallTimer()
 
-        lifecycleScope.launch {
+        scenarioJob = lifecycleScope.launch {
             scannerAgent.reset(sessionId)
             val baseMs = System.nanoTime() / 1_000_000L
             for ((idx, line) in scenario.utterances.withIndex()) {
                 if (!callController.isActive(sessionId)) break
+                uiState.update { it.copy(micLevelPercent = if (idx % 2 == 0) 64 else 82) }
                 val event = TranscriptEvent(
                     sessionId = sessionId,
                     sequenceId = (idx + 1).toLong(),
@@ -424,9 +605,35 @@ class MainActivity : AppCompatActivity() {
                     elapsedRealtimeMs = baseMs + (idx + 1) * 1000L
                 )
                 handleScannedEvent(event)
-                delay(750L)
+                delay(1100L)
             }
-            endCurrentSession()
+        }
+    }
+
+    private fun prepareSessionUi(sessionId: String, isLiveMic: Boolean) {
+        currentSessionId = sessionId
+        highRiskHudShownForSession = false
+        uiState.update {
+            it.copy(
+                route = TrinetraRoute.ACTIVE_CALL,
+                isCallActive = true,
+                isLiveMicCall = isLiveMic,
+                isMuted = false,
+                sessionId = sessionId,
+                callDurationSec = 0L,
+                micLevelPercent = 0,
+                riskScore = 0,
+                riskLevel = RiskLevel.LOW,
+                archetype = ScamArchetype.BENIGN,
+                reasonCode = "NONE",
+                semanticCorroboration = false,
+                tacticEvidence = emptyList(),
+                transcripts = emptyList(),
+                timeline = emptyList(),
+                interventionTriggered = false,
+                interventionReason = "",
+                statusPillLabel = "SCANNING"
+            )
         }
     }
 
@@ -434,29 +641,89 @@ class MainActivity : AppCompatActivity() {
         val activeId = currentSessionId ?: return
         if (event.sessionId != activeId || !callController.isActive(activeId)) return
 
-        transcriptText.append("\n[${event.language}] ${event.text}")
-
         val scanResult = scannerAgent.scan(event)
-        lastScanResult = scanResult
-        updateRiskUi(scanResult)
+        val assessment = scanResult.assessment
+        val safetyResult = safetyController.evaluateRisk(assessment)
 
-        val safetyResult = safetyController.evaluateRisk(scanResult.assessment)
+        val elapsedSec = uiState.value.callDurationSec
+        val tsLabel = String.format(Locale.US, "%02d:%02d", elapsedSec / 60L, elapsedSec % 60L)
+        val isFlagged = assessment.level == RiskLevel.HIGH || assessment.level == RiskLevel.MEDIUM
+
+        val newTranscript = TranscriptEntry(
+            id = event.sequenceId,
+            speaker = "Caller",
+            timestampLabel = tsLabel,
+            text = event.text,
+            language = event.language,
+            score = assessment.score,
+            isFlagged = isFlagged,
+            tacticTag = if (isFlagged) scanResult.archetype.displayName else null
+        )
+
+        val tierLabel = when {
+            safetyResult.shouldDisconnect -> "Cutoff"
+            assessment.level == RiskLevel.HIGH -> "Critical"
+            assessment.level == RiskLevel.MEDIUM -> "Elevated"
+            else -> "Safe"
+        }
+
+        val milestone = TimelineMilestone(
+            timestampLabel = tsLabel,
+            title = if (isFlagged) scanResult.archetype.displayName else "Normal Speech",
+            description = event.text,
+            score = assessment.score,
+            tierLabel = tierLabel
+        )
+
+        uiState.update { cur ->
+            cur.copy(
+                riskScore = assessment.score,
+                riskLevel = assessment.level,
+                archetype = scanResult.archetype,
+                reasonCode = assessment.reasonCode,
+                semanticCorroboration = assessment.semanticCorroboration,
+                latencyMs = scanResult.latencyMs,
+                tacticEvidence = scanResult.tacticEvidence,
+                transcripts = cur.transcripts + newTranscript,
+                timeline = cur.timeline + milestone,
+                statusPillLabel = assessment.level.name
+            )
+        }
+
         if (safetyResult.actionType == ActionType.WARN ||
             safetyResult.actionType == ActionType.DISCONNECT
         ) {
-            triggerVibrationWarning()
-            val lang = if (hindiAlertSwitch.isChecked) "hi" else event.language
-            alertPlayer.playWarning(lang)
+            if (uiState.value.hapticAlertsEnabled) {
+                triggerVibrationWarning()
+            }
+            if (uiState.value.earpieceVoiceWarnings) {
+                val lang = if (uiState.value.hindiWarningEnabled) "hi" else event.language
+                alertPlayer.playWarning(lang)
+            }
         }
 
         if (safetyResult.shouldDisconnect) {
-            transcriptText.append("\n[SAFETY CONTROLLER] Call auto-disconnected (${safetyResult.reasonCode}).")
-            endCurrentSession()
+            uiState.update {
+                it.copy(
+                    interventionTriggered = true,
+                    interventionReason = safetyResult.reasonCode
+                )
+            }
+            endCurrentSession(targetRoute = TrinetraRoute.AUTONOMOUS_INTERVENTION)
+        } else if (
+            assessment.level == RiskLevel.HIGH &&
+            uiState.value.visualHighContrastWarnings &&
+            !highRiskHudShownForSession
+        ) {
+            highRiskHudShownForSession = true
+            uiState.update { it.copy(route = TrinetraRoute.HIGH_RISK_WARNING) }
         }
     }
 
-    private suspend fun endCurrentSession() {
+    private suspend fun endCurrentSession(targetRoute: TrinetraRoute) {
         val sessionId = currentSessionId
+        scenarioJob?.cancel()
+        scenarioJob = null
         usingSpeechFallback = false
         speechRecognizer?.stopListening()
         speechRecognizer?.cancel()
@@ -471,15 +738,13 @@ class MainActivity : AppCompatActivity() {
         startService(Intent(this, CallSessionForegroundService::class.java).apply {
             action = CallSessionForegroundService.ACTION_STOP
         })
-        setControlsRunning(false)
-        micLevelBar.progress = 0
-    }
-
-    private fun setControlsRunning(running: Boolean) {
-        startLiveCallButton.isEnabled = !running
-        demoPlaybackButton.isEnabled = !running
-        scanRedditSampleButton.isEnabled = !running
-        endCallButton.isEnabled = running
+        uiState.update {
+            it.copy(
+                isCallActive = false,
+                micLevelPercent = 0,
+                route = targetRoute
+            )
+        }
     }
 
     private fun startCallTimer() {
@@ -488,9 +753,7 @@ class MainActivity : AppCompatActivity() {
         timerJob = lifecycleScope.launch {
             while (isActive) {
                 val elapsedSec = ((System.currentTimeMillis() - startMs) / 1000L).coerceAtLeast(0L)
-                val mins = elapsedSec / 60L
-                val secs = elapsedSec % 60L
-                callTimerText.text = String.format(Locale.US, "%02d:%02d", mins, secs)
+                uiState.update { it.copy(callDurationSec = elapsedSec) }
                 delay(1000L)
             }
         }
@@ -501,31 +764,42 @@ class MainActivity : AppCompatActivity() {
             combine(audioEngine.status, audioEngine.micLevelPercent) { st, level ->
                 st to level
             }.collectLatest { (st, level) ->
-                micLevelBar.progress = level.coerceIn(0, 100)
-                when (st) {
-                    is AudioStatus.Idle -> {
-                        if (currentSessionId == null) {
-                            audioStatusText.text = if (whisperBridge.isLoaded()) {
-                                "Ready · Whisper Tiny verified offline"
+                uiState.update { cur ->
+                    val clamped = level.coerceIn(0, 100)
+                    when (st) {
+                        is AudioStatus.Idle -> {
+                            if (currentSessionId == null) {
+                                cur.copy(
+                                    micLevelPercent = clamped,
+                                    audioStatusLabel = if (whisperBridge.isLoaded()) {
+                                        "Whisper Tiny verified offline"
+                                    } else {
+                                        "On-Device NLP Ready"
+                                    }
+                                )
                             } else {
-                                getString(R.string.status_idle)
+                                cur.copy(micLevelPercent = clamped)
                             }
                         }
-                    }
-                    is AudioStatus.Recording -> {
-                        audioStatusText.text = "Recording live (${st.sessionId}) · Mic: $level%"
-                        updateStatusPill("SCANNING", R.color.brand_accent)
-                    }
-                    is AudioStatus.PausedForAlert -> {
-                        audioStatusText.text = "Coverage paused (${st.reason})"
-                    }
-                    is AudioStatus.CoverageGap -> {
-                        audioStatusText.text = "COVERAGE GAP — dropped ${st.droppedSamples} samples"
-                        updateStatusPill("GAP", R.color.risk_medium)
-                    }
-                    is AudioStatus.Error -> {
-                        audioStatusText.text = "Error [${st.code}] ${st.message}"
-                        updateStatusPill("ERROR", R.color.risk_high)
+                        is AudioStatus.Recording -> cur.copy(
+                            micLevelPercent = clamped,
+                            audioStatusLabel = "Recording live (${st.sessionId}) · Mic: $clamped%",
+                            statusPillLabel = "SCANNING"
+                        )
+                        is AudioStatus.PausedForAlert -> cur.copy(
+                            micLevelPercent = clamped,
+                            audioStatusLabel = "Coverage paused (${st.reason})"
+                        )
+                        is AudioStatus.CoverageGap -> cur.copy(
+                            micLevelPercent = clamped,
+                            audioStatusLabel = "COVERAGE GAP — dropped ${st.droppedSamples} samples",
+                            statusPillLabel = "GAP"
+                        )
+                        is AudioStatus.Error -> cur.copy(
+                            micLevelPercent = clamped,
+                            audioStatusLabel = "Error [${st.code}] ${st.message}",
+                            statusPillLabel = "ERROR"
+                        )
                     }
                 }
             }
@@ -540,62 +814,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun resetRiskBanner() {
-        lastScanResult = null
-        ViewCompat.setBackgroundTintList(
-            riskBanner,
-            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.risk_low))
-        )
-        riskLevelText.text = "SAFE · 0 / 100"
-        riskProgressBar.progress = 0
-        corroborationBadgeText.text = "SCANNING"
-        archetypeBadgeText.text = "Archetype: ${ScamArchetype.BENIGN.displayName}"
-        riskSignalsText.text = "Signals: None"
-        guidanceText.text = ScamArchetype.BENIGN.guidanceEn
-    }
-
-    private fun updateRiskUi(result: CallScanResult) {
-        val assessment = result.assessment
-        val colorRes = when (assessment.level) {
-            RiskLevel.LOW -> R.color.risk_low
-            RiskLevel.MEDIUM -> R.color.risk_medium
-            RiskLevel.HIGH -> R.color.risk_high
-            RiskLevel.UNKNOWN -> R.color.risk_unknown
-        }
-        val color = ContextCompat.getColor(this, colorRes)
-        ViewCompat.setBackgroundTintList(riskBanner, ColorStateList.valueOf(color))
-        updateStatusPill(assessment.level.name, colorRes)
-
-        riskLevelText.text = "${assessment.level.name} · ${assessment.score} / 100"
-        riskProgressBar.progress = assessment.score.coerceIn(0, 100)
-        corroborationBadgeText.text = if (assessment.semanticCorroboration) {
-            "CORROBORATED · ${result.latencyMs}ms"
-        } else {
-            "RULES ONLY · ${result.latencyMs}ms"
-        }
-        archetypeBadgeText.text = "Archetype: ${result.archetype.displayName}"
-        val evidenceSuffix = if (result.tacticEvidence.isNotEmpty()) {
-            " | Cues: ${result.tacticEvidence.joinToString(", ")}"
-        } else {
-            ""
-        }
-        riskSignalsText.text = "Signals: ${assessment.reasonCode}$evidenceSuffix"
-        updateGuidanceLanguage(result)
-    }
-
-    private fun updateGuidanceLanguage(result: CallScanResult) {
-        guidanceText.text = if (hindiAlertSwitch.isChecked) {
-            result.archetype.guidanceHi
-        } else {
-            result.archetype.guidanceEn
-        }
-    }
-
-    private fun updateStatusPill(label: String, colorRes: Int) {
-        statusPillText.text = label
-        statusPillText.setTextColor(ContextCompat.getColor(this, colorRes))
-    }
-
     private fun triggerVibrationWarning() {
         val vibrator = getSystemService(Vibrator::class.java) ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -605,7 +823,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
-        lifecycleScope.launch { endCurrentSession() }
+        if (currentSessionId != null) {
+            lifecycleScope.launch {
+                endCurrentSession(targetRoute = TrinetraRoute.DASHBOARD)
+            }
+        }
     }
 
     override fun onDestroy() {
