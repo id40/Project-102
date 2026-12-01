@@ -1,6 +1,7 @@
 package com.trinetra.app
 
 import android.Manifest
+import android.app.role.RoleManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -156,6 +157,23 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
         )
     )
 
+    private lateinit var cellularCallMonitor: CellularCallMonitor
+    @Volatile
+    private var isCellularSessionActive = false
+
+    private val companionPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        if (results[Manifest.permission.READ_PHONE_STATE] == true) {
+            cellularCallMonitor.start()
+        }
+        requestCallScreeningRoleIfNeeded()
+    }
+
+    private val callScreeningRoleLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { /* Role grant result handled by system */ }
+
     private val micPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -187,8 +205,11 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
         alertPlayer.initialize()
 
         loadVerifiedWhisperModelIfPresent()
+        cellularCallMonitor = CellularCallMonitor(applicationContext)
+        cellularCallMonitor.start()
         observeAudioStatus()
         observeTranscriptsAndAssessRisk()
+        observeCellularCalls()
 
         val composeView = ComposeView(this).apply {
             setContent {
@@ -206,6 +227,86 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
                 previousRoute = it.route,
                 route = TrinetraRoute.DASHBOARD
             )
+        }
+        requestCompanionPermissions()
+    }
+
+    private fun requestCompanionPermissions() {
+        val needed = mutableListOf<String>()
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            needed += Manifest.permission.RECORD_AUDIO
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            needed += Manifest.permission.READ_PHONE_STATE
+        }
+        if (needed.isNotEmpty()) {
+            companionPermissionsLauncher.launch(needed.toTypedArray())
+        } else {
+            cellularCallMonitor.start()
+            requestCallScreeningRoleIfNeeded()
+        }
+    }
+
+    private fun requestCallScreeningRoleIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val roleManager = getSystemService(RoleManager::class.java) ?: return
+            if (roleManager.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING) &&
+                !roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
+            ) {
+                callScreeningRoleLauncher.launch(
+                    roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)
+                )
+            }
+        }
+    }
+
+    private fun observeCellularCalls() {
+        lifecycleScope.launch {
+            CellularCallBridge.events.collectLatest { event ->
+                when (event) {
+                    is CellularCallEvent.Ringing -> {
+                        uiState.update {
+                            it.copy(
+                                previousRoute = it.route,
+                                route = TrinetraRoute.INCOMING_CALL,
+                                callerName = "Incoming Cellular Call",
+                                callerNumber = event.callerNumber,
+                                callerSubtitle = "Live SIM Call Companion",
+                                activeScenarioLabel = "Live Cellular Call"
+                            )
+                        }
+                    }
+                    is CellularCallEvent.Answered -> {
+                        if (!isCellularSessionActive &&
+                            ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO)
+                            == PackageManager.PERMISSION_GRANTED
+                        ) {
+                            isCellularSessionActive = true
+                            cellularCallMonitor.enableSpeakerphoneForMonitoring()
+                            uiState.update {
+                                it.copy(
+                                    callerName = "Live Cellular Call",
+                                    callerNumber = event.callerNumber,
+                                    callerSubtitle = "Speakerphone Monitoring Active",
+                                    activeScenarioLabel = "Live Cellular Call"
+                                )
+                            }
+                            beginLiveSimulatedCall()
+                        }
+                    }
+                    is CellularCallEvent.Ended -> {
+                        if (isCellularSessionActive) {
+                            isCellularSessionActive = false
+                            cellularCallMonitor.restoreSpeakerphone()
+                            endCurrentSession(targetRoute = TrinetraRoute.SAFETY_REPORT)
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -823,7 +924,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
 
     override fun onStop() {
         super.onStop()
-        if (currentSessionId != null) {
+        if (currentSessionId != null && !isCellularSessionActive) {
             lifecycleScope.launch {
                 endCurrentSession(targetRoute = TrinetraRoute.DASHBOARD)
             }
@@ -832,6 +933,7 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
 
     override fun onDestroy() {
         super.onDestroy()
+        cellularCallMonitor.stop()
         speechRecognizer?.destroy()
         speechRecognizer = null
         alertPlayer.shutdown()
