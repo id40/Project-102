@@ -19,6 +19,7 @@ output.json
 # Model binaries & third-party clones (never commit)
 models/whisper/*.bin
 models/whisper/*.gguf
+android/app/src/main/assets/whisper/*.bin
 third_party/
 
 # Private recordings & Python/OS artifacts

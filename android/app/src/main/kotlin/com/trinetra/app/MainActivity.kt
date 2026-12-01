@@ -515,22 +515,38 @@ class MainActivity : AppCompatActivity(), TrinetraActions {
     private fun loadVerifiedWhisperModelIfPresent() {
         val modelFile = File(filesDir, "models/whisper/ggml-tiny-q5_1.bin")
         val pinnedSha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
-        if (!modelFile.exists()) {
-            uiState.update {
-                it.copy(
-                    whisperLoaded = false,
-                    audioStatusLabel = "On-Device NLP Ready (Place Whisper bin for offline ASR)",
-                    statusPillLabel = "AGENT READY"
-                )
-            }
-            return
-        }
         uiState.update {
-            it.copy(audioStatusLabel = "Verifying & loading Whisper Tiny model...")
+            it.copy(audioStatusLabel = "Preparing & verifying Whisper Tiny model...")
         }
         lifecycleScope.launch {
             val res = withContext(Dispatchers.IO) {
-                whisperBridge.loadModel(modelFile, pinnedSha256)
+                if (!modelFile.exists()) {
+                    try {
+                        modelFile.parentFile?.mkdirs()
+                        assets.open("whisper/ggml-tiny-q5_1.bin").use { input ->
+                            modelFile.outputStream().use { output ->
+                                input.copyTo(output)
+                            }
+                        }
+                    } catch (_: Throwable) {
+                        // Asset not bundled; handled below
+                    }
+                }
+                if (!modelFile.exists()) {
+                    Result.failure(IllegalStateException("ggml-tiny-q5_1.bin not found"))
+                } else {
+                    whisperBridge.loadModel(modelFile, pinnedSha256)
+                }
+            }
+            if (!modelFile.exists()) {
+                uiState.update {
+                    it.copy(
+                        whisperLoaded = false,
+                        audioStatusLabel = "On-Device NLP Ready (Place Whisper bin for offline ASR)",
+                        statusPillLabel = "AGENT READY"
+                    )
+                }
+                return@launch
             }
             res.onSuccess {
                 uiState.update {
