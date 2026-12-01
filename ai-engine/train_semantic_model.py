@@ -189,6 +189,12 @@ def main() -> int:
         sentence_flow_samples = load_dataset(sentence_flows_path)
         train_samples = train_samples + sentence_flow_samples * 2
 
+    sentence_flows_v2_path = root / "dataset" / "scam_sentence_flows_v2.jsonl"
+    sentence_flow_v2_samples: List[Tuple[int, str]] = []
+    if sentence_flows_v2_path.exists():
+        sentence_flow_v2_samples = load_dataset(sentence_flows_v2_path)
+        train_samples = train_samples + sentence_flow_v2_samples * 2
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
@@ -235,6 +241,8 @@ def main() -> int:
         eval_split("scam_opening_hooks_95_early", hooks_95_opening_samples)
     if sentence_flow_samples:
         eval_split("scam_sentence_flows", sentence_flow_samples)
+    if sentence_flow_v2_samples:
+        eval_split("scam_sentence_flows_v2", sentence_flow_v2_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 
