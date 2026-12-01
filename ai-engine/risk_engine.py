@@ -259,6 +259,7 @@ class DeterministicRiskEngine:
         self._max_sessions = max_sessions
         self._clock_ms = clock_ms
         self._sessions: Dict[str, _RollingSessionWindow] = {}
+        self._flagged_sentences: Dict[str, Set[str]] = {}
 
     def assess(self, event: TranscriptEvent) -> RiskAssessment:
         now_ms = self._clock_ms()
@@ -285,6 +286,7 @@ class DeterministicRiskEngine:
             if len(self._sessions) >= self._max_sessions:
                 oldest_key = next(iter(self._sessions))
                 del self._sessions[oldest_key]
+                self._flagged_sentences.pop(oldest_key, None)
             self._sessions[event.session_id] = _RollingSessionWindow(
                 window_duration_ms=self._window_duration_ms,
                 max_chars=self._max_window_chars,
@@ -317,6 +319,12 @@ class DeterministicRiskEngine:
                         sentence_score = 50
                 except Exception:
                     sentence_score = 0
+
+        if sentence_score >= 50:
+            flagged_set = self._flagged_sentences.setdefault(event.session_id, set())
+            flagged_set.add(normalized)
+            if len(flagged_set) >= 3 and sentence_score < 75:
+                sentence_score = 75
 
         clamped_score = min(100, max(keyword_score, sentence_score))
 
@@ -364,6 +372,7 @@ class DeterministicRiskEngine:
 
     def reset(self, session_id: str) -> None:
         self._sessions.pop(session_id, None)
+        self._flagged_sentences.pop(session_id, None)
 
     @staticmethod
     def _unknown(event: TranscriptEvent, now_ms: int, reason_code: str) -> RiskAssessment:

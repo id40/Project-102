@@ -28,9 +28,14 @@ class DeterministicRiskEngine(
 ) : RiskEngine {
 
     private val mutex = Mutex()
+    private val flaggedSentencesBySession = HashMap<String, MutableSet<String>>()
     private val sessions = object : LinkedHashMap<String, RollingSessionWindow>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, RollingSessionWindow>?): Boolean {
-            return size > maxSessions
+            if (size > maxSessions && eldest != null) {
+                flaggedSentencesBySession.remove(eldest.key)
+                return true
+            }
+            return false
         }
     }
 
@@ -93,7 +98,7 @@ class DeterministicRiskEngine(
             is SemanticScorer.Result.Failed -> false
         }
 
-        val sentenceScore = if (
+        val baseSentenceScore = if (
             semanticResult is SemanticScorer.Result.Evaluated &&
             semanticResult.corroborated &&
             !SignalDetector.isPureAdvisory(normalized) &&
@@ -111,6 +116,17 @@ class DeterministicRiskEngine(
                 bestProb >= 0.72f -> 50
                 else -> 0
             }
+        } else {
+            0
+        }
+
+        val sentenceScore = if (baseSentenceScore >= 50) {
+            val distinctFlagged = mutex.withLock {
+                val set = flaggedSentencesBySession.getOrPut(event.sessionId) { LinkedHashSet() }
+                set.add(normalized)
+                set.size
+            }
+            if (distinctFlagged >= 3 && baseSentenceScore < 75) 75 else baseSentenceScore
         } else {
             0
         }
@@ -145,6 +161,7 @@ class DeterministicRiskEngine(
     override suspend fun reset(sessionId: String) {
         mutex.withLock {
             sessions.remove(sessionId)
+            flaggedSentencesBySession.remove(sessionId)
         }
     }
 

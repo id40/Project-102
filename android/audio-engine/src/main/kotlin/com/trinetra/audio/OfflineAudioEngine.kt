@@ -286,10 +286,7 @@ class OfflineAudioEngine(
 
                 val result = whisperBridge.transcribeChunk(chunk, SAMPLE_RATE_HZ)
                 result.onSuccess { nativeTranscript ->
-                    val cleaned = nativeTranscript.text
-                        .replace(NON_SPEECH_TAG_REGEX, " ")
-                        .replace(WHITESPACE_REGEX, " ")
-                        .trim()
+                    val cleaned = sanitizeTranscript(nativeTranscript.text)
                     Log.d("OfflineAudioEngine", "Whisper [${nativeTranscript.language}]: '$cleaned'")
                     if (cleaned.isNotBlank()) {
                         val seq = sequenceCounter.incrementAndGet()
@@ -313,6 +310,28 @@ class OfflineAudioEngine(
         }
     }
 
+    private fun sanitizeTranscript(raw: String): String {
+        val stripped = raw
+            .replace(NON_SPEECH_TAG_REGEX, " ")
+            .replace(WHITESPACE_REGEX, " ")
+            .trim()
+        if (stripped.isEmpty()) return ""
+        if (FOREIGN_HALLUCINATION_REGEX.containsMatchIn(stripped)) return ""
+        val deduped = collapseRepeatedPhrases(stripped)
+        if (SILENCE_HALLUCINATION_REGEX.matches(deduped)) return ""
+        return deduped
+    }
+
+    private fun collapseRepeatedPhrases(text: String): String {
+        val parts = text.split(Regex("(?<=[.!?])\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.size <= 1) return text
+        val unique = LinkedHashSet<String>()
+        for (part in parts) {
+            unique.add(part)
+        }
+        return unique.joinToString(" ")
+    }
+
     companion object {
         const val SAMPLE_RATE_HZ = 16_000
         const val CHUNK_SAMPLES = SAMPLE_RATE_HZ * 3 // 3.0-second window so sentences aren't cut in half
@@ -320,5 +339,9 @@ class OfflineAudioEngine(
         const val READ_FRAME_SAMPLES = 1_600 // 100 ms read frames
         private val NON_SPEECH_TAG_REGEX = Regex("\\[[^\\]]*]|\\([^)]*\\)")
         private val WHITESPACE_REGEX = Regex("\\s+")
+        private val FOREIGN_HALLUCINATION_REGEX = Regex("[\\u4E00-\\u9FFF\\u3040-\\u30FF\\uAC00-\\uD7AF\\u0600-\\u06FF\\u0400-\\u04FF]")
+        private val SILENCE_HALLUCINATION_REGEX = Regex(
+            "(?i)^(?:thank you(?: so much)?|thanks for watching|please subscribe|you)[.!?\\s]*$"
+        )
     }
 }
