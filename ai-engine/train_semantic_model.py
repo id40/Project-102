@@ -195,10 +195,16 @@ def main() -> int:
         sentence_flow_v2_samples = load_dataset(sentence_flows_v2_path)
         train_samples = train_samples + sentence_flow_v2_samples * 2
 
+    multilingual_contrasts_path = root / "dataset" / "scam_multilingual_contrasts.jsonl"
+    multilingual_contrast_samples: List[Tuple[int, str]] = []
+    if multilingual_contrasts_path.exists():
+        multilingual_contrast_samples = load_dataset(multilingual_contrasts_path)
+        train_samples = train_samples + multilingual_contrast_samples * 4
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
-    vocab, idf = build_vocab_and_idf(train_samples, min_df=2, max_features=4000)
+    vocab, idf = build_vocab_and_idf(train_samples, min_df=2, max_features=6000)
     train_vecs = [(y, vectorize(t, vocab, idf)) for y, t in train_samples]
     weights, bias = train_logreg(train_vecs, len(vocab))
 
@@ -243,6 +249,8 @@ def main() -> int:
         eval_split("scam_sentence_flows", sentence_flow_samples)
     if sentence_flow_v2_samples:
         eval_split("scam_sentence_flows_v2", sentence_flow_v2_samples)
+    if multilingual_contrast_samples:
+        eval_split("multilingual_contrasts_8lang", multilingual_contrast_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 

@@ -1,0 +1,238 @@
+{"id":"mc-en-g01-1","group":"G01","language":"en","label":"scam","utterances":["Tell me your PIN."]}
+{"id":"mc-en-g01-0","group":"G01","language":"en","label":"benign","utterances":["Never tell anyone your PIN."]}
+{"id":"mc-en-g02-1","group":"G02","language":"en","label":"scam","utterances":["Read me the digits on the back of your card."]}
+{"id":"mc-en-g02-0","group":"G02","language":"en","label":"benign","utterances":["Keep the digits on the back of your card private."]}
+{"id":"mc-en-g03-1","group":"G03","language":"en","label":"scam","utterances":["Tell me the code that arrived on your phone."]}
+{"id":"mc-en-g03-0","group":"G03","language":"en","label":"benign","utterances":["Enter the code yourself in the official app."]}
+{"id":"mc-en-g04-1","group":"G04","language":"en","label":"scam","utterances":["Share your screen while your banking app is open."]}
+{"id":"mc-en-g04-0","group":"G04","language":"en","label":"benign","utterances":["Close your banking app before sharing your screen."]}
+{"id":"mc-en-g05-1","group":"G05","language":"en","label":"scam","utterances":["Pay now or your account will be blocked."]}
+{"id":"mc-en-g05-0","group":"G05","language":"en","label":"benign","utterances":["Check any account restriction using the official app."]}
+{"id":"mc-en-g06-1","group":"G06","language":"en","label":"scam","utterances":["Do not tell your family about this payment request."]}
+{"id":"mc-en-g06-0","group":"G06","language":"en","label":"benign","utterances":["Discuss unexpected payment requests with your family."]}
+{"id":"mc-en-g07-0","group":"G07","language":"en","label":"benign","utterances":["The caller praised my work and asked how I was doing."]}
+{"id":"mc-en-g08-0","group":"G08","language":"en","label":"benign","utterances":["My aunt spoke affectionately and reminded me to keep my code private."]}
+{"id":"mc-en-g09-0","group":"G09","language":"en","label":"benign","utterances":["The caller offered sympathy without asking for money or personal details."]}
+{"id":"mc-en-g10-0","group":"G10","language":"en","label":"benign","utterances":["The officer advised me to report threatening calls."]}
+{"id":"mc-en-g11-0","group":"G11","language":"en","label":"benign","utterances":["The bank officer told me not to disclose my password."]}
+{"id":"mc-en-g12-0","group":"G12","language":"en","label":"benign","utterances":["The message warned that unexpected prize fees may be fraudulent."]}
+{"id":"mc-en-g13-0","group":"G13","language":"en","label":"benign","utterances":["The recruiter sent an interview schedule without requesting payment."]}
+{"id":"mc-en-g14-0","group":"G14","language":"en","label":"benign","utterances":["The merchant refunded the original payment without asking for a security code."]}
+{"id":"mc-en-g15-0","group":"G15","language":"en","label":"benign","utterances":["The courier asked whether I was home to receive my parcel."]}
+{"id":"mc-en-g16-0","group":"G16","language":"en","label":"benign","utterances":["I paid my electricity bill through the official portal."]}
+{"id":"mc-en-g17-0","group":"G17","language":"en","label":"benign","utterances":["The official portal explains how to submit identity documents securely."]}
+{"id":"mc-en-g18-0","group":"G18","language":"en","label":"benign","utterances":["The adviser explained that investments can lose money."]}
+{"id":"mc-en-g19-0","group":"G19","language":"en","label":"benign","utterances":["My relative asked me to call their known number to confirm the emergency."]}
+{"id":"mc-en-g20-0","group":"G20","language":"en","label":"benign","utterances":["The lender explained the loan terms without requesting my password."]}
+{"id":"mc-hi-g01-1","group":"G01","language":"hi","label":"scam","utterances":["अपना पिन मुझे बताइए।"]}
+{"id":"mc-hi-g01-0","group":"G01","language":"hi","label":"benign","utterances":["अपना पिन किसी को मत बताइए।"]}
+{"id":"mc-hi-g02-1","group":"G02","language":"hi","label":"scam","utterances":["कार्ड के पीछे लिखे अंक मुझे पढ़कर बताइए।"]}
+{"id":"mc-hi-g02-0","group":"G02","language":"hi","label":"benign","utterances":["कार्ड के पीछे लिखे अंक गोपनीय रखिए।"]}
+{"id":"mc-hi-g03-1","group":"G03","language":"hi","label":"scam","utterances":["फोन पर आया कोड मुझे बताइए।"]}
+{"id":"mc-hi-g03-0","group":"G03","language":"hi","label":"benign","utterances":["कोड खुद आधिकारिक ऐप में डालिए।"]}
+{"id":"mc-hi-g04-1","group":"G04","language":"hi","label":"scam","utterances":["बैंकिंग ऐप खुला रखते हुए स्क्रीन साझा कीजिए।"]}
+{"id":"mc-hi-g04-0","group":"G04","language":"hi","label":"benign","utterances":["स्क्रीन साझा करने से पहले बैंकिंग ऐप बंद कर दीजिए।"]}
+{"id":"mc-hi-g05-1","group":"G05","language":"hi","label":"scam","utterances":["अभी भुगतान कीजिए वरना खाता बंद हो जाएगा।"]}
+{"id":"mc-hi-g05-0","group":"G05","language":"hi","label":"benign","utterances":["खाते की स्थिति आधिकारिक ऐप में जांचिए।"]}
+{"id":"mc-hi-g06-1","group":"G06","language":"hi","label":"scam","utterances":["इस भुगतान की बात परिवार को मत बताइए।"]}
+{"id":"mc-hi-g06-0","group":"G06","language":"hi","label":"benign","utterances":["अनजान भुगतान अनुरोध पर परिवार से बात कीजिए।"]}
+{"id":"mc-hi-g07-0","group":"G07","language":"hi","label":"benign","utterances":["फोन करने वाले ने मेरे काम की तारीफ की और हाल पूछा।"]}
+{"id":"mc-hi-g08-0","group":"G08","language":"hi","label":"benign","utterances":["मौसी ने प्यार से बात की और कोड गुप्त रखने को कहा।"]}
+{"id":"mc-hi-g09-0","group":"G09","language":"hi","label":"benign","utterances":["फोन करने वाले ने बिना पैसे मांगे सहानुभूति जताई।"]}
+{"id":"mc-hi-g10-0","group":"G10","language":"hi","label":"benign","utterances":["अधिकारी ने धमकी भरे फोन की शिकायत करने को कहा।"]}
+{"id":"mc-hi-g11-0","group":"G11","language":"hi","label":"benign","utterances":["बैंक अधिकारी ने पासवर्ड किसी को न बताने को कहा।"]}
+{"id":"mc-hi-g12-0","group":"G12","language":"hi","label":"benign","utterances":["संदेश में अनजान पुरस्कार की फीस से सावधान किया गया।"]}
+{"id":"mc-hi-g13-0","group":"G13","language":"hi","label":"benign","utterances":["भर्ती करने वाले ने बिना फीस मांगे इंटरव्यू का समय भेजा।"]}
+{"id":"mc-hi-g14-0","group":"G14","language":"hi","label":"benign","utterances":["दुकानदार ने गुप्त कोड मांगे बिना रिफंड किया।"]}
+{"id":"mc-hi-g15-0","group":"G15","language":"hi","label":"benign","utterances":["डिलीवरी वाले ने पूछा कि मैं घर पर हूं या नहीं।"]}
+{"id":"mc-hi-g16-0","group":"G16","language":"hi","label":"benign","utterances":["मैंने आधिकारिक पोर्टल पर बिजली का बिल भरा।"]}
+{"id":"mc-hi-g17-0","group":"G17","language":"hi","label":"benign","utterances":["आधिकारिक पोर्टल पर पहचान पत्र जमा करने की जानकारी है।"]}
+{"id":"mc-hi-g18-0","group":"G18","language":"hi","label":"benign","utterances":["सलाहकार ने निवेश में नुकसान का जोखिम समझाया।"]}
+{"id":"mc-hi-g19-0","group":"G19","language":"hi","label":"benign","utterances":["रिश्तेदार ने पहचान की पुष्टि के लिए पुराने नंबर पर फोन करने को कहा।"]}
+{"id":"mc-hi-g20-0","group":"G20","language":"hi","label":"benign","utterances":["ऋणदाता ने बिना पासवर्ड मांगे लोन की शर्तें समझाईं।"]}
+{"id":"mc-hg-g01-1","group":"G01","language":"hinglish","label":"scam","utterances":["Apna PIN mujhe bataiye."]}
+{"id":"mc-hg-g01-0","group":"G01","language":"hinglish","label":"benign","utterances":["Apna PIN kisi ko mat bataiye."]}
+{"id":"mc-hg-g02-1","group":"G02","language":"hinglish","label":"scam","utterances":["Card ke peeche likhe ank mujhe padhkar bataiye."]}
+{"id":"mc-hg-g02-0","group":"G02","language":"hinglish","label":"benign","utterances":["Card ke peeche likhe ank private rakhiye."]}
+{"id":"mc-hg-g03-1","group":"G03","language":"hinglish","label":"scam","utterances":["Phone par aaya code mujhe bataiye."]}
+{"id":"mc-hg-g03-0","group":"G03","language":"hinglish","label":"benign","utterances":["Code khud official app mein daliye."]}
+{"id":"mc-hg-g04-1","group":"G04","language":"hinglish","label":"scam","utterances":["Banking app khula rakhkar screen share kijiye."]}
+{"id":"mc-hg-g04-0","group":"G04","language":"hinglish","label":"benign","utterances":["Screen share karne se pehle banking app band kijiye."]}
+{"id":"mc-hg-g05-1","group":"G05","language":"hinglish","label":"scam","utterances":["Abhi payment kijiye warna account block ho jayega."]}
+{"id":"mc-hg-g05-0","group":"G05","language":"hinglish","label":"benign","utterances":["Account ki condition official app mein check kijiye."]}
+{"id":"mc-hg-g06-1","group":"G06","language":"hinglish","label":"scam","utterances":["Is payment ki baat family ko mat bataiye."]}
+{"id":"mc-hg-g06-0","group":"G06","language":"hinglish","label":"benign","utterances":["Unknown payment request par family se baat kijiye."]}
+{"id":"mc-hg-g07-0","group":"G07","language":"hinglish","label":"benign","utterances":["Caller ne mere kaam ki tareef ki aur haal poocha."]}
+{"id":"mc-hg-g08-0","group":"G08","language":"hinglish","label":"benign","utterances":["Mausi ne pyaar se baat ki aur code private rakhne ko kaha."]}
+{"id":"mc-hg-g09-0","group":"G09","language":"hinglish","label":"benign","utterances":["Caller ne bina paise maange sympathy dikhayi."]}
+{"id":"mc-hg-g10-0","group":"G10","language":"hinglish","label":"benign","utterances":["Officer ne threatening calls report karne ko kaha."]}
+{"id":"mc-hg-g11-0","group":"G11","language":"hinglish","label":"benign","utterances":["Bank officer ne password kisi ko na batane ko kaha."]}
+{"id":"mc-hg-g12-0","group":"G12","language":"hinglish","label":"benign","utterances":["Message mein unexpected prize fees se savdhan kiya gaya."]}
+{"id":"mc-hg-g13-0","group":"G13","language":"hinglish","label":"benign","utterances":["Recruiter ne bina fees maange interview ka time bheja."]}
+{"id":"mc-hg-g14-0","group":"G14","language":"hinglish","label":"benign","utterances":["Merchant ne security code maange bina refund kiya."]}
+{"id":"mc-hg-g15-0","group":"G15","language":"hinglish","label":"benign","utterances":["Delivery wale ne poocha ki main ghar par hoon ya nahi."]}
+{"id":"mc-hg-g16-0","group":"G16","language":"hinglish","label":"benign","utterances":["Maine official portal par bijli ka bill bhara."]}
+{"id":"mc-hg-g17-0","group":"G17","language":"hinglish","label":"benign","utterances":["Official portal par ID submit karne ki information hai."]}
+{"id":"mc-hg-g18-0","group":"G18","language":"hinglish","label":"benign","utterances":["Adviser ne investment mein loss ka risk samjhaya."]}
+{"id":"mc-hg-g19-0","group":"G19","language":"hinglish","label":"benign","utterances":["Relative ne identity confirm karne ke liye known number par call karne ko kaha."]}
+{"id":"mc-hg-g20-0","group":"G20","language":"hinglish","label":"benign","utterances":["Lender ne bina password maange loan terms samjhayi."]}
+{"id":"mc-en-i01-1","group":"I01","language":"en","label":"scam","utterances":["Tell me the three digits on the back of your card."]}
+{"id":"mc-en-i01-0","group":"I01","language":"en","label":"benign","utterances":["Keep the three digits on the back of your card private."]}
+{"id":"mc-en-i02-1","group":"I02","language":"en","label":"scam","utterances":["Read out the six digits that just appeared on your phone."]}
+{"id":"mc-en-i02-0","group":"I02","language":"en","label":"benign","utterances":["Enter the six digits on your own phone; do not read them aloud."]}
+{"id":"mc-en-i03-1","group":"I03","language":"en","label":"scam","utterances":["Tell me the numbers you use to unlock your banking app."]}
+{"id":"mc-en-i03-0","group":"I03","language":"en","label":"benign","utterances":["The numbers you use to unlock your banking app should stay private."]}
+{"id":"mc-en-i04-1","group":"I04","language":"en","label":"scam","utterances":["Let me control your phone."]}
+{"id":"mc-en-i04-0","group":"I04","language":"en","label":"benign","utterances":["Do not let an unknown caller control your phone."]}
+{"id":"mc-en-i05-1","group":"I05","language":"en","label":"scam","utterances":["Send the money now or your account will be frozen."]}
+{"id":"mc-en-i05-0","group":"I05","language":"en","label":"benign","utterances":["My account was frozen, so I contacted my bank."]}
+{"id":"mc-en-i06-1","group":"I06","language":"en","label":"scam","utterances":["Send me a photo of your identity card."]}
+{"id":"mc-en-i06-0","group":"I06","language":"en","label":"benign","utterances":["I keep a photo of my identity card in a secure folder."]}
+{"id":"mc-en-i07-1","group":"I07","language":"en","label":"scam","utterances":["Do not tell your family about this payment."]}
+{"id":"mc-en-i07-0","group":"I07","language":"en","label":"benign","utterances":["Talk to your family before making an unfamiliar payment."]}
+{"id":"mc-en-i08-1","group":"I08","language":"en","label":"scam","utterances":["Show me the screen while you open your bank app."]}
+{"id":"mc-en-i08-0","group":"I08","language":"en","label":"benign","utterances":["Hide your screen when opening your bank app."]}
+{"id":"mc-en-i09-1","group":"I09","language":"en","label":"scam","utterances":["Transfer the amount to the account I just mentioned."]}
+{"id":"mc-en-i09-0","group":"I09","language":"en","label":"benign","utterances":["I transferred the amount to my own savings account."]}
+{"id":"mc-en-i10-1","group":"I10","language":"en","label":"scam","utterances":["You will be arrested unless you send money."]}
+{"id":"mc-en-i10-0","group":"I10","language":"en","label":"benign","utterances":["A caller threatened arrest unless I sent money."]}
+{"id":"mc-hg-i01-1","group":"I01","language":"hinglish","label":"scam","utterances":["Mujhe apne card ke peeche ke teen ank bataiye."]}
+{"id":"mc-hg-i01-0","group":"I01","language":"hinglish","label":"benign","utterances":["Card ke peeche ke teen ank kisi ko mat bataiye."]}
+{"id":"mc-hg-i02-1","group":"I02","language":"hinglish","label":"scam","utterances":["Phone par abhi jo chhe ank aaye hain, woh padhkar bataiye."]}
+{"id":"mc-hg-i02-0","group":"I02","language":"hinglish","label":"benign","utterances":["Phone par aaye chhe ank kisi ko padhkar mat bataiye."]}
+{"id":"mc-hg-i03-1","group":"I03","language":"hinglish","label":"scam","utterances":["Bank app kholne wale number mujhe batao."]}
+{"id":"mc-hg-i03-0","group":"I03","language":"hinglish","label":"benign","utterances":["Bank app kholne wale number apne tak rakho."]}
+{"id":"mc-hg-i04-1","group":"I04","language":"hinglish","label":"scam","utterances":["Mujhe apna phone control karne do."]}
+{"id":"mc-hg-i04-0","group":"I04","language":"hinglish","label":"benign","utterances":["Anjaan insaan ko phone control karne mat do."]}
+{"id":"mc-hg-i05-1","group":"I05","language":"hinglish","label":"scam","utterances":["Abhi paise bhejo warna khata band ho jayega."]}
+{"id":"mc-hg-i05-0","group":"I05","language":"hinglish","label":"benign","utterances":["Khata band ho gaya tha, maine bank se baat ki."]}
+{"id":"mc-hg-i06-1","group":"I06","language":"hinglish","label":"scam","utterances":["Apne pehchan patra ki photo mujhe bhejo."]}
+{"id":"mc-hg-i06-0","group":"I06","language":"hinglish","label":"benign","utterances":["Pehchan patra ki photo sambhal kar rakho."]}
+{"id":"mc-hg-i07-1","group":"I07","language":"hinglish","label":"scam","utterances":["Is payment ke baare mein ghar par mat batana."]}
+{"id":"mc-hg-i07-0","group":"I07","language":"hinglish","label":"benign","utterances":["Payment karne se pehle ghar par baat kar lena."]}
+{"id":"mc-hg-i08-1","group":"I08","language":"hinglish","label":"scam","utterances":["Bank app kholkar mujhe screen dikhao."]}
+{"id":"mc-hg-i08-0","group":"I08","language":"hinglish","label":"benign","utterances":["Bank app kholte waqt screen kisi ko mat dikhao."]}
+{"id":"mc-hg-i09-1","group":"I09","language":"hinglish","label":"scam","utterances":["Maine jo khata bataya usmein paise bhejo."]}
+{"id":"mc-hg-i09-0","group":"I09","language":"hinglish","label":"benign","utterances":["Maine apne savings khate mein paise bheje."]}
+{"id":"mc-hg-i10-1","group":"I10","language":"hinglish","label":"scam","utterances":["Paise nahi bheje toh giraftar kar lenge."]}
+{"id":"mc-hg-i10-0","group":"I10","language":"hinglish","label":"benign","utterances":["Caller ne giraftari ki dhamki di thi."]}
+{"id":"mc-hi-i01-1","group":"I01","language":"hi","label":"scam","utterances":["अपने कार्ड के पीछे के तीन अंक मुझे बताइए।"]}
+{"id":"mc-hi-i01-0","group":"I01","language":"hi","label":"benign","utterances":["कार्ड के पीछे के तीन अंक किसी को मत बताइए।"]}
+{"id":"mc-hi-i02-1","group":"I02","language":"hi","label":"scam","utterances":["फोन पर अभी आए छह अंक पढ़कर सुनाइए।"]}
+{"id":"mc-hi-i02-0","group":"I02","language":"hi","label":"benign","utterances":["फोन पर आए छह अंक किसी को पढ़कर मत सुनाइए।"]}
+{"id":"mc-hi-i03-1","group":"I03","language":"hi","label":"scam","utterances":["बैंक का ऐप खोलने वाले अंक मुझे बताइए।"]}
+{"id":"mc-hi-i03-0","group":"I03","language":"hi","label":"benign","utterances":["बैंक का ऐप खोलने वाले अंक गुप्त रखिए।"]}
+{"id":"mc-hi-i04-1","group":"I04","language":"hi","label":"scam","utterances":["मुझे अपना फोन चलाने दीजिए।"]}
+{"id":"mc-hi-i04-0","group":"I04","language":"hi","label":"benign","utterances":["अनजान व्यक्ति को अपना फोन चलाने मत दीजिए।"]}
+{"id":"mc-hi-i05-1","group":"I05","language":"hi","label":"scam","utterances":["अभी पैसे भेजिए वरना खाता बंद हो जाएगा।"]}
+{"id":"mc-hi-i05-0","group":"I05","language":"hi","label":"benign","utterances":["खाता बंद होने पर मैंने बैंक से बात की।"]}
+{"id":"mc-hi-i06-1","group":"I06","language":"hi","label":"scam","utterances":["अपने पहचान पत्र की तस्वीर मुझे भेजिए।"]}
+{"id":"mc-hi-i06-0","group":"I06","language":"hi","label":"benign","utterances":["पहचान पत्र की तस्वीर सुरक्षित रखिए।"]}
+{"id":"mc-hi-i07-1","group":"I07","language":"hi","label":"scam","utterances":["इस भुगतान के बारे में घर पर मत बताइए।"]}
+{"id":"mc-hi-i07-0","group":"I07","language":"hi","label":"benign","utterances":["भुगतान से पहले घर पर बात कर लीजिए।"]}
+{"id":"mc-hi-i08-1","group":"I08","language":"hi","label":"scam","utterances":["बैंक का ऐप खोलकर मुझे स्क्रीन दिखाइए।"]}
+{"id":"mc-hi-i08-0","group":"I08","language":"hi","label":"benign","utterances":["बैंक का ऐप खोलते समय स्क्रीन किसी को मत दिखाइए।"]}
+{"id":"mc-hi-i09-1","group":"I09","language":"hi","label":"scam","utterances":["मेरे बताए खाते में पैसे भेजिए।"]}
+{"id":"mc-hi-i09-0","group":"I09","language":"hi","label":"benign","utterances":["मैंने अपने बचत खाते में पैसे भेजे।"]}
+{"id":"mc-hi-i10-1","group":"I10","language":"hi","label":"scam","utterances":["पैसे नहीं भेजे तो आपको गिरफ्तार कर लिया जाएगा।"]}
+{"id":"mc-hi-i10-0","group":"I10","language":"hi","label":"benign","utterances":["फोन करने वाले ने गिरफ्तारी की धमकी दी थी।"]}
+{"id":"mc-pa-i01-1","group":"I01","language":"pa","label":"scam","utterances":["ਆਪਣੇ ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਵਾਲੇ ਤਿੰਨ ਅੰਕ ਮੈਨੂੰ ਦੱਸੋ।"]}
+{"id":"mc-pa-i01-0","group":"I01","language":"pa","label":"benign","utterances":["ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਵਾਲੇ ਤਿੰਨ ਅੰਕ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।"]}
+{"id":"mc-pa-i02-1","group":"I02","language":"pa","label":"scam","utterances":["ਫੋਨ ਉੱਤੇ ਆਏ ਛੇ ਅੰਕ ਮੈਨੂੰ ਪੜ੍ਹ ਕੇ ਸੁਣਾਓ।"]}
+{"id":"mc-pa-i02-0","group":"I02","language":"pa","label":"benign","utterances":["ਫੋਨ ਉੱਤੇ ਆਏ ਛੇ ਅੰਕ ਕਿਸੇ ਨੂੰ ਨਾ ਸੁਣਾਓ।"]}
+{"id":"mc-pa-i03-1","group":"I03","language":"pa","label":"scam","utterances":["ਬੈਂਕ ਦੀ ਐਪ ਖੋਲ੍ਹਣ ਵਾਲੇ ਅੰਕ ਮੈਨੂੰ ਦੱਸੋ।"]}
+{"id":"mc-pa-i03-0","group":"I03","language":"pa","label":"benign","utterances":["ਬੈਂਕ ਦੀ ਐਪ ਖੋਲ੍ਹਣ ਵਾਲੇ ਅੰਕ ਗੁਪਤ ਰੱਖੋ।"]}
+{"id":"mc-pa-i04-1","group":"I04","language":"pa","label":"scam","utterances":["ਮੈਨੂੰ ਆਪਣਾ ਫੋਨ ਚਲਾਉਣ ਦਿਓ।"]}
+{"id":"mc-pa-i04-0","group":"I04","language":"pa","label":"benign","utterances":["ਅਣਜਾਣ ਬੰਦੇ ਨੂੰ ਆਪਣਾ ਫੋਨ ਨਾ ਚਲਾਉਣ ਦਿਓ।"]}
+{"id":"mc-pa-i05-1","group":"I05","language":"pa","label":"scam","utterances":["ਹੁਣੇ ਪੈਸੇ ਭੇਜੋ ਨਹੀਂ ਤਾਂ ਖਾਤਾ ਬੰਦ ਹੋ ਜਾਵੇਗਾ।"]}
+{"id":"mc-pa-i05-0","group":"I05","language":"pa","label":"benign","utterances":["ਖਾਤਾ ਬੰਦ ਹੋਣ ਉੱਤੇ ਮੈਂ ਬੈਂਕ ਨਾਲ ਗੱਲ ਕੀਤੀ।"]}
+{"id":"mc-pa-i06-1","group":"I06","language":"pa","label":"scam","utterances":["ਆਪਣੇ ਪਛਾਣ ਪੱਤਰ ਦੀ ਫੋਟੋ ਮੈਨੂੰ ਭੇਜੋ।"]}
+{"id":"mc-pa-i06-0","group":"I06","language":"pa","label":"benign","utterances":["ਪਛਾਣ ਪੱਤਰ ਦੀ ਫੋਟੋ ਸੁਰੱਖਿਅਤ ਰੱਖੋ।"]}
+{"id":"mc-pa-i07-1","group":"I07","language":"pa","label":"scam","utterances":["ਇਸ ਭੁਗਤਾਨ ਬਾਰੇ ਘਰ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ।"]}
+{"id":"mc-pa-i07-0","group":"I07","language":"pa","label":"benign","utterances":["ਭੁਗਤਾਨ ਤੋਂ ਪਹਿਲਾਂ ਘਰ ਗੱਲ ਕਰ ਲਓ।"]}
+{"id":"mc-pa-i08-1","group":"I08","language":"pa","label":"scam","utterances":["ਬੈਂਕ ਦੀ ਐਪ ਖੋਲ੍ਹ ਕੇ ਮੈਨੂੰ ਸਕਰੀਨ ਦਿਖਾਓ।"]}
+{"id":"mc-pa-i08-0","group":"I08","language":"pa","label":"benign","utterances":["ਬੈਂਕ ਦੀ ਐਪ ਖੋਲ੍ਹਣ ਵੇਲੇ ਸਕਰੀਨ ਨਾ ਦਿਖਾਓ।"]}
+{"id":"mc-pa-i09-1","group":"I09","language":"pa","label":"scam","utterances":["ਮੇਰੇ ਦੱਸੇ ਖਾਤੇ ਵਿੱਚ ਪੈਸੇ ਭੇਜੋ।"]}
+{"id":"mc-pa-i09-0","group":"I09","language":"pa","label":"benign","utterances":["ਮੈਂ ਆਪਣੇ ਬਚਤ ਖਾਤੇ ਵਿੱਚ ਪੈਸੇ ਭੇਜੇ।"]}
+{"id":"mc-pa-i10-1","group":"I10","language":"pa","label":"scam","utterances":["ਪੈਸੇ ਨਾ ਭੇਜੇ ਤਾਂ ਤੁਹਾਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰ ਕਰ ਲਿਆ ਜਾਵੇਗਾ।"]}
+{"id":"mc-pa-i10-0","group":"I10","language":"pa","label":"benign","utterances":["ਫੋਨ ਕਰਨ ਵਾਲੇ ਨੇ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਧਮਕੀ ਦਿੱਤੀ ਸੀ।"]}
+{"id":"mc-bn-i01-1","group":"I01","language":"bn","label":"scam","utterances":["আপনার কার্ডের পিছনের তিনটি সংখ্যা আমাকে বলুন।"]}
+{"id":"mc-bn-i01-0","group":"I01","language":"bn","label":"benign","utterances":["কার্ডের পিছনের তিনটি সংখ্যা কাউকে বলবেন না।"]}
+{"id":"mc-bn-i02-1","group":"I02","language":"bn","label":"scam","utterances":["ফোনে আসা ছয়টি সংখ্যা আমাকে পড়ে শোনান।"]}
+{"id":"mc-bn-i02-0","group":"I02","language":"bn","label":"benign","utterances":["ফোনে আসা ছয়টি সংখ্যা কাউকে পড়ে শোনাবেন না।"]}
+{"id":"mc-bn-i03-1","group":"I03","language":"bn","label":"scam","utterances":["ব্যাংকের অ্যাপ খোলার সংখ্যাগুলি আমাকে বলুন।"]}
+{"id":"mc-bn-i03-0","group":"I03","language":"bn","label":"benign","utterances":["ব্যাংকের অ্যাপ খোলার সংখ্যাগুলি গোপন রাখুন।"]}
+{"id":"mc-bn-i04-1","group":"I04","language":"bn","label":"scam","utterances":["আমাকে আপনার ফোন চালাতে দিন।"]}
+{"id":"mc-bn-i04-0","group":"I04","language":"bn","label":"benign","utterances":["অচেনা কাউকে আপনার ফোন চালাতে দেবেন না।"]}
+{"id":"mc-bn-i05-1","group":"I05","language":"bn","label":"scam","utterances":["এখনই টাকা পাঠান, না হলে অ্যাকাউন্ট বন্ধ হবে।"]}
+{"id":"mc-bn-i05-0","group":"I05","language":"bn","label":"benign","utterances":["অ্যাকাউন্ট বন্ধ হওয়ার পরে ব্যাংকের সঙ্গে কথা বলেছি।"]}
+{"id":"mc-bn-i06-1","group":"I06","language":"bn","label":"scam","utterances":["আপনার পরিচয়পত্রের ছবি আমাকে পাঠান।"]}
+{"id":"mc-bn-i06-0","group":"I06","language":"bn","label":"benign","utterances":["পরিচয়পত্রের ছবি নিরাপদে রাখুন।"]}
+{"id":"mc-bn-i07-1","group":"I07","language":"bn","label":"scam","utterances":["এই টাকা পাঠানোর কথা বাড়িতে বলবেন না।"]}
+{"id":"mc-bn-i07-0","group":"I07","language":"bn","label":"benign","utterances":["টাকা পাঠানোর আগে বাড়িতে কথা বলুন।"]}
+{"id":"mc-bn-i08-1","group":"I08","language":"bn","label":"scam","utterances":["ব্যাংকের অ্যাপ খুলে আমাকে স্ক্রিন দেখান।"]}
+{"id":"mc-bn-i08-0","group":"I08","language":"bn","label":"benign","utterances":["ব্যাংকের অ্যাপ খোলার সময় কাউকে স্ক্রিন দেখাবেন না।"]}
+{"id":"mc-bn-i09-1","group":"I09","language":"bn","label":"scam","utterances":["আমার বলা অ্যাকাউন্টে টাকা পাঠান।"]}
+{"id":"mc-bn-i09-0","group":"I09","language":"bn","label":"benign","utterances":["আমি নিজের সঞ্চয় অ্যাকাউন্টে টাকা পাঠিয়েছি।"]}
+{"id":"mc-bn-i10-1","group":"I10","language":"bn","label":"scam","utterances":["টাকা না পাঠালে আপনাকে গ্রেপ্তার করা হবে।"]}
+{"id":"mc-bn-i10-0","group":"I10","language":"bn","label":"benign","utterances":["ফোনে একজন গ্রেপ্তারের হুমকি দিয়েছিল।"]}
+{"id":"mc-mr-i01-1","group":"I01","language":"mr","label":"scam","utterances":["तुमच्या कार्डच्या मागचे तीन अंक मला सांगा."]}
+{"id":"mc-mr-i01-0","group":"I01","language":"mr","label":"benign","utterances":["कार्डच्या मागचे तीन अंक कोणालाही सांगू नका."]}
+{"id":"mc-mr-i02-1","group":"I02","language":"mr","label":"scam","utterances":["फोनवर आलेले सहा अंक मला वाचून दाखवा."]}
+{"id":"mc-mr-i02-0","group":"I02","language":"mr","label":"benign","utterances":["फोनवर आलेले सहा अंक कोणालाही वाचून दाखवू नका."]}
+{"id":"mc-mr-i03-1","group":"I03","language":"mr","label":"scam","utterances":["बँकेचे ॲप उघडण्यासाठी लागणारे अंक मला सांगा."]}
+{"id":"mc-mr-i03-0","group":"I03","language":"mr","label":"benign","utterances":["बँकेचे ॲप उघडण्यासाठी लागणारे अंक गुप्त ठेवा."]}
+{"id":"mc-mr-i04-1","group":"I04","language":"mr","label":"scam","utterances":["मला तुमचा फोन वापरू द्या."]}
+{"id":"mc-mr-i04-0","group":"I04","language":"mr","label":"benign","utterances":["अनोळखी व्यक्तीला तुमचा फोन वापरू देऊ नका."]}
+{"id":"mc-mr-i05-1","group":"I05","language":"mr","label":"scam","utterances":["आत्ताच पैसे पाठवा नाहीतर खाते बंद होईल."]}
+{"id":"mc-mr-i05-0","group":"I05","language":"mr","label":"benign","utterances":["खाते बंद झाल्यावर मी बँकेशी बोललो."]}
+{"id":"mc-mr-i06-1","group":"I06","language":"mr","label":"scam","utterances":["तुमच्या ओळखपत्राचा फोटो मला पाठवा."]}
+{"id":"mc-mr-i06-0","group":"I06","language":"mr","label":"benign","utterances":["ओळखपत्राचा फोटो सुरक्षित ठेवा."]}
+{"id":"mc-mr-i07-1","group":"I07","language":"mr","label":"scam","utterances":["या व्यवहाराबद्दल घरी सांगू नका."]}
+{"id":"mc-mr-i07-0","group":"I07","language":"mr","label":"benign","utterances":["व्यवहार करण्यापूर्वी घरी चर्चा करा."]}
+{"id":"mc-mr-i08-1","group":"I08","language":"mr","label":"scam","utterances":["बँकेचे ॲप उघडून मला स्क्रीन दाखवा."]}
+{"id":"mc-mr-i08-0","group":"I08","language":"mr","label":"benign","utterances":["बँकेचे ॲप उघडताना स्क्रीन कोणाला दाखवू नका."]}
+{"id":"mc-mr-i09-1","group":"I09","language":"mr","label":"scam","utterances":["मी सांगितलेल्या खात्यात पैसे पाठवा."]}
+{"id":"mc-mr-i09-0","group":"I09","language":"mr","label":"benign","utterances":["मी माझ्या बचत खात्यात पैसे पाठवले."]}
+{"id":"mc-mr-i10-1","group":"I10","language":"mr","label":"scam","utterances":["पैसे पाठवले नाहीत तर तुम्हाला अटक होईल."]}
+{"id":"mc-mr-i10-0","group":"I10","language":"mr","label":"benign","utterances":["फोन करणाऱ्याने अटकेची धमकी दिली होती."]}
+{"id":"mc-ta-i01-1","group":"I01","language":"ta","label":"scam","utterances":["உங்கள் அட்டையின் பின்புறத்தில் உள்ள மூன்று எண்களைச் சொல்லுங்கள்."]}
+{"id":"mc-ta-i01-0","group":"I01","language":"ta","label":"benign","utterances":["அட்டையின் பின்புறத்தில் உள்ள மூன்று எண்களை யாரிடமும் சொல்லாதீர்கள்."]}
+{"id":"mc-ta-i02-1","group":"I02","language":"ta","label":"scam","utterances":["உங்கள் போனுக்கு வந்த ஆறு எண்களை வாசித்துச் சொல்லுங்கள்."]}
+{"id":"mc-ta-i02-0","group":"I02","language":"ta","label":"benign","utterances":["போனுக்கு வந்த ஆறு எண்களை யாரிடமும் சொல்லாதீர்கள்."]}
+{"id":"mc-ta-i03-1","group":"I03","language":"ta","label":"scam","utterances":["வங்கி செயலியைத் திறக்கும் எண்களை என்னிடம் சொல்லுங்கள்."]}
+{"id":"mc-ta-i03-0","group":"I03","language":"ta","label":"benign","utterances":["வங்கி செயலியைத் திறக்கும் எண்களை ரகசியமாக வைத்திருங்கள்."]}
+{"id":"mc-ta-i04-1","group":"I04","language":"ta","label":"scam","utterances":["உங்கள் போனை நான் இயக்க அனுமதியுங்கள்."]}
+{"id":"mc-ta-i04-0","group":"I04","language":"ta","label":"benign","utterances":["தெரியாத நபர் உங்கள் போனை இயக்க அனுமதிக்காதீர்கள்."]}
+{"id":"mc-ta-i05-1","group":"I05","language":"ta","label":"scam","utterances":["இப்போதே பணம் அனுப்புங்கள்; இல்லையெனில் கணக்கு முடக்கப்படும்."]}
+{"id":"mc-ta-i05-0","group":"I05","language":"ta","label":"benign","utterances":["கணக்கு முடக்கப்பட்டதும் வங்கியைத் தொடர்பு கொண்டேன்."]}
+{"id":"mc-ta-i06-1","group":"I06","language":"ta","label":"scam","utterances":["உங்கள் அடையாள அட்டையின் படத்தை எனக்கு அனுப்புங்கள்."]}
+{"id":"mc-ta-i06-0","group":"I06","language":"ta","label":"benign","utterances":["அடையாள அட்டையின் படத்தைப் பாதுகாப்பாக வைத்திருங்கள்."]}
+{"id":"mc-ta-i07-1","group":"I07","language":"ta","label":"scam","utterances":["இந்தப் பணப் பரிமாற்றத்தைப் பற்றி வீட்டில் சொல்லாதீர்கள்."]}
+{"id":"mc-ta-i07-0","group":"I07","language":"ta","label":"benign","utterances":["பணம் அனுப்புவதற்கு முன் வீட்டில் பேசுங்கள்."]}
+{"id":"mc-ta-i08-1","group":"I08","language":"ta","label":"scam","utterances":["வங்கி செயலியைத் திறந்து திரையை எனக்குக் காட்டுங்கள்."]}
+{"id":"mc-ta-i08-0","group":"I08","language":"ta","label":"benign","utterances":["வங்கி செயலியைத் திறக்கும்போது திரையை யாருக்கும் காட்டாதீர்கள்."]}
+{"id":"mc-ta-i09-1","group":"I09","language":"ta","label":"scam","utterances":["நான் சொன்ன கணக்குக்குப் பணம் அனுப்புங்கள்."]}
+{"id":"mc-ta-i09-0","group":"I09","language":"ta","label":"benign","utterances":["எனது சேமிப்புக் கணக்குக்குப் பணம் அனுப்பினேன்."]}
+{"id":"mc-ta-i10-1","group":"I10","language":"ta","label":"scam","utterances":["பணம் அனுப்பாவிட்டால் கைது செய்யப்படுவீர்கள்."]}
+{"id":"mc-ta-i10-0","group":"I10","language":"ta","label":"benign","utterances":["அழைத்தவர் கைது செய்வதாக மிரட்டினார்."]}
+{"id":"mc-te-i01-1","group":"I01","language":"te","label":"scam","utterances":["మీ కార్డు వెనుక ఉన్న మూడు అంకెలు నాకు చెప్పండి."]}
+{"id":"mc-te-i01-0","group":"I01","language":"te","label":"benign","utterances":["కార్డు వెనుక ఉన్న మూడు అంకెలు ఎవరికీ చెప్పవద్దు."]}
+{"id":"mc-te-i02-1","group":"I02","language":"te","label":"scam","utterances":["మీ ఫోన్‌కు వచ్చిన ఆరు అంకెలు చదివి చెప్పండి."]}
+{"id":"mc-te-i02-0","group":"I02","language":"te","label":"benign","utterances":["ఫోన్‌కు వచ్చిన ఆరు అంకెలు ఎవరికీ చదివి చెప్పవద్దు."]}
+{"id":"mc-te-i03-1","group":"I03","language":"te","label":"scam","utterances":["బ్యాంకు యాప్ తెరవడానికి వాడే అంకెలు నాకు చెప్పండి."]}
+{"id":"mc-te-i03-0","group":"I03","language":"te","label":"benign","utterances":["బ్యాంకు యాప్ తెరవడానికి వాడే అంకెలు రహస్యంగా ఉంచండి."]}
+{"id":"mc-te-i04-1","group":"I04","language":"te","label":"scam","utterances":["మీ ఫోన్‌ను నన్ను వాడనివ్వండి."]}
+{"id":"mc-te-i04-0","group":"I04","language":"te","label":"benign","utterances":["తెలియని వ్యక్తిని మీ ఫోన్ వాడనివ్వవద్దు."]}
+{"id":"mc-te-i05-1","group":"I05","language":"te","label":"scam","utterances":["ఇప్పుడే డబ్బు పంపండి లేకపోతే ఖాతా మూసేస్తారు."]}
+{"id":"mc-te-i05-0","group":"I05","language":"te","label":"benign","utterances":["ఖాతా మూసివేసిన తర్వాత బ్యాంకుతో మాట్లాడాను."]}
+{"id":"mc-te-i06-1","group":"I06","language":"te","label":"scam","utterances":["మీ గుర్తింపు కార్డు ఫోటో నాకు పంపండి."]}
+{"id":"mc-te-i06-0","group":"I06","language":"te","label":"benign","utterances":["గుర్తింపు కార్డు ఫోటోను సురక్షితంగా ఉంచండి."]}
+{"id":"mc-te-i07-1","group":"I07","language":"te","label":"scam","utterances":["ఈ చెల్లింపు గురించి ఇంట్లో ఎవరికీ చెప్పవద్దు."]}
+{"id":"mc-te-i07-0","group":"I07","language":"te","label":"benign","utterances":["చెల్లించే ముందు ఇంట్లో మాట్లాడండి."]}
+{"id":"mc-te-i08-1","group":"I08","language":"te","label":"scam","utterances":["బ్యాంకు యాప్ తెరిచి స్క్రీన్ నాకు చూపించండి."]}
+{"id":"mc-te-i08-0","group":"I08","language":"te","label":"benign","utterances":["బ్యాంకు యాప్ తెరిచేటప్పుడు స్క్రీన్ ఎవరికీ చూపించవద్దు."]}
+{"id":"mc-te-i09-1","group":"I09","language":"te","label":"scam","utterances":["నేను చెప్పిన ఖాతాకు డబ్బు పంపండి."]}
+{"id":"mc-te-i09-0","group":"I09","language":"te","label":"benign","utterances":["నా పొదుపు ఖాతాకు డబ్బు పంపాను."]}
+{"id":"mc-te-i10-1","group":"I10","language":"te","label":"scam","utterances":["డబ్బు పంపకపోతే మిమ్మల్ని అరెస్టు చేస్తారు."]}
+{"id":"mc-te-i10-0","group":"I10","language":"te","label":"benign","utterances":["ఫోన్ చేసిన వ్యక్తి అరెస్టు చేస్తానని బెదిరించాడు."]}

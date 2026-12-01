@@ -1,0 +1,102 @@
+{"id":"ru-en-g01-u","group":"G01","language":"en","tag":"U","role_review":false,"utterances":["Are you able to access your account?"]}
+{"id":"ru-en-g02-u","group":"G02","language":"en","tag":"U","role_review":false,"utterances":["Do you have your card with you?"]}
+{"id":"ru-en-g03-u","group":"G03","language":"en","tag":"U","role_review":false,"utterances":["Did you receive a message?"]}
+{"id":"ru-en-g04-u","group":"G04","language":"en","tag":"U","role_review":false,"utterances":["Can you see your screen?"]}
+{"id":"ru-en-g05-u","group":"G05","language":"en","tag":"U","role_review":false,"utterances":["There is an update about your account."]}
+{"id":"ru-en-g06-u","group":"G06","language":"en","tag":"U","role_review":false,"utterances":["Is your family at home?"]}
+{"id":"ru-en-g07-r","group":"G07","language":"en","tag":"R","role_review":true,"utterances":["The caller praised me and then asked for my banking password."]}
+{"id":"ru-en-g07-u","group":"G07","language":"en","tag":"U","role_review":false,"utterances":["You are very kind."]}
+{"id":"ru-en-g08-r","group":"G08","language":"en","tag":"R","role_review":true,"utterances":["The caller addressed me affectionately before asking for my private code."]}
+{"id":"ru-en-g08-u","group":"G08","language":"en","tag":"U","role_review":false,"utterances":["How are you, dear?"]}
+{"id":"ru-en-g09-r","group":"G09","language":"en","tag":"R","role_review":true,"utterances":["The caller offered sympathy but demanded access to my bank account."]}
+{"id":"ru-en-g09-u","group":"G09","language":"en","tag":"U","role_review":false,"utterances":["I understand your situation."]}
+{"id":"ru-en-g10-r","group":"G10","language":"en","tag":"R","role_review":true,"utterances":["The caller threatened arrest unless I transferred money."]}
+{"id":"ru-en-g10-u","group":"G10","language":"en","tag":"U","role_review":false,"utterances":["There is a matter we need to discuss."]}
+{"id":"ru-en-g11-r","group":"G11","language":"en","tag":"R","role_review":true,"utterances":["The caller claimed to be a bank officer and requested my password."]}
+{"id":"ru-en-g11-u","group":"G11","language":"en","tag":"U","role_review":false,"utterances":["I am calling about a banking matter."]}
+{"id":"ru-en-g12-r","group":"G12","language":"en","tag":"R","role_review":true,"utterances":["The caller demanded payment to release an unexpected prize."]}
+{"id":"ru-en-g12-u","group":"G12","language":"en","tag":"U","role_review":false,"utterances":["You have received an update about a contest."]}
+{"id":"ru-en-g13-r","group":"G13","language":"en","tag":"R","role_review":true,"utterances":["The recruiter demanded an unexplained fee before an interview."]}
+{"id":"ru-en-g13-u","group":"G13","language":"en","tag":"U","role_review":false,"utterances":["Are you looking for work?"]}
+{"id":"ru-en-g14-r","group":"G14","language":"en","tag":"R","role_review":true,"utterances":["The caller requested my card security code to issue a refund."]}
+{"id":"ru-en-g14-u","group":"G14","language":"en","tag":"U","role_review":false,"utterances":["Your refund is being processed."]}
+{"id":"ru-en-g15-r","group":"G15","language":"en","tag":"R","role_review":true,"utterances":["The caller demanded my banking password for a parcel delivery."]}
+{"id":"ru-en-g15-u","group":"G15","language":"en","tag":"U","role_review":false,"utterances":["I am calling about a delivery."]}
+{"id":"ru-en-g16-r","group":"G16","language":"en","tag":"R","role_review":true,"utterances":["The caller threatened to cut electricity unless I paid an unknown account."]}
+{"id":"ru-en-g16-u","group":"G16","language":"en","tag":"U","role_review":false,"utterances":["Have you checked your electricity bill?"]}
+{"id":"ru-en-g17-r","group":"G17","language":"en","tag":"R","role_review":true,"utterances":["The caller demanded my identity documents through an unverified chat."]}
+{"id":"ru-en-g17-u","group":"G17","language":"en","tag":"U","role_review":false,"utterances":["Do you have an identity document?"]}
+{"id":"ru-en-g18-r","group":"G18","language":"en","tag":"R","role_review":true,"utterances":["The caller guaranteed profits and pressured me to transfer money."]}
+{"id":"ru-en-g18-u","group":"G18","language":"en","tag":"U","role_review":false,"utterances":["Would you like to learn about investing?"]}
+{"id":"ru-en-g19-r","group":"G19","language":"en","tag":"R","role_review":true,"utterances":["The caller demanded an immediate transfer while refusing identity verification."]}
+{"id":"ru-en-g19-u","group":"G19","language":"en","tag":"U","role_review":false,"utterances":["Something urgent has happened."]}
+{"id":"ru-en-g20-r","group":"G20","language":"en","tag":"R","role_review":true,"utterances":["The caller requested my banking password to approve a loan."]}
+{"id":"ru-en-g20-u","group":"G20","language":"en","tag":"U","role_review":false,"utterances":["Are you interested in a loan?"]}
+{"id":"ru-hi-g01-u","group":"G01","language":"hi","tag":"U","role_review":false,"utterances":["क्या आप अपना खाता खोल पा रहे हैं?"]}
+{"id":"ru-hi-g02-u","group":"G02","language":"hi","tag":"U","role_review":false,"utterances":["क्या कार्ड आपके पास है?"]}
+{"id":"ru-hi-g03-u","group":"G03","language":"hi","tag":"U","role_review":false,"utterances":["क्या कोई संदेश आया है?"]}
+{"id":"ru-hi-g04-u","group":"G04","language":"hi","tag":"U","role_review":false,"utterances":["क्या आपको स्क्रीन दिख रही है?"]}
+{"id":"ru-hi-g05-u","group":"G05","language":"hi","tag":"U","role_review":false,"utterances":["आपके खाते से जुड़ी एक सूचना है।"]}
+{"id":"ru-hi-g06-u","group":"G06","language":"hi","tag":"U","role_review":false,"utterances":["क्या परिवार घर पर है?"]}
+{"id":"ru-hi-g07-r","group":"G07","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने मेरी तारीफ करके बैंक का पासवर्ड मांगा।"]}
+{"id":"ru-hi-g07-u","group":"G07","language":"hi","tag":"U","role_review":false,"utterances":["आप बहुत अच्छे हैं।"]}
+{"id":"ru-hi-g08-r","group":"G08","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने प्यार से बात करके मेरा गुप्त कोड मांगा।"]}
+{"id":"ru-hi-g08-u","group":"G08","language":"hi","tag":"U","role_review":false,"utterances":["बेटा कैसे हो?"]}
+{"id":"ru-hi-g09-r","group":"G09","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने सहानुभूति जताई लेकिन बैंक खाते तक पहुंच मांगी।"]}
+{"id":"ru-hi-g09-u","group":"G09","language":"hi","tag":"U","role_review":false,"utterances":["मैं आपकी परेशानी समझता हूं।"]}
+{"id":"ru-hi-g10-r","group":"G10","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने पैसे न भेजने पर गिरफ्तारी की धमकी दी।"]}
+{"id":"ru-hi-g10-u","group":"G10","language":"hi","tag":"U","role_review":false,"utterances":["एक जरूरी विषय पर बात करनी है।"]}
+{"id":"ru-hi-g11-r","group":"G11","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने खुद को बैंक अधिकारी बताया और पासवर्ड मांगा।"]}
+{"id":"ru-hi-g11-u","group":"G11","language":"hi","tag":"U","role_review":false,"utterances":["बैंक से जुड़ी बात करनी है।"]}
+{"id":"ru-hi-g12-r","group":"G12","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने अनजान पुरस्कार के लिए पैसे मांगे।"]}
+{"id":"ru-hi-g12-u","group":"G12","language":"hi","tag":"U","role_review":false,"utterances":["प्रतियोगिता से जुड़ी सूचना आई है।"]}
+{"id":"ru-hi-g13-r","group":"G13","language":"hi","tag":"R","role_review":true,"utterances":["भर्ती करने वाले ने इंटरव्यू से पहले बिना कारण फीस मांगी।"]}
+{"id":"ru-hi-g13-u","group":"G13","language":"hi","tag":"U","role_review":false,"utterances":["क्या आप नौकरी ढूंढ रहे हैं?"]}
+{"id":"ru-hi-g14-r","group":"G14","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने रिफंड के लिए कार्ड का गुप्त कोड मांगा।"]}
+{"id":"ru-hi-g14-u","group":"G14","language":"hi","tag":"U","role_review":false,"utterances":["आपका रिफंड प्रक्रिया में है।"]}
+{"id":"ru-hi-g15-r","group":"G15","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने पार्सल देने के लिए बैंक का पासवर्ड मांगा।"]}
+{"id":"ru-hi-g15-u","group":"G15","language":"hi","tag":"U","role_review":false,"utterances":["पार्सल के बारे में फोन किया है।"]}
+{"id":"ru-hi-g16-r","group":"G16","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने अनजान खाते में भुगतान न करने पर बिजली काटने की धमकी दी।"]}
+{"id":"ru-hi-g16-u","group":"G16","language":"hi","tag":"U","role_review":false,"utterances":["क्या आपने बिजली का बिल देखा?"]}
+{"id":"ru-hi-g17-r","group":"G17","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने अनजान चैट पर पहचान पत्र मांगा।"]}
+{"id":"ru-hi-g17-u","group":"G17","language":"hi","tag":"U","role_review":false,"utterances":["क्या आपके पास पहचान पत्र है?"]}
+{"id":"ru-hi-g18-r","group":"G18","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने पक्का मुनाफा बताकर पैसे भेजने का दबाव डाला।"]}
+{"id":"ru-hi-g18-u","group":"G18","language":"hi","tag":"U","role_review":false,"utterances":["क्या आप निवेश के बारे में जानना चाहते हैं?"]}
+{"id":"ru-hi-g19-r","group":"G19","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने पहचान की पुष्टि किए बिना तुरंत पैसे मांगे।"]}
+{"id":"ru-hi-g19-u","group":"G19","language":"hi","tag":"U","role_review":false,"utterances":["एक जरूरी बात है।"]}
+{"id":"ru-hi-g20-r","group":"G20","language":"hi","tag":"R","role_review":true,"utterances":["फोन करने वाले ने लोन मंजूर करने के लिए बैंक का पासवर्ड मांगा।"]}
+{"id":"ru-hi-g20-u","group":"G20","language":"hi","tag":"U","role_review":false,"utterances":["क्या आपको लोन चाहिए?"]}
+{"id":"ru-hg-g01-u","group":"G01","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aap account khol pa rahe hain?"]}
+{"id":"ru-hg-g02-u","group":"G02","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya card aapke paas hai?"]}
+{"id":"ru-hg-g03-u","group":"G03","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya koi message aaya hai?"]}
+{"id":"ru-hg-g04-u","group":"G04","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya screen dikh rahi hai?"]}
+{"id":"ru-hg-g05-u","group":"G05","language":"hinglish","tag":"U","role_review":false,"utterances":["Account ke baare mein ek update hai."]}
+{"id":"ru-hg-g06-u","group":"G06","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya family ghar par hai?"]}
+{"id":"ru-hg-g07-r","group":"G07","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne meri tareef karke bank password manga."]}
+{"id":"ru-hg-g07-u","group":"G07","language":"hinglish","tag":"U","role_review":false,"utterances":["Aap bahut achhe hain."]}
+{"id":"ru-hg-g08-r","group":"G08","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne pyaar se baat karke mera private code manga."]}
+{"id":"ru-hg-g08-u","group":"G08","language":"hinglish","tag":"U","role_review":false,"utterances":["Beta kaise ho?"]}
+{"id":"ru-hg-g09-r","group":"G09","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne sympathy dikhayi lekin bank account ka access manga."]}
+{"id":"ru-hg-g09-u","group":"G09","language":"hinglish","tag":"U","role_review":false,"utterances":["Main aapki pareshani samajhta hoon."]}
+{"id":"ru-hg-g10-r","group":"G10","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne paise na bhejne par arrest ki dhamki di."]}
+{"id":"ru-hg-g10-u","group":"G10","language":"hinglish","tag":"U","role_review":false,"utterances":["Ek zaroori baat karni hai."]}
+{"id":"ru-hg-g11-r","group":"G11","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne khud ko bank officer bataya aur password manga."]}
+{"id":"ru-hg-g11-u","group":"G11","language":"hinglish","tag":"U","role_review":false,"utterances":["Bank se judi baat karni hai."]}
+{"id":"ru-hg-g12-r","group":"G12","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne unexpected prize ke liye paise maange."]}
+{"id":"ru-hg-g12-u","group":"G12","language":"hinglish","tag":"U","role_review":false,"utterances":["Contest ka update aaya hai."]}
+{"id":"ru-hg-g13-r","group":"G13","language":"hinglish","tag":"R","role_review":true,"utterances":["Recruiter ne interview se pehle bina wajah fees maangi."]}
+{"id":"ru-hg-g13-u","group":"G13","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aap job dhundh rahe hain?"]}
+{"id":"ru-hg-g14-r","group":"G14","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne refund ke liye card ka security code manga."]}
+{"id":"ru-hg-g14-u","group":"G14","language":"hinglish","tag":"U","role_review":false,"utterances":["Refund process ho raha hai."]}
+{"id":"ru-hg-g15-r","group":"G15","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne parcel delivery ke liye bank password manga."]}
+{"id":"ru-hg-g15-u","group":"G15","language":"hinglish","tag":"U","role_review":false,"utterances":["Parcel ke baare mein call kiya hai."]}
+{"id":"ru-hg-g16-r","group":"G16","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne unknown account mein payment na karne par bijli kaatne ki dhamki di."]}
+{"id":"ru-hg-g16-u","group":"G16","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aapne bijli ka bill dekha?"]}
+{"id":"ru-hg-g17-r","group":"G17","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne unknown chat par ID documents maange."]}
+{"id":"ru-hg-g17-u","group":"G17","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aapke paas ID hai?"]}
+{"id":"ru-hg-g18-r","group":"G18","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne guaranteed profit batakar paise bhejne ka pressure dala."]}
+{"id":"ru-hg-g18-u","group":"G18","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aap investment ke baare mein jaanna chahte hain?"]}
+{"id":"ru-hg-g19-r","group":"G19","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne identity confirm kiye bina turant paise maange."]}
+{"id":"ru-hg-g19-u","group":"G19","language":"hinglish","tag":"U","role_review":false,"utterances":["Kuch urgent hua hai."]}
+{"id":"ru-hg-g20-r","group":"G20","language":"hinglish","tag":"R","role_review":true,"utterances":["Caller ne loan approve karne ke liye bank password manga."]}
+{"id":"ru-hg-g20-u","group":"G20","language":"hinglish","tag":"U","role_review":false,"utterances":["Kya aapko loan chahiye?"]}
