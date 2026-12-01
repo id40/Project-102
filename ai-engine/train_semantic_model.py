@@ -14,13 +14,18 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sys
 from typing import Dict, List, Tuple
 
 from risk_engine import normalize_text
 
+_WORD_RE = re.compile(r"[^\W_]+", flags=re.UNICODE)
 
-def extract_ngrams(text: str, n_min: int = 3, n_max: int = 5) -> Counter[str]:
+
+def extract_ngrams(
+    text: str, n_min: int = 3, n_max: int = 5, word_n_max: int = 3
+) -> Counter[str]:
     padded = f" {text} "
     counts: Counter[str] = Counter()
     length = len(padded)
@@ -29,6 +34,14 @@ def extract_ngrams(text: str, n_min: int = 3, n_max: int = 5) -> Counter[str]:
             continue
         for i in range(length - n + 1):
             counts[padded[i : i + n]] += 1
+    if word_n_max > 0:
+        tokens = _WORD_RE.findall(text)
+        t_len = len(tokens)
+        for k in range(1, word_n_max + 1):
+            if t_len < k:
+                continue
+            for i in range(t_len - k + 1):
+                counts[f"w:{' '.join(tokens[i : i + k])}"] += 1
     return counts
 
 
@@ -170,10 +183,16 @@ def main() -> int:
                     hooks_95_opening_samples.append((label, opening_text))
         train_samples = train_samples + hooks_95_samples + hooks_95_opening_samples
 
+    sentence_flows_path = root / "dataset" / "scam_sentence_flows.jsonl"
+    sentence_flow_samples: List[Tuple[int, str]] = []
+    if sentence_flows_path.exists():
+        sentence_flow_samples = load_dataset(sentence_flows_path)
+        train_samples = train_samples + sentence_flow_samples * 2
+
     heldout_samples = load_dataset(root / "dataset" / "heldout.jsonl")
     adv_samples = load_dataset(root / "dataset" / "adversarial.jsonl")
 
-    vocab, idf = build_vocab_and_idf(train_samples, min_df=2, max_features=2500)
+    vocab, idf = build_vocab_and_idf(train_samples, min_df=2, max_features=4000)
     train_vecs = [(y, vectorize(t, vocab, idf)) for y, t in train_samples]
     weights, bias = train_logreg(train_vecs, len(vocab))
 
@@ -214,6 +233,8 @@ def main() -> int:
         eval_split("scam_opening_hooks_95_full", hooks_95_samples)
     if hooks_95_opening_samples:
         eval_split("scam_opening_hooks_95_early", hooks_95_opening_samples)
+    if sentence_flow_samples:
+        eval_split("scam_sentence_flows", sentence_flow_samples)
     eval_split("heldout", heldout_samples)
     eval_split("adversarial", adv_samples)
 
@@ -221,9 +242,10 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     model_path = out_dir / "trained_semantic_model.json"
     model_payload = {
-        "model_type": "char_ngram_tfidf_logreg",
+        "model_type": "word_char_ngram_tfidf_logreg",
         "n_min": 3,
         "n_max": 5,
+        "word_n_max": 3,
         "threshold": threshold,
         "bias": round(bias, 6),
         "vocab": vocab,

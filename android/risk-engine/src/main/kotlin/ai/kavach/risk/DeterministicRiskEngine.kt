@@ -79,8 +79,7 @@ class DeterministicRiskEngine(
         }
 
         val signals = accepted.aggregatedSignals
-        val rawScore = signals.sumOf { it.weight }
-        val clampedScore = rawScore.coerceIn(0, 100)
+        val keywordScore = signals.sumOf { it.weight }.coerceIn(0, 100)
 
         val semanticResult = try {
             semanticScorer.evaluate(accepted.aggregatedText)
@@ -94,6 +93,30 @@ class DeterministicRiskEngine(
             is SemanticScorer.Result.Failed -> false
         }
 
+        val sentenceScore = if (
+            semanticResult is SemanticScorer.Result.Evaluated &&
+            semanticResult.corroborated &&
+            !SignalDetector.isPureAdvisory(normalized) &&
+            normalized.split(Regex("\\s+")).size >= 4
+        ) {
+            val uttResult = try {
+                semanticScorer.evaluate(normalized)
+            } catch (_: Throwable) {
+                SemanticScorer.Result.Unavailable
+            }
+            val uttProb = (uttResult as? SemanticScorer.Result.Evaluated)?.scamSimilarity ?: 0f
+            val bestProb = maxOf(semanticResult.scamSimilarity, uttProb)
+            when {
+                bestProb >= 0.88f -> 75
+                bestProb >= 0.72f -> 50
+                else -> 0
+            }
+        } else {
+            0
+        }
+
+        val clampedScore = maxOf(keywordScore, sentenceScore).coerceIn(0, 100)
+
         val ruleCorroborated = signals.size >= 2 && signals.any { it in CRITICAL_SIGNALS }
         val hasCorroboration = semanticCorroborated || ruleCorroborated
 
@@ -104,7 +127,7 @@ class DeterministicRiskEngine(
             else -> RiskLevel.HIGH to AgentAction.WARN
         }
 
-        val reasonCode = buildReasonCode(signals, semanticResult, hasCorroboration, level)
+        val reasonCode = buildReasonCode(signals, semanticResult, hasCorroboration, level, sentenceScore)
 
         return RiskAssessment(
             sessionId = event.sessionId,
@@ -145,13 +168,15 @@ class DeterministicRiskEngine(
         signals: Set<ScamSignal>,
         semanticResult: SemanticScorer.Result,
         hasCorroboration: Boolean,
-        level: RiskLevel
+        level: RiskLevel,
+        sentenceScore: Int = 0
     ): String {
         if (signals.isEmpty()) {
-            return if (semanticResult is SemanticScorer.Result.Failed) {
-                "BENIGN_SEMANTIC_FAILED"
-            } else {
-                "NO_SCAM_SIGNALS"
+            return when {
+                semanticResult is SemanticScorer.Result.Failed -> "BENIGN_SEMANTIC_FAILED"
+                sentenceScore >= 75 -> "SENTENCE_SEMANTIC_HIGH"
+                sentenceScore > 0 -> "SENTENCE_SEMANTIC_MEDIUM"
+                else -> "NO_SCAM_SIGNALS"
             }
         }
         val signalPart = signals.joinToString("+") { it.name }

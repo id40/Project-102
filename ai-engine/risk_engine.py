@@ -169,6 +169,13 @@ _GUARDED_SIGNALS: Set[ScamSignal] = {
 }
 
 
+def is_pure_advisory(normalized_text: str) -> bool:
+    clauses = split_clauses(normalized_text)
+    if not clauses:
+        return False
+    return all(bool(_ADVISORY_GUARD_RE.search(c)) for c in clauses)
+
+
 def detect_signals(normalized_text: str) -> Set[ScamSignal]:
     if not normalized_text:
         return set()
@@ -288,12 +295,29 @@ class DeterministicRiskEngine:
             return self._unknown(event, now_ms, "STALE_EVENT")
 
         signals, agg_text = appended
-        clamped_score = min(100, max(0, sum(s.weight for s in signals)))
+        keyword_score = min(100, max(0, sum(s.weight for s in signals)))
 
         try:
             semantic_corroborated, semantic_status = self._semantic_scorer.evaluate(agg_text)
         except Exception:
             semantic_corroborated, semantic_status = False, "FAILED"
+
+        sentence_score = 0
+        if semantic_corroborated and not is_pure_advisory(normalized) and len(normalized.split()) >= 4:
+            score_fn = getattr(self._semantic_scorer, "score_probability", None)
+            if callable(score_fn):
+                try:
+                    ctx_prob = score_fn(agg_text) or 0.0
+                    utt_prob = score_fn(normalized) or 0.0
+                    best_prob = max(ctx_prob, utt_prob)
+                    if best_prob >= 0.88:
+                        sentence_score = 75
+                    elif best_prob >= 0.72:
+                        sentence_score = 50
+                except Exception:
+                    sentence_score = 0
+
+        clamped_score = min(100, max(keyword_score, sentence_score))
 
         rule_corroborated = len(signals) >= 2 and any(s in CRITICAL_SIGNALS for s in signals)
         has_corroboration = semantic_corroborated or rule_corroborated
@@ -308,7 +332,14 @@ class DeterministicRiskEngine:
             level, action = RiskLevel.HIGH, AgentAction.WARN
 
         if not signals:
-            reason_code = "BENIGN_SEMANTIC_FAILED" if semantic_status == "FAILED" else "NO_SCAM_SIGNALS"
+            if semantic_status == "FAILED":
+                reason_code = "BENIGN_SEMANTIC_FAILED"
+            elif sentence_score >= 75:
+                reason_code = "SENTENCE_SEMANTIC_HIGH"
+            elif sentence_score > 0:
+                reason_code = "SENTENCE_SEMANTIC_MEDIUM"
+            else:
+                reason_code = "NO_SCAM_SIGNALS"
         else:
             signal_part = "+".join(sorted(s.value for s in signals))
             suffix = ""

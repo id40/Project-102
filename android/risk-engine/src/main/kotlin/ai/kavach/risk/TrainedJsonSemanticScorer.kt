@@ -21,6 +21,8 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
     private var threshold: Double = 0.55
     private var nMin: Int = 3
     private var nMax: Int = 5
+    private var wordNMax: Int = 0
+    private val wordRegex = Regex("[\\p{L}\\p{N}]+")
 
     init {
         load(modelDir)
@@ -42,6 +44,7 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
         val json = modelFile.readText(Charsets.UTF_8)
         nMin = extractNumberField(json, "n_min")?.toInt() ?: 3
         nMax = extractNumberField(json, "n_max")?.toInt() ?: 5
+        wordNMax = extractNumberField(json, "word_n_max")?.toInt() ?: 0
         threshold = extractNumberField(json, "threshold") ?: 0.55
         bias = extractNumberField(json, "bias") ?: 0.0
         vocab = extractIntMapField(json, "vocab")
@@ -61,6 +64,16 @@ class TrainedJsonSemanticScorer(modelDir: File) : SemanticScorer {
             for (i in 0..(padded.length - n)) {
                 val gram = padded.substring(i, i + n)
                 counts[gram] = (counts[gram] ?: 0) + 1
+            }
+        }
+        if (wordNMax > 0) {
+            val tokens = wordRegex.findAll(normalizedContext).map { it.value }.toList()
+            for (k in 1..wordNMax) {
+                if (tokens.size < k) continue
+                for (i in 0..(tokens.size - k)) {
+                    val gram = "w:" + tokens.subList(i, i + k).joinToString(" ")
+                    counts[gram] = (counts[gram] ?: 0) + 1
+                }
             }
         }
 

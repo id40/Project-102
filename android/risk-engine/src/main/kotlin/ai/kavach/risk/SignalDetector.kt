@@ -115,4 +115,10 @@ object SignalDetector {
 
         return found
     }
+
+    fun isPureAdvisory(normalizedText: String): Boolean {
+        val clauses = TextNormalizer.splitClauses(normalizedText)
+        if (clauses.isEmpty()) return false
+        return clauses.all { ADVISORY_GUARD_REGEX.containsMatchIn(it) }
+    }
 }

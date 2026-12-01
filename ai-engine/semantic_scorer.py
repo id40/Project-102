@@ -6,9 +6,12 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from risk_engine import normalize_text
+
+_WORD_RE = re.compile(r"[^\W_]+", flags=re.UNICODE)
 
 
 def _char_ngrams(text: str, n_min: int = 3, n_max: int = 5) -> Dict[str, float]:
@@ -123,6 +126,7 @@ class TrainedJsonSemanticScorer:
         self._threshold: float = 0.65
         self._n_min: int = 3
         self._n_max: int = 5
+        self._word_n_max: int = 0
         self._load()
 
     def _load(self) -> None:
@@ -146,11 +150,12 @@ class TrainedJsonSemanticScorer:
         self._threshold = float(data["threshold"])
         self._n_min = int(data.get("n_min", 3))
         self._n_max = int(data.get("n_max", 5))
+        self._word_n_max = int(data.get("word_n_max", 0))
         self._available = True
 
-    def evaluate(self, normalized_context: str) -> Tuple[bool, str]:
+    def score_probability(self, normalized_context: str) -> Optional[float]:
         if not self._available or not normalized_context:
-            return False, "UNAVAILABLE"
+            return None
         padded = f" {normalized_context} "
         counts: Counter[str] = Counter()
         length = len(padded)
@@ -159,6 +164,14 @@ class TrainedJsonSemanticScorer:
                 continue
             for i in range(length - n + 1):
                 counts[padded[i : i + n]] += 1
+        if self._word_n_max > 0:
+            tokens = _WORD_RE.findall(normalized_context)
+            t_len = len(tokens)
+            for k in range(1, self._word_n_max + 1):
+                if t_len < k:
+                    continue
+                for i in range(t_len - k + 1):
+                    counts[f"w:{' '.join(tokens[i : i + k])}"] += 1
 
         vec: Dict[int, float] = {}
         for gram, tf in counts.items():
@@ -170,7 +183,12 @@ class TrainedJsonSemanticScorer:
             z = self._bias + sum(self._weights[idx] * (val / norm) for idx, val in vec.items())
         else:
             z = self._bias
-        score = 1.0 / (1.0 + math.exp(-z)) if z >= 0 else math.exp(z) / (1.0 + math.exp(z))
+        return 1.0 / (1.0 + math.exp(-z)) if z >= 0 else math.exp(z) / (1.0 + math.exp(z))
+
+    def evaluate(self, normalized_context: str) -> Tuple[bool, str]:
+        score = self.score_probability(normalized_context)
+        if score is None:
+            return False, "UNAVAILABLE"
         return score >= self._threshold, "OK"
 
 
